@@ -1,0 +1,52 @@
+/* ShopSphere embroidery theme. Fonts: npm i @fontsource/jersey-10 @fontsource/work-sans
+   In main.jsx: import '@fontsource/jersey-10/400.css'; import '@fontsource/work-sans/400.css'; also 500.css and 600.css */
+:root {
+  color-scheme: light;
+  --ink: #17121a;          /* text on white, black bands, main buttons */
+  --paper: #ffffff;        /* page ground */
+  --linen-cloth: #f1eef0;  /* behind product drawings only */
+  --madder: #b5122e;       /* logo, cart, links, problems, footer */
+  --madder-dark: #7d0a1e;  /* hover on madder */
+  --muted: #645b66;        /* secondary text on white */
+  --on-dark: #e6dfe8;      /* secondary text on ink */
+  --line: #d9d3db;         /* thin table lines */
+  --focus: #2f45a0;
+  --font-display: 'Jersey 10', 'Work Sans', sans-serif;
+  --font-body: 'Work Sans', 'Segoe UI', Tahoma, sans-serif;
+  --gutter: clamp(16px, 4vw, 56px);
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 16px/1.5 var(--font-body); }
+h1, h2, h3, p { margin: 0; }
+h1, h2 { font-family: var(--font-display); font-weight: 400; line-height: 1; }
+h2 { font-size: 36px; }
+.page-title { font-size: 52px; }
+.store-name { font-size: clamp(64px, 9vw, 122px); line-height: .8; }
+.figure-hero { font: 400 clamp(76px, 11vw, 144px)/.8 var(--font-display); }
+.figure { font: 400 42px/1 var(--font-display); }
+/* Jersey 10 has no shekel, dinar or euro sign to match: always wrap the currency */
+.currency { font: 600 .52em/1 var(--font-body); margin-inline-end: .06em; }
+.price { font-size: 20px; font-weight: 600; line-height: 1.2; }
+.number { font-variant-numeric: tabular-nums; }
+.muted { color: var(--muted); }
+.problem { color: var(--madder); }
+a { color: var(--madder); }
+a:hover { color: var(--madder-dark); }
+.button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 0; background: var(--ink); color: var(--paper); font: 600 15px/1 var(--font-body); cursor: pointer; }
+.button:hover { background: var(--madder); }
+.button-outline { background: var(--paper); color: var(--ink); border: 2px solid var(--ink); }
+.button-outline:hover { background: var(--ink); color: var(--paper); }
+.button-accent { background: var(--madder); }
+.button-accent:hover { background: var(--madder-dark); }
+.button:disabled { background: var(--linen-cloth); color: var(--muted); cursor: not-allowed; }
+.field { min-height: 44px; padding: 0 12px; border: 2px solid var(--ink); border-radius: 0; background: var(--paper); color: var(--ink); font: inherit; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.band-dark { background: var(--ink); color: var(--paper); }
+.band-dark :focus-visible { outline-color: var(--paper); }
+.product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(max(150px, 22%), 1fr)); gap: 40px 24px; }
+.product-art { display: block; width: 100%; background: var(--linen-cloth); }
+.table-scroll { overflow-x: auto; }
+.table-scroll table { width: 100%; min-width: 620px; border-collapse: collapse; }
+.table-scroll th { padding: 10px 0; border-bottom: 2px solid var(--ink); color: var(--muted); font-weight: 500; text-align: start; }
+.table-scroll td { padding: 13px 0; border-bottom: 1px solid var(--line); }
+.table-scroll .end { text-align: end; }
