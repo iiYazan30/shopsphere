@@ -37,22 +37,7 @@ Contrast on white: ink 18.5, madder 6.8, muted 6.5. On ink: secondary text 14.1,
 - **Footer:** `footerBand()` on a madder ground, 45px high, with `cover`.
 - Wrap calls in `useMemo`, keyed by product or store id.
 
-8 of the 69 product types are drawn: Mug, Olive Oil, Sneakers, Planter, Speaker, Kite, T-Shirt, Perfume. Until a type is drawn it borrows its category's drawing; Sports, Books, Jewelry and Baby have none yet and show only the borders.
-
-Still to draw:
-
-- Apparel: Hoodie, Jeans, Jacket, Dress, Abaya, Scarf, Socks
-- Footwear: Boots, Sandals, Loafers, Running Shoes, Slippers
-- Electronics: Earbuds, Power Bank, Phone Case, Charger, Smart Watch
-- Home: Candle, Cushion, Blanket, Vase, Lamp, Rug
-- Beauty: Serum, Moisturizer, Lipstick, Hair Oil, Face Mask
-- Grocery: Za'atar, Dates, Coffee Beans, Honey, Tea, Halva
-- Sports: Yoga Mat, Water Bottle, Dumbbells, Football, Gym Bag
-- Toys: Puzzle, Plush Bear, Building Blocks, Board Game
-- Books: Notebook, Planner, Novel, Cookbook, Sketchbook
-- Jewelry: Necklace, Bracelet, Earrings, Ring, Watch
-- Baby: Onesie, Stroller, Bib Set, Rattle, Baby Blanket
-- Garden: Seeds Pack, Garden Gloves, Watering Can
+All 69 product types are drawn. An unknown type borrows its category's drawing.
 
 How to draw one: add its exact name to `drawings.mjs`, 200 x 200, four to eight shapes, front view, filling about 140 units and centred. Light comes from the left, so `shade` is a strip on the right. Roles: `main`, `shade`, `light`, `accent`, `dark`, `leaf` (plants only). One stitch is 6.25 units, so nothing thinner than 7 survives. Check it at 56px: if you can't name the object, simplify it.
 
