@@ -1,0 +1,77 @@
++---------+----------------+
+| version | buffer_pool_mb |
++---------+----------------+
+| 8.4.13  |           3072 |
++---------+----------------+
++-------------+-----------+
+| tbl         | row_count |
++-------------+-----------+
+| tenants     |       180 |
+| stores      |       200 |
+| products    |     60001 |
+| customers   |   1500001 |
+| orders      |   6000000 |
+| order_items |  14395922 |
+| payments    |   5975940 |
+| events      |  43999992 |
++-------------+-----------+
++----------+-------------------------+-------------------------+
+| tbl      | first_date              | last_date               |
++----------+-------------------------+-------------------------+
+| orders   | 2024-12-15 00:00:22.000 | 2026-12-26 23:59:49.000 |
+| payments | 2024-12-15 00:01:49.000 | 2027-01-03 18:59:02.000 |
+| events   | 2024-12-14 23:36:17.755 | 2026-12-27 00:11:57.740 |
++----------+-------------------------+-------------------------+
++-----------+---------+
+| weekday   | orders_ |
++-----------+---------+
+| Saturday  | 1045241 |
+| Friday    |  943859 |
+| Sunday    |  920453 |
+| Thursday  |  810486 |
+| Wednesday |  768369 |
+| Monday    |  764538 |
+| Tuesday   |  747054 |
++-----------+---------+
++----------+---------+-------+
+| store_id | orders_ | pct   |
++----------+---------+-------+
+|        1 |  719310 | 11.99 |
+|        2 |  307900 |  5.13 |
+|        3 |  301488 |  5.02 |
+|        4 |  248119 |  4.14 |
+|        5 |  176389 |  2.94 |
++----------+---------+-------+
++-------------+---------+----------+----------+
+| TABLE_NAME  | data_mb | index_mb | total_mb |
++-------------+---------+----------+----------+
+| events      |    4254 |        0 |     4254 |
+| order_items |     884 |      837 |     1721 |
+| orders      |     703 |      332 |     1035 |
+| payments    |     478 |      274 |      752 |
+| customers   |     171 |      115 |      286 |
+| products    |       7 |        3 |        9 |
+| stores      |       0 |        0 |        0 |
+| tenants     |       0 |        0 |        0 |
++-------------+---------+----------+----------+
++-------------+--------------------------+----------------+
+| TABLE_NAME  | INDEX_NAME               | columns_       |
++-------------+--------------------------+----------------+
+| customers   | PRIMARY                  | id             |
+| customers   | uq_customers_store_email | store_id,email |
+| events      | PRIMARY                  | id             |
+| order_items | fk_items_order           | order_id       |
+| order_items | fk_items_product         | product_id     |
+| order_items | PRIMARY                  | id             |
+| orders      | fk_orders_customer       | customer_id    |
+| orders      | fk_orders_store          | store_id       |
+| orders      | PRIMARY                  | id             |
+| payments    | fk_payments_order        | order_id       |
+| payments    | PRIMARY                  | id             |
+| products    | PRIMARY                  | id             |
+| products    | uq_products_store_sku    | store_id,sku   |
+| stores      | fk_stores_tenant         | tenant_id      |
+| stores      | PRIMARY                  | id             |
+| stores      | uq_stores_slug           | slug           |
+| tenants     | PRIMARY                  | id             |
++-------------+--------------------------+----------------+

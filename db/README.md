@@ -10,7 +10,7 @@ rm -r data/full                                                              # t
 - The generator uses seed 42 and pinned package versions, so everyone gets the same rows.
 - The kit's data ends on 2026-09-13. `db/load/*.sql` moves every date forward 105 days, so it
   ends on 2026-12-27. 105 days is exactly 15 weeks, which keeps the weekly pattern on the
-  same weekdays. Refunds and `updated_at` can fall up to 20 days later, as in the original.
+  same weekdays. Refunds and `updated_at` run about a week past that, as in the original.
 - `load.sh` refuses to touch existing tables unless you pass `--replace`, which drops them.
 - `innodb_flush_log_at_trx_commit` is 2 in `compose.yaml` for the load. It goes back to 1
   before the checkout is built.
