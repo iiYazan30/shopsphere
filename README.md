@@ -6,7 +6,7 @@ The database is the course capstone dataset at full scale: 6M orders and 44M cli
 | Folder | What is in it |
 |---|---|
 | `kit/` | Unmodified course kit: schema, data generator, workload |
-| `db/` | Our database setup and load scripts ([how to load the data](db/README.md)) |
+| `db/` | Load scripts, migrations and accounts ([how to use them](db/README.md)), and the [ERD](docs/erd.md) |
 | `tools/` | Container that runs the kit's Python programs |
 | `evidence/` | Measurements, with the commands that produced them |
 | `backend/` | Spring Boot API |
@@ -17,7 +17,7 @@ The database is the course capstone dataset at full scale: 6M orders and 44M cli
 Needs Docker Desktop, about 45 GB of free disk while loading, and 16 GB of RAM.
 
 ```sh
-cp .env.example .env        # then set MYSQL_ROOT_PASSWORD
+cp .env.example .env        # then set the four passwords
 docker compose up -d --wait
 ```
 

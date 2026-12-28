@@ -12,8 +12,9 @@ sql() { docker compose exec -T mysql bash -c 'MYSQL_PWD=$MYSQL_ROOT_PASSWORD mys
 
 last_event=$(sql -N -e "SELECT MAX(id) FROM events")
 sql -e "TRUNCATE TABLE performance_schema.events_statements_summary_by_digest"
-docker compose run --rm -T tools python run_workload.py --host mysql --target full \
-  --threads 8 --duration "${DURATION:-300}" > "$out/workload.txt"
+docker compose run --rm -T tools sh -c \
+  'python run_workload.py --host mysql --target full --password "$APP_DB_PASSWORD" --threads 8 --duration "$1"' \
+  _ "${DURATION:-300}" > "$out/workload.txt"
 sql --table < db/baseline/top10.sql > "$out/top10.txt"
 sql --batch < db/baseline/top10.sql > "$out/top10.tsv"
 # The workload inserts page_view events. Remove them so the dataset stays the same for every run.

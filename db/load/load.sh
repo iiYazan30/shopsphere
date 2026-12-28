@@ -5,7 +5,7 @@
 #   docker compose exec mysql bash /db/load/load.sh
 #
 # It creates the kit's tables, so it refuses to run when they already exist.
-# Add --replace to drop and reload them.
+# Add --replace to DROP THE WHOLE DATABASE and reload it. Run db/migrate.sh afterwards.
 set -euo pipefail
 DB=shopdb_full
 CSV=/data/full
@@ -15,11 +15,12 @@ run() { mysql -uroot --local-infile=1 "$@"; }
 [ -f "$CSV/MANIFEST.json" ] || { echo "No finished dataset in $CSV. Generate it first (see db/README.md)." >&2; exit 1; }
 existing=$(run -N -e "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='$DB'")
 if [ "$existing" != 0 ] && [ "${1:-}" != "--replace" ]; then
-  echo "$DB already has $existing tables. Use --replace to DROP and reload them." >&2
+  echo "$DB already has $existing tables. Use --replace to DROP the whole database and reload it." >&2
   exit 1
 fi
 
 echo "== schema"
+run -e "DROP DATABASE IF EXISTS $DB; CREATE DATABASE $DB DEFAULT CHARACTER SET utf8mb4 DEFAULT COLLATE utf8mb4_0900_ai_ci"
 sed -E "s/shopdb([^_[:alnum:]]|\$)/$DB\\1/g" /kit/sql/schema.sql | run
 
 start=$(date +%s)

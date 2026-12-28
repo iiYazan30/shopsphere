@@ -3,6 +3,7 @@
 ```sh
 docker compose run --rm tools python generate.py --scale 1 --out /data/full   # 6.5 GB of CSV
 docker compose exec mysql bash /db/load/load.sh                              # creates and fills shopdb_full
+bash db/migrate.sh                                                           # adds our tables, columns, accounts
 docker compose exec mysql bash /db/verify.sh                                 # counts, dates, sizes
 rm -r data/full                                                              # the CSVs are no longer needed
 ```
@@ -11,6 +12,31 @@ rm -r data/full                                                              # t
 - The kit's data ends on 2026-09-13. `db/load/*.sql` moves every date forward 105 days, so it
   ends on 2026-12-27. 105 days is exactly 15 weeks, which keeps the weekly pattern on the
   same weekdays. Refunds and `updated_at` run about a week past that, as in the original.
-- `load.sh` refuses to touch existing tables unless you pass `--replace`, which drops them.
+- `load.sh` refuses to touch existing tables unless you pass `--replace`, which drops the whole
+  database. Run `db/migrate.sh` after every load.
 - `innodb_flush_log_at_trx_commit` is 2 in `compose.yaml` for the load. It goes back to 1
   before the checkout is built.
+
+# Changing the schema
+
+Nobody runs `ALTER TABLE` by hand. Add the next `db/migration/V<number>__what_it_does.sql`, then:
+
+```sh
+bash db/test-migrations.sh    # builds everything from nothing in shopdb_test, checks the limits, drops it
+bash db/migrate.sh            # applies what shopdb_full does not have yet
+bash db/erd.sh > docs/erd.md  # redraws the diagram
+```
+
+An applied file is never edited: Flyway compares checksums and refuses to continue. V1 is the course's
+schema. `shopdb_full` was loaded before migrations existed, so V1 is recorded there as the baseline.
+
+| Account | Used by | May do |
+|---|---|---|
+| `app` | the backend | read, insert, update rows. No `DELETE`, no structure changes, cannot write the audit log |
+| `shop_migrator` | `db/migrate.sh` only | everything inside this database |
+| `shop_report` | reports | read, without customer names, emails, phones or the `users` table |
+
+Passwords are in `.env`. To change one, edit it, run `docker compose up -d --wait`, then `bash db/migrate.sh`.
+
+`audit_log` is filled by triggers. At the start of every transaction the backend must run
+`SET @app_user_id = ?, @app_role = ?`, because pooled connections keep the previous user's values.

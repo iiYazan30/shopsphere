@@ -1,0 +1,63 @@
+ Container shopsphere-migrate-run-5b10a767c257 Creating 
+ Container shopsphere-migrate-run-5b10a767c257 Created 
+Flyway OSS Edition 13.15.0 by Redgate
+
+See release notes here: https://help.red-gate.com/help/flyway-cli13/help_15.aspx?topic=release-notes-and-older-versions/release-notes-for-flyway-engine
+Environment: default
+Database: jdbc:mysql:******** (MySQL 8.4)
+Schema history table `shopdb_full`.`flyway_schema_history` does not exist yet
+Successfully validated 8 migrations (execution time 00:00.185s)
+Creating Schema History table `shopdb_full`.`flyway_schema_history` with baseline ...
+Successfully baselined schema with version: 1
+Current version of schema `shopdb_full`: 1
+Migrating schema `shopdb_full` to version "2 - users"
+Migrating schema `shopdb_full` to version "3 - link customers to users"
+Migrating schema `shopdb_full` to version "4 - store status"
+Migrating schema `shopdb_full` to version "5 - product checks"
+Migrating schema `shopdb_full` to version "6 - audit log"
+Migrating schema `shopdb_full` to version "7 - order items store id"
+Successfully applied 6 migrations to schema `shopdb_full`, now at version v7 (execution time 00:29.950s)
+backfill up to id 14395922 took 415s
++----------+------------+-------+
+| items    | still_null | wrong |
++----------+------------+-------+
+| 14395922 |          0 |     0 |
++----------+------------+-------+
+ Container shopsphere-migrate-run-3d29f4f72be7 Creating 
+ Container shopsphere-migrate-run-3d29f4f72be7 Created 
+Flyway OSS Edition 13.15.0 by Redgate
+
+See release notes here: https://help.red-gate.com/help/flyway-cli13/help_15.aspx?topic=release-notes-and-older-versions/release-notes-for-flyway-engine
+Environment: default
+Database: jdbc:mysql:******** (MySQL 8.4)
+Successfully validated 9 migrations (execution time 00:00.104s)
+Current version of schema `shopdb_full`: 7
+Migrating schema `shopdb_full` to version "8 - order items store id required"
+Successfully applied 1 migration to schema `shopdb_full`, now at version v8 (execution time 02:51.360s)
+ Container shopsphere-migrate-run-576a408fd96d Creating 
+ Container shopsphere-migrate-run-576a408fd96d Created 
+Flyway OSS Edition 13.15.0 by Redgate
+
+See release notes here: https://help.red-gate.com/help/flyway-cli13/help_15.aspx?topic=release-notes-and-older-versions/release-notes-for-flyway-engine
+Environment: default
+Database: jdbc:mysql:******** (MySQL 8.4)
+Schema version: 8
+
++-----------+---------+-------------------------------+----------+---------------------+--------------------+----------+
+| Category  | Version | Description                   | Type     | Installed On        | State              | Undoable |
++-----------+---------+-------------------------------+----------+---------------------+--------------------+----------+
+| Versioned | 1       | course tables                 | SQL      |                     | Ignored (Baseline) | No       |
+|           | 1       | << Flyway Baseline >>         | BASELINE | 2026-12-28 21:41:18 | Baseline           | No       |
+| Versioned | 2       | users                         | SQL      | 2026-12-28 21:41:18 | Success            | No       |
+| Versioned | 3       | link customers to users       | SQL      | 2026-12-28 21:41:46 | Success            | No       |
+| Versioned | 4       | store status                  | SQL      | 2026-12-28 21:41:46 | Success            | No       |
+| Versioned | 5       | product checks                | SQL      | 2026-12-28 21:41:48 | Success            | No       |
+| Versioned | 6       | audit log                     | SQL      | 2026-12-28 21:41:48 | Success            | No       |
+| Versioned | 7       | order items store id          | SQL      | 2026-12-28 21:41:48 | Success            | No       |
+| Versioned | 8       | order items store id required | SQL      | 2026-12-28 21:52:26 | Success            | No       |
++-----------+---------+-------------------------------+----------+---------------------+--------------------+----------+
+
+
+real	11m15.670s
+user	0m0.515s
+sys	0m0.440s

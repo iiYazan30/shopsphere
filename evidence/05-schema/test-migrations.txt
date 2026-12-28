@@ -1,0 +1,35 @@
+== every migration, on an empty database
+ Container shopsphere-migrate-run-86a434689a11 Creating 
+ Container shopsphere-migrate-run-86a434689a11 Created 
+Successfully validated 8 migrations (execution time 00:00.083s)
+Migrating schema `shopdb_test` to version "1 - course tables"
+Migrating schema `shopdb_test` to version "2 - users"
+Migrating schema `shopdb_test` to version "3 - link customers to users"
+Migrating schema `shopdb_test` to version "4 - store status"
+Migrating schema `shopdb_test` to version "5 - product checks"
+Migrating schema `shopdb_test` to version "6 - audit log"
+Migrating schema `shopdb_test` to version "7 - order items store id"
+Migrating schema `shopdb_test` to version "8 - order items store id required"
+Successfully applied 8 migrations to schema `shopdb_test`, now at version v8 (execution time 00:02.305s)
+== same schema as shopdb_full
+PASS  163 columns, indexes, constraints and triggers are identical
+== the application account does its job
+PASS  price change is recorded with who did it  ->  1	merchant	products	100.00	120.00
+PASS  checkout's stock change is not repeated in the log  ->  stock 4, log rows 1
+PASS  merchant's stock change is recorded  ->  2
+PASS  order status change is recorded  ->  pending	paid
+== and nothing more
+PASS  app: stock below zero  ->  ERROR 3819 (HY000) at line 1: Check constraint 'ck_products_stock_not_negative' is violated.
+PASS  app: merchant without a business  ->  ERROR 3819 (HY000) at line 1: Check constraint 'ck_users_merchant_has_tenant' is violated.
+PASS  app: order item without its store  ->  ERROR 1364 (HY000) at line 1: Field 'store_id' doesn't have a default value
+PASS  app: DROP TABLE  ->  ERROR 1142 (42000) at line 1: DROP command denied to user 'app'@'127.0.0.1' for table 'products'
+PASS  app: ALTER TABLE  ->  ERROR 1142 (42000) at line 1: ALTER command denied to user 'app'@'127.0.0.1' for table 'products'
+PASS  app: DELETE  ->  ERROR 1142 (42000) at line 1: DELETE command denied to user 'app'@'127.0.0.1' for table 'orders'
+PASS  app: rewriting the audit log  ->  ERROR 1142 (42000) at line 1: UPDATE command denied to user 'app'@'127.0.0.1' for table 'audit_log'
+PASS  app: CREATE USER  ->  ERROR 1227 (42000) at line 1: Access denied; you need (at least one of) the CREATE USER privilege(s) for this 
+PASS  app: DROP TABLE in shopdb_full  ->  ERROR 1142 (42000) at line 1: DROP command denied to user 'app'@'127.0.0.1' for table 'no_such_table'
+PASS  report: reads orders  ->  1
+PASS  report: customer emails  ->  ERROR 1143 (42000) at line 1: SELECT command denied to user 'shop_report'@'127.0.0.1' for column 'email' in ta
+PASS  report: users  ->  ERROR 1142 (42000) at line 1: SELECT command denied to user 'shop_report'@'127.0.0.1' for table 'users'
+PASS  report: UPDATE  ->  ERROR 1142 (42000) at line 1: UPDATE command denied to user 'shop_report'@'127.0.0.1' for table 'orders'
+== all passed
