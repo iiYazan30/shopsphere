@@ -1,0 +1,5 @@
+# Exact versions: the generated data must be identical on every machine.
+numpy==2.5.3
+pandas==3.0.6
+Faker==40.40.0
+PyMySQL==1.2.3
