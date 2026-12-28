@@ -1,0 +1,212 @@
+################ order_by_number
+SELECT id, store_id, status, total, created_at FROM orders WHERE order_number = 'S001-00500000';
+
+-> Filter: (orders.order_number = 'S001-00500000')  (cost=635754 rows=596321) (actual time=2315..3912 rows=1 loops=1)
+    -> Table scan on orders  (cost=635754 rows=5.96e+6) (actual time=2.07..3418 rows=6e+6 loops=1)
+
+
+################ recent_orders_store (store 1)
+SELECT id, order_number, status, total, created_at FROM orders WHERE store_id = 1 ORDER BY created_at DESC LIMIT 20;
+
+-> Limit: 20 row(s)  (cost=176771 rows=20) (actual time=1337..1337 rows=20 loops=1)
+    -> Sort: orders.created_at DESC, limit input to 20 row(s) per chunk  (cost=176771 rows=1.43e+6) (actual time=1337..1337 rows=20 loops=1)
+        -> Index lookup on orders using fk_orders_store (store_id=1)  (cost=176771 rows=1.43e+6) (actual time=0.373..1246 rows=719310 loops=1)
+
+
+################ recent_orders_store (store 100)
+SELECT id, order_number, status, total, created_at FROM orders WHERE store_id = 100 ORDER BY created_at DESC LIMIT 20;
+
+-> Limit: 20 row(s)  (cost=7349 rows=20) (actual time=30.9..30.9 rows=20 loops=1)
+    -> Sort: orders.created_at DESC, limit input to 20 row(s) per chunk  (cost=7349 rows=20994) (actual time=30.9..30.9 rows=20 loops=1)
+        -> Index lookup on orders using fk_orders_store (store_id=100)  (cost=7349 rows=20994) (actual time=0.987..29.3 rows=11530 loops=1)
+
+
+################ store_orders_by_status (store 1)
+SELECT id, order_number, total, created_at FROM orders WHERE store_id = 1 AND status = 'delivered' AND created_at >= DATE_SUB('2026-12-27', INTERVAL 30 DAY) ORDER BY created_at DESC LIMIT 50;
+
+-> Limit: 50 row(s)  (cost=40563 rows=50) (actual time=1007..1007 rows=50 loops=1)
+    -> Sort: orders.created_at DESC, limit input to 50 row(s) per chunk  (cost=40563 rows=1.43e+6) (actual time=1007..1007 rows=50 loops=1)
+        -> Filter: ((orders.`status` = 'delivered') and (orders.created_at >= <cache>(('2026-12-27' - interval 30 day))))  (cost=40563 rows=1.43e+6) (actual time=954..1005 rows=12863 loops=1)
+            -> Index lookup on orders using fk_orders_store (store_id=1)  (cost=40563 rows=1.43e+6) (actual time=0.404..935 rows=719310 loops=1)
+
+
+################ store_orders_by_status (store 100)
+SELECT id, order_number, total, created_at FROM orders WHERE store_id = 100 AND status = 'delivered' AND created_at >= DATE_SUB('2026-12-27', INTERVAL 30 DAY) ORDER BY created_at DESC LIMIT 50;
+
+-> Limit: 50 row(s)  (cost=5350 rows=50) (actual time=26.3..26.3 rows=50 loops=1)
+    -> Sort: orders.created_at DESC, limit input to 50 row(s) per chunk  (cost=5350 rows=20994) (actual time=26.3..26.3 rows=50 loops=1)
+        -> Filter: ((orders.`status` = 'delivered') and (orders.created_at >= <cache>(('2026-12-27' - interval 30 day))))  (cost=5350 rows=20994) (actual time=25.3..26.3 rows=212 loops=1)
+            -> Index lookup on orders using fk_orders_store (store_id=100)  (cost=5350 rows=20994) (actual time=0.567..25.2 rows=11530 loops=1)
+
+
+################ order_search_by_city (store 1)
+SELECT id, order_number, total, created_at FROM orders WHERE store_id = 1 AND shipping_city = (SELECT city FROM customers WHERE id = 777) ORDER BY created_at DESC LIMIT 50;
+
+-> Limit: 50 row(s)  (cost=48055 rows=50) (actual time=935..935 rows=50 loops=1)
+    -> Sort: orders.created_at DESC, limit input to 50 row(s) per chunk  (cost=48055 rows=1.43e+6) (actual time=935..935 rows=50 loops=1)
+        -> Filter: (orders.shipping_city = (select #2))  (cost=48055 rows=1.43e+6) (actual time=0.387..933 rows=1201 loops=1)
+            -> Index lookup on orders using fk_orders_store (store_id=1)  (cost=48055 rows=1.43e+6) (actual time=0.343..888 rows=719310 loops=1)
+            -> Select #2 (subquery in condition; run only once)
+                -> Rows fetched before execution  (cost=0..0 rows=1) (actual time=86e-6..126e-6 rows=1 loops=1)
+
+
+################ order_search_by_city (store 100)
+SELECT id, order_number, total, created_at FROM orders WHERE store_id = 100 AND shipping_city = (SELECT city FROM customers WHERE id = 777) ORDER BY created_at DESC LIMIT 50;
+
+-> Limit: 50 row(s)  (cost=5460 rows=50) (actual time=26.5..26.5 rows=21 loops=1)
+    -> Sort: orders.created_at DESC, limit input to 50 row(s) per chunk  (cost=5460 rows=20994) (actual time=26.5..26.5 rows=21 loops=1)
+        -> Filter: (orders.shipping_city = (select #2))  (cost=5460 rows=20994) (actual time=2.01..26.5 rows=21 loops=1)
+            -> Index lookup on orders using fk_orders_store (store_id=100)  (cost=5460 rows=20994) (actual time=0.654..25.8 rows=11530 loops=1)
+            -> Select #2 (subquery in condition; run only once)
+                -> Rows fetched before execution  (cost=0..0 rows=1) (actual time=701e-6..741e-6 rows=1 loops=1)
+
+
+################ customer_search_lastname (store 1)
+SELECT id, email, first_name, last_name FROM customers WHERE store_id = 1 AND last_name LIKE 'Smi%' LIMIT 20;
+
+-> Limit: 20 row(s)  (cost=37838 rows=20) (actual time=76..174 rows=20 loops=1)
+    -> Filter: (customers.last_name like 'Smi%')  (cost=37838 rows=50621) (actual time=76..174 rows=20 loops=1)
+        -> Index lookup on customers using uq_customers_store_email (store_id=1)  (cost=37838 rows=455634) (actual time=22.8..174 rows=1298 loops=1)
+
+
+################ customer_search_lastname (store 100)
+SELECT id, email, first_name, last_name FROM customers WHERE store_id = 100 AND last_name LIKE 'Smi%' LIMIT 20;
+
+-> Limit: 20 row(s)  (cost=5126 rows=20) (actual time=5.19..7.03 rows=20 loops=1)
+    -> Filter: (customers.last_name like 'Smi%')  (cost=5126 rows=598) (actual time=5.18..7.02 rows=20 loops=1)
+        -> Index lookup on customers using uq_customers_store_email (store_id=100)  (cost=5126 rows=5386) (actual time=5.16..6.96 rows=945 loops=1)
+
+
+################ store_dashboard_kpis (store 1)
+SELECT COUNT(*), SUM(total), AVG(total) FROM orders WHERE store_id = 1 AND created_at >= DATE_SUB('2026-12-27', INTERVAL 30 DAY);
+
+-> Aggregate: count(0), sum(orders.total), avg(orders.total)  (cost=129089 rows=1) (actual time=982..982 rows=1 loops=1)
+    -> Filter: (orders.created_at >= <cache>(('2026-12-27' - interval 30 day)))  (cost=81421 rows=476680) (actual time=933..978 rows=37664 loops=1)
+        -> Index lookup on orders using fk_orders_store (store_id=1)  (cost=81421 rows=1.43e+6) (actual time=0.469..945 rows=719310 loops=1)
+
+
+################ store_dashboard_kpis (store 100)
+SELECT COUNT(*), SUM(total), AVG(total) FROM orders WHERE store_id = 100 AND created_at >= DATE_SUB('2026-12-27', INTERVAL 30 DAY);
+
+-> Aggregate: count(0), sum(orders.total), avg(orders.total)  (cost=6649 rows=1) (actual time=24.8..24.8 rows=1 loops=1)
+    -> Filter: (orders.created_at >= <cache>(('2026-12-27' - interval 30 day)))  (cost=5950 rows=6997) (actual time=23.9..24.7 rows=582 loops=1)
+        -> Index lookup on orders using fk_orders_store (store_id=100)  (cost=5950 rows=20994) (actual time=0.612..24.2 rows=11530 loops=1)
+
+
+################ top_products_store (store 1)
+SELECT p.id, p.title, SUM(oi.quantity) AS qty FROM orders o JOIN order_items oi ON oi.order_id = o.id JOIN products p ON p.id = oi.product_id WHERE o.store_id = 1 AND o.created_at >= DATE_SUB('2026-12-27', INTERVAL 30 DAY) GROUP BY p.id, p.title ORDER BY qty DESC LIMIT 10;
+
+-> Limit: 10 row(s)  (actual time=1489..1489 rows=10 loops=1)
+    -> Sort: qty DESC, limit input to 10 row(s) per chunk  (actual time=1489..1489 rows=10 loops=1)
+        -> Table scan on <temporary>  (actual time=1488..1489 rows=2543 loops=1)
+            -> Aggregate using temporary table  (actual time=1488..1488 rows=2543 loops=1)
+                -> Nested loop inner join  (cost=2.64e+6 rows=1.16e+6) (actual time=853..1377 rows=90654 loops=1)
+                    -> Nested loop inner join  (cost=1.36e+6 rows=1.16e+6) (actual time=852..1229 rows=90654 loops=1)
+                        -> Filter: (o.created_at >= <cache>(('2026-12-27' - interval 30 day)))  (cost=81421 rows=476680) (actual time=835..901 rows=37664 loops=1)
+                            -> Index lookup on o using fk_orders_store (store_id=1)  (cost=81421 rows=1.43e+6) (actual time=0.381..869 rows=719310 loops=1)
+                        -> Index lookup on oi using fk_items_order (order_id=o.id)  (cost=2.44 rows=2.44) (actual time=0.00772..0.00847 rows=2.41 loops=37664)
+                    -> Single-row index lookup on p using PRIMARY (id=oi.product_id)  (cost=1 rows=1) (actual time=0.00146..0.00149 rows=1 loops=90654)
+
+
+################ top_products_store (store 100)
+SELECT p.id, p.title, SUM(oi.quantity) AS qty FROM orders o JOIN order_items oi ON oi.order_id = o.id JOIN products p ON p.id = oi.product_id WHERE o.store_id = 100 AND o.created_at >= DATE_SUB('2026-12-27', INTERVAL 30 DAY) GROUP BY p.id, p.title ORDER BY qty DESC LIMIT 10;
+
+-> Limit: 10 row(s)  (actual time=39.1..39.1 rows=10 loops=1)
+    -> Sort: qty DESC, limit input to 10 row(s) per chunk  (actual time=39.1..39.1 rows=10 loops=1)
+        -> Table scan on <temporary>  (actual time=39..39.1 rows=209 loops=1)
+            -> Aggregate using temporary table  (actual time=39..39 rows=209 loops=1)
+                -> Nested loop inner join  (cost=42304 rows=17098) (actual time=29..37.4 rows=1404 loops=1)
+                    -> Nested loop inner join  (cost=24084 rows=17098) (actual time=27.8..33.8 rows=1404 loops=1)
+                        -> Filter: (o.created_at >= <cache>(('2026-12-27' - interval 30 day)))  (cost=5950 rows=6997) (actual time=27.7..28.7 rows=582 loops=1)
+                            -> Index lookup on o using fk_orders_store (store_id=100)  (cost=5950 rows=20994) (actual time=0.679..28.1 rows=11530 loops=1)
+                        -> Index lookup on oi using fk_items_order (order_id=o.id)  (cost=2.35 rows=2.44) (actual time=0.00767..0.00843 rows=2.41 loops=582)
+                    -> Single-row index lookup on p using PRIMARY (id=oi.product_id)  (cost=0.966 rows=1) (actual time=0.00248..0.0025 rows=1 loops=1404)
+
+
+################ daily_revenue_platform
+SELECT DATE(created_at) AS d, COUNT(*) AS orders_, SUM(total) AS revenue FROM orders WHERE created_at >= DATE_SUB('2026-12-27', INTERVAL 30 DAY) AND status IN ('paid','fulfilled','shipped','delivered') GROUP BY d ORDER BY d;
+
+-> Sort: d  (actual time=1729..1729 rows=30 loops=1)
+    -> Table scan on <temporary>  (actual time=1729..1729 rows=30 loops=1)
+        -> Aggregate using temporary table  (actual time=1729..1729 rows=30 loops=1)
+            -> Filter: ((orders.created_at >= <cache>(('2026-12-27' - interval 30 day))) and (orders.`status` in ('paid','fulfilled','shipped','delivered')))  (cost=607572 rows=993768) (actual time=1511..1641 rows=280847 loops=1)
+                -> Table scan on orders  (cost=607572 rows=5.96e+6) (actual time=0.0487..1244 rows=6e+6 loops=1)
+
+
+################ refunds_report
+SELECT o.store_id, COUNT(*) AS n, SUM(p.amount) AS refunded FROM payments p JOIN orders o ON o.id = p.order_id WHERE p.status = 'refunded' AND p.created_at >= DATE_SUB('2026-12-27', INTERVAL 90 DAY) GROUP BY o.store_id ORDER BY refunded DESC LIMIT 20;
+
+-> Limit: 20 row(s)  (actual time=2507..2507 rows=20 loops=1)
+    -> Sort: refunded DESC, limit input to 20 row(s) per chunk  (actual time=2507..2507 rows=20 loops=1)
+        -> Table scan on <temporary>  (actual time=2507..2507 rows=200 loops=1)
+            -> Aggregate using temporary table  (actual time=2507..2507 rows=200 loops=1)
+                -> Nested loop inner join  (cost=779375 rows=483027) (actual time=2113..2498 rows=26892 loops=1)
+                    -> Filter: ((p.`status` = 'refunded') and (p.created_at >= <cache>(('2026-12-27' - interval 90 day))))  (cost=610283 rows=483027) (actual time=2113..2448 rows=26892 loops=1)
+                        -> Table scan on p  (cost=610283 rows=5.8e+6) (actual time=1.95..1970 rows=5.98e+6 loops=1)
+                    -> Single-row index lookup on o using PRIMARY (id=p.order_id)  (cost=0.25 rows=1) (actual time=0.00171..0.00173 rows=1 loops=26892)
+
+
+################ events_for_session
+SELECT id, event_type, product_id, occurred_at FROM events WHERE session_id = (SELECT session_id FROM events WHERE id = 12345) ORDER BY occurred_at;
+
+-> Sort: `events`.occurred_at  (cost=4.45e+6 rows=42.7e+6) (actual time=17909..17909 rows=5 loops=1)
+    -> Filter: (`events`.session_id = (select #2))  (cost=4.45e+6 rows=42.7e+6) (actual time=15.5..17909 rows=5 loops=1)
+        -> Table scan on events  (cost=4.45e+6 rows=42.7e+6) (actual time=1.35..14329 rows=44e+6 loops=1)
+        -> Select #2 (subquery in condition; run only once)
+            -> Rows fetched before execution  (cost=0..0 rows=1) (actual time=255e-6..296e-6 rows=1 loops=1)
+
+
+################ events_by_type_store (store 1)
+SELECT event_type, COUNT(*) FROM events WHERE store_id = 1 AND occurred_at >= DATE_SUB('2026-12-27', INTERVAL 7 DAY) GROUP BY event_type;
+
+-> Table scan on <temporary>  (actual time=16933..16933 rows=7 loops=1)
+    -> Aggregate using temporary table  (actual time=16933..16933 rows=7 loops=1)
+        -> Filter: ((`events`.store_id = 1) and (`events`.occurred_at >= <cache>(('2026-12-27' - interval 7 day))))  (cost=4.43e+6 rows=1.42e+6) (actual time=16738..16903 rows=64674 loops=1)
+            -> Table scan on events  (cost=4.43e+6 rows=42.7e+6) (actual time=2.82..14261 rows=44e+6 loops=1)
+
+
+################ events_by_type_store (store 100)
+SELECT event_type, COUNT(*) FROM events WHERE store_id = 100 AND occurred_at >= DATE_SUB('2026-12-27', INTERVAL 7 DAY) GROUP BY event_type;
+
+-> Table scan on <temporary>  (actual time=15958..15958 rows=7 loops=1)
+    -> Aggregate using temporary table  (actual time=15958..15958 rows=7 loops=1)
+        -> Filter: ((`events`.store_id = 100) and (`events`.occurred_at >= <cache>(('2026-12-27' - interval 7 day))))  (cost=4.43e+6 rows=1.42e+6) (actual time=15791..15957 rows=994 loops=1)
+            -> Table scan on events  (cost=4.43e+6 rows=42.7e+6) (actual time=2.45..13818 rows=44e+6 loops=1)
+
+
+################ product_view_funnel
+SELECT COUNT(DISTINCT session_id) FROM events WHERE product_id = 1 AND event_type = 'product_view';
+
+-> Aggregate: count(distinct `events`.session_id)  (cost=4.49e+6 rows=1) (actual time=16775..16775 rows=1 loops=1)
+    -> Filter: ((`events`.event_type = 'product_view') and (`events`.product_id = 1))  (cost=4.43e+6 rows=609592) (actual time=3.92..16489 rows=84937 loops=1)
+        -> Table scan on events  (cost=4.43e+6 rows=42.7e+6) (actual time=3.91..12098 rows=44e+6 loops=1)
+
+
+################ abandoned_checkouts (store 1)
+SELECT COUNT(*) FROM events e WHERE e.store_id = 1 AND e.event_type = 'checkout_started' AND e.occurred_at >= DATE_SUB('2026-12-27', INTERVAL 7 DAY) AND NOT EXISTS (SELECT 1 FROM events x WHERE x.session_id = e.session_id AND x.event_type = 'order_placed');
+
+-> Aggregate: count(0)  (cost=1.73e+12 rows=1) (actual time=268067..268067 rows=1 loops=1)
+    -> Nested loop antijoin  (cost=867e+9 rows=8.67e+12) (actual time=267006..268067 rows=600 loops=1)
+        -> Filter: ((e.event_type = 'checkout_started') and (e.store_id = 1) and (e.occurred_at >= <cache>(('2026-12-27' - interval 7 day))))  (cost=4.43e+6 rows=203177) (actual time=18198..18342 rows=9424 loops=1)
+            -> Table scan on e  (cost=4.43e+6 rows=42.7e+6) (actual time=2.49..14565 rows=44e+6 loops=1)
+        -> Single-row index lookup on <subquery2> using <auto_distinct_key> (session_id=e.session_id)  (cost=8.69e+6..8.69e+6 rows=1) (actual time=26.5..26.5 rows=0.936 loops=9424)
+            -> Materialize with deduplication  (cost=8.69e+6..8.69e+6 rows=42.7e+6) (actual time=248808..248808 rows=6e+6 loops=1)
+                -> Filter: (x.session_id is not null)  (cost=4.43e+6 rows=42.7e+6) (actual time=4.4..30640 rows=6e+6 loops=1)
+                    -> Filter: (x.event_type = 'order_placed')  (cost=4.43e+6 rows=42.7e+6) (actual time=4.4..30301 rows=6e+6 loops=1)
+                        -> Table scan on x  (cost=4.43e+6 rows=42.7e+6) (actual time=4.39..27193 rows=44e+6 loops=1)
+
+
+################ abandoned_checkouts (store 100)
+SELECT COUNT(*) FROM events e WHERE e.store_id = 100 AND e.event_type = 'checkout_started' AND e.occurred_at >= DATE_SUB('2026-12-27', INTERVAL 7 DAY) AND NOT EXISTS (SELECT 1 FROM events x WHERE x.session_id = e.session_id AND x.event_type = 'order_placed');
+
+-> Aggregate: count(0)  (cost=1.73e+12 rows=1) (actual time=340544..340544 rows=1 loops=1)
+    -> Nested loop antijoin  (cost=867e+9 rows=8.67e+12) (actual time=340440..340544 rows=12 loops=1)
+        -> Filter: ((e.event_type = 'checkout_started') and (e.store_id = 100) and (e.occurred_at >= <cache>(('2026-12-27' - interval 7 day))))  (cost=4.45e+6 rows=203177) (actual time=20959..21103 rows=147 loops=1)
+            -> Table scan on e  (cost=4.45e+6 rows=42.7e+6) (actual time=813..17496 rows=44e+6 loops=1)
+        -> Single-row index lookup on <subquery2> using <auto_distinct_key> (session_id=e.session_id)  (cost=8.72e+6..8.72e+6 rows=1) (actual time=2173..2173 rows=0.918 loops=147)
+            -> Materialize with deduplication  (cost=8.72e+6..8.72e+6 rows=42.7e+6) (actual time=319439..319439 rows=6e+6 loops=1)
+                -> Filter: (x.session_id is not null)  (cost=4.45e+6 rows=42.7e+6) (actual time=0.395..46329 rows=6e+6 loops=1)
+                    -> Filter: (x.event_type = 'order_placed')  (cost=4.45e+6 rows=42.7e+6) (actual time=0.394..45986 rows=6e+6 loops=1)
+                        -> Table scan on x  (cost=4.45e+6 rows=42.7e+6) (actual time=0.383..42818 rows=44e+6 loops=1)
+
+

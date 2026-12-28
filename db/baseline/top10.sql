@@ -1,6 +1,7 @@
 -- The ten statement shapes that cost the most total time since the counters were reset.
 -- The MAX_EXECUTION_TIME hint is on every read of the workload, so it filters out the
--- workload's own setup queries and anything we type by hand.
+-- workload's own setup queries and anything we type by hand. (QUERY_SAMPLE_TEXT is NULL for a
+-- query that always timed out, so it cannot be used for this.)
 SELECT ROW_NUMBER() OVER (ORDER BY SUM_TIMER_WAIT DESC) AS place,
        COUNT_STAR AS execs,
        SUM_ERRORS AS timeouts,
@@ -13,6 +14,6 @@ SELECT ROW_NUMBER() OVER (ORDER BY SUM_TIMER_WAIT DESC) AS place,
        SUM_NO_INDEX_USED AS full_scans,
        DIGEST_TEXT AS query
 FROM performance_schema.events_statements_summary_by_digest
-WHERE SCHEMA_NAME = 'shopdb_full' AND QUERY_SAMPLE_TEXT LIKE '%MAX_EXECUTION_TIME(20000)%'
+WHERE SCHEMA_NAME = 'shopdb_full' AND DIGEST_TEXT LIKE 'SELECT%MAX_EXECUTION_TIME%'
 ORDER BY SUM_TIMER_WAIT DESC
 LIMIT 10;

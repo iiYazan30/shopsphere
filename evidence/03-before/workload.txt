@@ -1,0 +1,91 @@
+target full: mysql:3306/shopdb_full - sampling parameters from the live data ...
+200 stores, 6,000,000 orders, 43,999,992 events. Running 21 query shapes on 8 threads for 300s ...
+      5s        12 statements
+     10s        23 statements
+     15s        70 statements
+     20s       110 statements
+     25s       140 statements
+     30s       164 statements
+     35s       169 statements
+     40s       173 statements
+     45s       187 statements
+     50s       203 statements
+     55s       231 statements
+     60s       265 statements
+     65s       311 statements
+     70s       341 statements
+     75s       376 statements
+     80s       391 statements
+     85s       417 statements
+     90s       442 statements
+     95s       478 statements
+    100s       499 statements
+    105s       512 statements
+    110s       512 statements
+    115s       529 statements
+    120s       557 statements
+    125s       586 statements
+    130s       606 statements
+    135s       617 statements
+    140s       638 statements
+    145s       678 statements
+    150s       723 statements
+    155s       748 statements
+    160s       762 statements
+    165s       789 statements
+    170s       822 statements
+    175s       856 statements
+    180s       877 statements
+    185s       902 statements
+    190s       927 statements
+    195s       943 statements
+    200s       959 statements
+    205s       998 statements
+    210s     1,043 statements
+    215s     1,077 statements
+    220s     1,077 statements
+    225s     1,094 statements
+    230s     1,137 statements
+    235s     1,187 statements
+    240s     1,237 statements
+    245s     1,252 statements
+    250s     1,270 statements
+    255s     1,281 statements
+    260s     1,306 statements
+    265s     1,331 statements
+    270s     1,354 statements
+    275s     1,365 statements
+    280s     1,375 statements
+    285s     1,394 statements
+    290s     1,412 statements
+    295s     1,425 statements
+    300s     1,434 statements
+    305s     1,437 statements
+    310s     1,440 statements
+    315s     1,441 statements
+    320s     1,442 statements
+
+query                          execs   t/o  err    avg ms    p95 ms    max ms   total s
+events_for_session                44    43    0   20000.0   20012.5     20019     880.0
+order_by_number                   72     0    0    4971.1    6426.8     12922     357.9
+product_view_funnel               15    15    0   20003.7   20008.3     20008     300.1
+events_by_type_store              15    15    0   20003.3   20006.5     20007     300.0
+recent_orders_store              105     0    0    1086.6    4310.6      9835     114.1
+refunds_report                    16     0    0    6543.3    9133.2      9133     104.7
+abandoned_checkouts                5     5    0   20004.0   20008.3     20008     100.0
+store_orders_by_status            63     0    0    1326.7    4231.8     11922      83.6
+store_dashboard_kpis              67     0    0    1213.1    4048.7      9821      81.3
+top_products_store                27     0    0    2047.6    5959.2     10819      55.3
+daily_revenue_platform            11     0    0    4154.3    4481.5      4481      45.7
+order_search_by_city              26     0    0    1111.3    3225.5      9924      28.9
+customer_search_lastname          28     0    0     161.7     570.8       727       4.5
+order_items_for_order            177     0    0       5.0      12.3        69       0.9
+insert_event                      74     0    0      11.2      18.7        26       0.8
+customer_by_email                112     0    0       4.0      10.3        16       0.5
+payments_for_order                92     0    0       3.8       9.3        14       0.3
+product_by_sku                   122     0    0       2.8       9.0        20       0.3
+customer_order_history            73     0    0       3.1       8.5        12       0.2
+order_by_id                      214     0    0       1.0       2.8        10       0.2
+store_by_slug                     84     0    0       1.7       7.1        12       0.1
+
+1442 statements in 320s = 5 statements/s (client-side view; now compare with sys.statement_analysis)
