@@ -1,0 +1,99 @@
+// @vitest-environment jsdom
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { MemoryRouter } from 'react-router'
+import { afterEach, expect, it, vi } from 'vitest'
+import { sampleProducts, sampleStore } from '../sample/sample-data'
+import { DataTable } from './DataTable'
+import { ProductCard } from './ProductCard'
+import { SiteHeader } from './SiteHeader'
+import { EmptyState, ErrorState, LoadingState } from './States'
+
+afterEach(cleanup)
+
+it('shows the site links and supplied cart count, and submits the search', () => {
+  const search = vi.fn()
+  render(
+    <MemoryRouter>
+      <SiteHeader cartCount={3} links={[{ label: 'Theme', to: '/theme' }]} onSearch={search} />
+    </MemoryRouter>,
+  )
+
+  expect(screen.getByRole('link', { name: 'ShopSphere' }).getAttribute('href')).toBe('/')
+  expect(screen.getByRole('link', { name: 'Theme' }).getAttribute('href')).toBe('/theme')
+  expect(screen.getByText('Cart (3)')).toBeTruthy()
+  fireEvent.change(screen.getByRole('searchbox'), { target: { value: '  mug  ' } })
+  fireEvent.submit(screen.getByRole('search'))
+  expect(search).toHaveBeenCalledWith('mug')
+})
+
+it('renders the product and uses the supplied store currency', () => {
+  const product = sampleProducts[0]
+  const add = vi.fn()
+  const { container } = render(
+    <ProductCard product={product} store={{ ...sampleStore, currency: 'EUR' }} onAddToCart={add} />,
+  )
+
+  expect(screen.getByRole('heading', { name: 'Ceramic Mug' })).toBeTruthy()
+  expect(screen.getByText(sampleStore.name)).toBeTruthy()
+  expect(screen.getByText('€48.00')).toBeTruthy()
+  expect(container.querySelector('svg[aria-hidden="true"] path')).toBeTruthy()
+  fireEvent.click(screen.getByRole('button', { name: /add to cart/i }))
+  expect(add).toHaveBeenCalledWith(product)
+})
+
+it('replaces the add-to-cart action with Sold out at zero stock', () => {
+  render(<ProductCard product={sampleProducts[1]} store={sampleStore} onAddToCart={vi.fn()} />)
+
+  expect(screen.getByText('Sold out')).toBeTruthy()
+  expect(screen.queryByRole('button', { name: /add to cart/i })).toBeNull()
+})
+
+it('associates table headers and caption and aligns numeric cells', () => {
+  render(
+    <DataTable
+      caption="Orders"
+      rows={[{ id: 'SS-1', items: 2 }]}
+      rowKey={row => row.id}
+      columns={[
+        { id: 'order', heading: 'Order', cell: row => row.id },
+        { id: 'items', heading: 'Items', cell: row => row.items, numeric: true },
+      ]}
+    />,
+  )
+
+  expect(screen.getByRole('table', { name: 'Orders' })).toBeTruthy()
+  expect(screen.getByRole('region', { name: 'Orders' }).tabIndex).toBe(0)
+  expect(screen.getAllByRole('columnheader').map(header => header.getAttribute('scope'))).toEqual(['col', 'col'])
+  expect(screen.getByRole('columnheader', { name: 'Items' }).classList.contains('end')).toBe(true)
+  expect(screen.getByRole('cell', { name: '2' }).classList.contains('end')).toBe(true)
+})
+
+it('announces loading and renders the stitched borders without a product', () => {
+  const { container } = render(<LoadingState />)
+
+  expect(screen.getByRole('status').textContent).toBe('Loading products')
+  expect(container.querySelectorAll('svg path')).toHaveLength(2)
+  expect(screen.queryByRole('img')).toBeNull()
+})
+
+it('renders the empty state and invokes its action', () => {
+  const action = vi.fn()
+  render(<EmptyState message="Your cart is empty." actionLabel="Browse products" onAction={action} />)
+
+  expect(screen.getByRole('status').textContent).toBe('Your cart is empty.')
+  fireEvent.click(screen.getByRole('button', { name: 'Browse products' }))
+  expect(action).toHaveBeenCalledOnce()
+})
+
+it('announces the error and supports optional retry', () => {
+  const retry = vi.fn()
+  const error = { title: 'Orders unavailable', detail: 'We could not load the orders.' }
+  const { rerender } = render(<ErrorState {...error} onRetry={retry} />)
+
+  expect(screen.getByRole('heading', { name: error.title })).toBeTruthy()
+  expect(screen.getByRole('alert').textContent).toContain(error.detail)
+  fireEvent.click(screen.getByRole('button', { name: 'Try again' }))
+  expect(retry).toHaveBeenCalledOnce()
+  rerender(<ErrorState {...error} />)
+  expect(screen.queryByRole('button', { name: 'Try again' })).toBeNull()
+})

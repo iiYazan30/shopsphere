@@ -62,13 +62,21 @@ function productColors({ id, title }) {
 export function productTile(product) {
   const sprite = spriteFor(product);
   const colors = productColors(product);
-  const border = BORDERS[product.id % BORDERS.length];
-  const [motif, line] = BORDER_COLORS[product.id % BORDER_COLORS.length];
+  return drawTile(product.id, (x, y) => colors[sprite?.[y - 10]?.[x - 8]] ?? null);
+}
+
+export function productTileBorder(id) {
+  return drawTile(id, () => null);
+}
+
+function drawTile(id, productColor) {
+  const border = BORDERS[id % BORDERS.length];
+  const [motif, line] = BORDER_COLORS[id % BORDER_COLORS.length];
   return draw(48, 52, (x, y) => {
     const edge = Math.min(y, 51 - y);
     if (edge === 1 || edge === 9) return line;
     if (edge >= 3 && edge <= 7) return border[edge - 3][x % 8] === 'x' ? motif : null;
-    return colors[sprite?.[y - 10]?.[x - 8]] ?? null;
+    return productColor(x, y);
   });
 }
 
