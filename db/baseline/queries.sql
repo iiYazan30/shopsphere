@@ -39,3 +39,6 @@ SELECT COUNT(DISTINCT session_id) FROM events WHERE product_id = 1 AND event_typ
 
 -- abandoned_checkouts
 SELECT COUNT(*) FROM events e WHERE e.store_id = :store AND e.event_type = 'checkout_started' AND e.occurred_at >= DATE_SUB('2026-12-27', INTERVAL 7 DAY) AND NOT EXISTS (SELECT 1 FROM events x WHERE x.session_id = e.session_id AND x.event_type = 'order_placed');
+
+-- store_orders_by_status_rare
+SELECT id, order_number, total, created_at FROM orders WHERE store_id = :store AND status = 'pending' AND created_at >= DATE_SUB('2026-12-27', INTERVAL 60 DAY) ORDER BY created_at DESC LIMIT 50;
