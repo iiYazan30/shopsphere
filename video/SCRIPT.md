@@ -313,14 +313,14 @@ MSYS_NO_PATHCONV=1 docker compose exec -T backup-scheduler tail -15 /backups/sch
 ```
 
 **Say:**
-> Our backups start by themselves: a full one every Friday at nine in the evening, and a daily one with only the changed
+> Our backups start by themselves: a full one every Friday at nine, and a daily one with only the changed
 > pages. Here are the last backup and the next one.
 >
 > In the history, START and DONE are normal runs. The MISSED and FAILED lines are from our own test. The scheduler reports a
 > problem and tries again.
 >
 > Another service copies the binary log all the time. So the RPO, the data we can lose, is not one day: in our test it was at most
-> ⟨two hundred seventy-one⟩ milliseconds. The RTO is the time to repair the shop. You will see it now.
+> ⟨two hundred seventy-one⟩ milliseconds. The RTO is the time to repair the shop: that is next.
 
 **Expect:** `last full ..., last backup ..., next full ..., next daily ...`, up to five problem lines, then the history. The first
 run on the real schedule started by itself at 21:00:12 on 29 December and took 25 s; a full one took 122 s.
