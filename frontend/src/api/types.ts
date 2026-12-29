@@ -65,3 +65,61 @@ export interface MerchantRegistration extends Registration {
   businessName: string
   countryCode: string
 }
+
+export interface CartItem {
+  productId: number
+  title: string | null
+  category: string | null
+  unitPrice: number | null
+  quantity: number
+  lineTotal: number | null
+  stockQty: number
+  available: boolean
+}
+
+export interface Cart {
+  store: Store | null
+  items: CartItem[]
+  itemCount: number
+  subtotal: number
+  shippingFee: number
+  total: number
+}
+
+export interface PlacedOrder {
+  id: number
+  orderNumber: string
+  status: string
+  currency: string
+  total: number
+}
+
+export interface OrderRow extends PlacedOrder {
+  itemCount: number
+  storeName: string
+  storeSlug: string
+  createdAt: string
+}
+
+export interface OrderPage {
+  items: OrderRow[]
+  nextCursor: string | null
+}
+
+export interface OrderDetail {
+  order: OrderRow & {
+    subtotal: number
+    shippingFee: number
+    discount: number
+    shippingCity: string
+    shippingCountry: string
+  }
+  items: {
+    productId: number
+    title: string
+    quantity: number
+    unitPrice: number
+    lineTotal: number
+  }[]
+  payments: { provider: string; status: string; amount: number; createdAt: string }[]
+}

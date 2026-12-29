@@ -5,12 +5,7 @@ import type { User } from '../../api/types'
 import { useSession } from '../../app/session'
 import { usePageTitle } from '../../app/usePageTitle'
 import { ErrorState, LoadError, LoadingState, NotFound } from '../../components/States'
-
-const countries = [
-  ['PS', 'Palestine'], ['JO', 'Jordan'], ['EG', 'Egypt'], ['SA', 'Saudi Arabia'],
-  ['AE', 'United Arab Emirates'], ['TR', 'Türkiye'], ['DE', 'Germany'],
-  ['GB', 'United Kingdom'], ['IN', 'India'], ['US', 'United States'],
-]
+import { countries } from './countries'
 
 function destination(user: User, next: string | null) {
   if (next?.startsWith('/') && !next.startsWith('//') && !/[\\\u0000-\u001f\u007f]/.test(next)) return next
@@ -27,18 +22,19 @@ export function AccountPage({ mode }: { mode: Mode }) {
   const title = mode === 'signin' ? 'Sign in' : 'Register'
   usePageTitle(title)
 
-  if (user) return <Navigate to={destination(user, mode === 'signin' ? params.get('next') : null)} replace />
+  const next = params.get('next')
+  if (user) return <Navigate to={destination(user, mode === 'signin' || user.role === 'customer' ? next : null)} replace />
   return (
     <div className="page-content account-page">
       <h1>{title}</h1>
       {status === 'loading' ? <LoadingState label="Checking your session" />
         : error ? <LoadError error={error} detail="We could not check your session." onRetry={reload} />
-          : <AccountForm key={mode} mode={mode} />}
+          : <AccountForm key={mode} mode={mode} next={next} />}
     </div>
   )
 }
 
-function AccountForm({ mode }: { mode: Mode }) {
+function AccountForm({ mode, next }: { mode: Mode; next: string | null }) {
   const { signIn, register, registerMerchant } = useSession()
   const form = useRef<HTMLFormElement>(null)
   const signingIn = mode === 'signin'
@@ -144,7 +140,7 @@ function AccountForm({ mode }: { mode: Mode }) {
           {sending ? (signingIn ? 'Signing in…' : 'Creating account…') : signingIn ? 'Sign in' : 'Create account'}
         </button>
       </form>
-      {signingIn && <Link to="/register">Register</Link>}
+      {signingIn && <Link to={next === null ? '/register' : `/register?next=${encodeURIComponent(next)}`}>Register</Link>}
     </>
   )
 }

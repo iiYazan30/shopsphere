@@ -4,6 +4,7 @@ import type { ProductDetail, ProductPage as ProductPageResponse } from '../../ap
 import { useLoad } from '../../api/useLoad'
 import { usePageTitle } from '../../app/usePageTitle'
 import { ProductCard } from '../../components/ProductCard'
+import { AddToCart } from '../../components/AddToCart'
 import { EmptyState, LoadError, LoadingState, NotFound } from '../../components/States'
 import { money } from '../../money'
 import { Stitched } from '../../theme/Stitched.jsx'
@@ -44,6 +45,7 @@ function ProductDetails({ product }: { product: ProductDetail }) {
           </div>
           <p>{stockQty === 0 ? 'Sold out' : stockQty <= 5 ? `Only ${stockQty} left` : 'In stock'}</p>
           <p className="muted">{sku}</p>
+          <AddToCart product={product} withQuantity />
         </div>
       </section>
       <section className="catalog-results" aria-labelledby="related-products">

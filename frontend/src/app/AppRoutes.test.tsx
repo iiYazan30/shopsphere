@@ -85,7 +85,7 @@ it('shows the real home catalog and total', async () => {
   expect(fetchMock).toHaveBeenCalledWith('/api/products?sort=newest&limit=8', expect.anything())
   expect(fetchMock).toHaveBeenCalledWith('/api/stores?limit=8', expect.anything())
   expect(screen.queryByRole('search')).toBeNull()
-  expect(screen.queryByText(/Cart \(/)).toBeNull()
+  expect(screen.getByRole('link', { name: 'Cart (0)' }).getAttribute('href')).toBe('/cart')
 })
 
 it('shows the theme preview with no catalog requests and no theme link', async () => {

@@ -58,7 +58,7 @@ export function ThemePage() {
         {products.length ? (
           <div className="product-grid">
             {products.map(product => (
-              <ProductCard key={product.id} product={product} />
+              <ProductCard key={product.id} product={product} preview />
             ))}
           </div>
         ) : <EmptyState message={sampleStates.empty} actionLabel="Show all products" onAction={browseProducts} />}

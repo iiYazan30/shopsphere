@@ -6,6 +6,7 @@ import { sampleProducts, sampleStore } from '../sample/sample-data'
 import { StitchDefs, Stitched } from '../theme/Stitched.jsx'
 import { footerBand } from '../theme/stitch.js'
 import { useSession } from './session'
+import { availableItemCount, useCart } from './cart'
 import { usePageFocus } from './usePageTitle'
 
 export function AppLayout() {
@@ -15,6 +16,10 @@ export function AppLayout() {
   const [signingOut, setSigningOut] = useState(false)
   const [signOutError, setSignOutError] = useState('')
   const { user, status, signOut } = useSession()
+  const { cart } = useCart()
+  const cartCount = !user || user.role === 'customer'
+    ? availableItemCount(cart)
+    : undefined
   const navigate = useNavigate()
   const footerArt = useMemo(() => footerBand(), [])
 
@@ -40,7 +45,7 @@ export function AppLayout() {
       <StitchDefs />
       <a className="skip-link" href="#main">Skip to content</a>
       <SiteHeader user={user} loading={status === 'loading'} onSignOut={() => void logout()} signingOut={signingOut}
-        onSearch={theme ? search : undefined} />
+        cartCount={cartCount} onSearch={theme ? search : undefined} />
       {signOutError && <p className="header-error" role="alert">{signOutError}</p>}
       <main id="main" tabIndex={-1} ref={main}>
         {theme && <StoreBand store={sampleStore} description={`${sampleProducts.length} products`} productsHref="#products" />}

@@ -1,0 +1,118 @@
+import { Link, useParams, useSearchParams } from 'react-router'
+import { apiFetch, type ApiPath } from '../../api/client'
+import type { OrderDetail, OrderPage, OrderRow } from '../../api/types'
+import { useKeyset } from '../../api/useKeyset'
+import { useLoad } from '../../api/useLoad'
+import { usePageTitle } from '../../app/usePageTitle'
+import { DataTable, type TableColumn } from '../../components/DataTable'
+import { OrderTotals } from '../../components/OrderTotals'
+import { ProductThumb } from '../../components/ProductThumb'
+import { LoadError, LoadingState, NotFound } from '../../components/States'
+import { money } from '../../money'
+import { countries } from '../account/countries'
+
+const dateFormat = new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeStyle: 'short' })
+
+function OrderDate({ value }: { value: string }) {
+  // The database keeps UTC; the page shows the reader's own clock.
+  const date = new Date(`${value}Z`)
+  return <time dateTime={value}>{Number.isNaN(date.getTime()) ? value : dateFormat.format(date)}</time>
+}
+
+function statusWords(status: string) {
+  const words = status.replaceAll('_', ' ')
+  return words.charAt(0).toUpperCase() + words.slice(1)
+}
+
+function paymentStatus(provider: string, status: string) {
+  if (provider === 'cod' && status === 'authorized') return 'Pay on delivery'
+  if (status === 'captured') return 'Paid'
+  if (status === 'failed') return 'Not paid'
+  return statusWords(status)
+}
+
+function storePath(slug: string) {
+  return `/stores/${encodeURIComponent(slug)}`
+}
+
+const columns: TableColumn<OrderRow>[] = [
+  { id: 'number', heading: 'Order number', cell: row => <Link className="order-link" to={`/orders/${row.id}`}>{row.orderNumber}</Link> },
+  { id: 'date', heading: 'Date', cell: row => <OrderDate value={row.createdAt} /> },
+  { id: 'store', heading: 'Store', cell: row => row.storeName },
+  { id: 'status', heading: 'Status', cell: row => statusWords(row.status) },
+  { id: 'items', heading: 'Products', numeric: true, cell: row => row.itemCount },
+  { id: 'total', heading: 'Total', numeric: true, cell: row => money(row.total, row.currency) },
+]
+
+function readOrders(path: ApiPath, signal: AbortSignal) {
+  return apiFetch<OrderPage>(path, { signal })
+}
+
+export function OrdersPage() {
+  usePageTitle('My orders')
+  const { items, error, loading, hasMore, loadMore } = useKeyset('/my/orders', readOrders)
+  return <div className="page-content order-page">
+    <h1 className="order-heading band-dark">My orders</h1>
+    {items.length > 0 && <DataTable caption="Orders" columns={columns} rows={items} rowKey={row => row.id} />}
+    {!items.length && loading && <LoadingState label="Loading orders" />}
+    {!!error && <LoadError error={error} detail="We could not load your orders." onRetry={() => void loadMore()} />}
+    {!loading && !error && !items.length && <div className="content-state">
+      <p role="status">You have no orders yet.</p>
+      <Link className="button" to="/products">Browse products</Link>
+    </div>}
+    {hasMore && !error && <button className="button button-outline" type="button" disabled={loading}
+      onClick={() => void loadMore()}>Show more</button>}
+  </div>
+}
+
+export function OrderDetailPage() {
+  const { orderId } = useParams<'orderId'>()
+  const [params] = useSearchParams()
+  const valid = !!orderId && /^[1-9][0-9]*$/.test(orderId)
+  const { data, error, loading, reload } = useLoad<OrderDetail>(valid ? `/my/orders/${orderId}` : null)
+  usePageTitle(data?.order.orderNumber ?? 'Order')
+  return <div className="page-content order-page">
+    {!valid ? <NotFound /> : loading ? <LoadingState label="Loading order" />
+      : data ? <OrderDetails data={data} placed={params.get('placed') === '1'} />
+        : <LoadError error={error} detail="We could not load this order." onRetry={reload} />}
+  </div>
+}
+
+function OrderDetails({ data, placed }: { data: OrderDetail; placed: boolean }) {
+  const { order, items, payments } = data
+  const country = countries.find(([code]) => code === order.shippingCountry)?.[1] ?? order.shippingCountry
+  return <>
+    <h1 className="order-heading band-dark">{order.orderNumber}</h1>
+    {placed && <p role="status">Thank you. Your order is placed.</p>}
+    <dl className="order-facts">
+      <dt>Status</dt><dd>{statusWords(order.status)}</dd>
+      <dt>Date</dt><dd><OrderDate value={order.createdAt} /></dd>
+      <dt>Store</dt><dd><Link className="order-link" to={storePath(order.storeSlug)}>{order.storeName}</Link></dd>
+      <dt>Shipping address</dt><dd>{order.shippingCity}, {country}</dd>
+    </dl>
+    <ul className="order-lines" aria-label="Order items">
+      {items.map(item => <li className="order-line" key={item.productId}>
+        <div className="order-line-product">
+          <ProductThumb id={item.productId} title={item.title} />
+          <div>
+            <Link className="order-link" to={`/products/${item.productId}`}>{item.title}</Link>
+            <p className="number">{item.quantity} × {money(item.unitPrice, order.currency)}</p>
+          </div>
+        </div>
+        <p className="number">{money(item.lineTotal, order.currency)}</p>
+      </li>)}
+    </ul>
+    <section className="order-summary" aria-label="Order totals">
+      <OrderTotals {...order} />
+    </section>
+    <section aria-labelledby="order-payment">
+      <h2 id="order-payment">Payment</h2>
+      {payments.length ? <ul className="payment-list">
+        {payments.map((payment, index) => <li key={index}>
+          {payment.provider === 'cod' ? 'Cash on delivery' : payment.provider === 'card' ? 'Card' : statusWords(payment.provider)}
+          {' · '}{paymentStatus(payment.provider, payment.status)}
+        </li>)}
+      </ul> : <p>Payment details are unavailable.</p>}
+    </section>
+  </>
+}

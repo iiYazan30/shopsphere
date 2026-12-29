@@ -34,13 +34,14 @@ export function SiteHeader({ cartCount, onSearch, user, loading, onSignOut, sign
       <div className="site-account">
         {user ? (
           <>
-            <span>{user.fullName}</span>
+            <span className="account-name">{user.fullName}</span>
+            {user.role === 'customer' && <NavLink to="/orders">My orders</NavLink>}
             {user.role === 'merchant' && <NavLink to="/merchant">My stores</NavLink>}
             {user.role === 'admin' && <NavLink to="/admin">Admin</NavLink>}
             <button className="button button-outline" type="button" disabled={signingOut} onClick={onSignOut}>Sign out</button>
           </>
         ) : !loading && <NavLink to="/signin">Sign in</NavLink>}
-        {cartCount !== undefined && <span className="cart-count number" aria-live="polite">Cart ({cartCount})</span>}
+        {cartCount !== undefined && <Link to="/cart" className="cart-count number" aria-live="polite">Cart ({cartCount})</Link>}
       </div>
     </header>
   )

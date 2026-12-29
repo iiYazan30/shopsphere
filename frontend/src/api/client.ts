@@ -52,8 +52,8 @@ export async function apiFetch<T>(path: ApiPath, init?: RequestInit): Promise<T>
   return response.json() as Promise<T>
 }
 
-export function sendJson<T>(method: Method, path: ApiPath, body?: object) {
-  return apiFetch<T>(path, body === undefined
-    ? { method }
-    : { method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+export function sendJson<T>(method: Method, path: ApiPath, body?: object, extraHeaders?: HeadersInit) {
+  const headers = new Headers(extraHeaders)
+  if (body !== undefined) headers.set('Content-Type', 'application/json')
+  return apiFetch<T>(path, { method, headers, body: body === undefined ? undefined : JSON.stringify(body) })
 }
