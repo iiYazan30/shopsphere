@@ -41,7 +41,7 @@ class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/api/stores/**", "/api/products/**", "/api/categories").permitAll()
                         .requestMatchers("/api/merchant/**").hasRole("MERCHANT")
                         .requestMatchers("/api/admin/**").hasRole("ADMIN")
-                        .requestMatchers("/api/cart/**", "/api/my/**").hasRole("CUSTOMER")
+                        .requestMatchers("/api/cart/**", "/api/checkout", "/api/my/**").hasRole("CUSTOMER")
                         .anyRequest().authenticated())
                 // The browser reads the XSRF-TOKEN cookie and sends it back in the X-XSRF-TOKEN header.
                 .csrf(csrf -> csrf.spa())

@@ -33,6 +33,7 @@ GRANT SELECT, INSERT, UPDATE ON $db.products  TO 'app'@'%';
 GRANT SELECT, INSERT, UPDATE ON $db.customers TO 'app'@'%';
 GRANT SELECT, INSERT, UPDATE ON $db.orders    TO 'app'@'%';
 GRANT SELECT, INSERT, UPDATE ON $db.payments  TO 'app'@'%';
+GRANT SELECT, INSERT, UPDATE ON $db.checkout_requests TO 'app'@'%';
 GRANT SELECT, INSERT ON $db.order_items TO 'app'@'%';
 GRANT SELECT, INSERT ON $db.events      TO 'app'@'%';
 GRANT SELECT ON $db.audit_log TO 'app'@'%';

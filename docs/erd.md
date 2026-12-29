@@ -8,6 +8,7 @@ append-only log without foreign keys.
 ```mermaid
 erDiagram
   customers ||--o{ orders : "customer_id"
+  orders |o--o{ checkout_requests : "order_id"
   orders ||--o{ order_items : "order_id"
   orders ||--o{ payments : "order_id"
   products ||--o{ order_items : "product_id"
@@ -16,6 +17,7 @@ erDiagram
   stores ||--o{ products : "store_id"
   tenants ||--o{ stores : "tenant_id"
   tenants |o--o{ users : "tenant_id"
+  users ||--o{ checkout_requests : "user_id"
   users |o--o{ customers : "user_id"
   stores ||..o{ order_items : "store_id"
   stores ||..o{ events : "store_id"
@@ -35,6 +37,12 @@ erDiagram
     bigint row_id
     json old_values
     json new_values
+  }
+  checkout_requests {
+    bigint user_id PK
+    varchar request_key PK
+    bigint order_id FK "optional"
+    datetime created_at
   }
   customers {
     bigint id PK

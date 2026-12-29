@@ -55,5 +55,14 @@ send -o /dev/null -X DELETE "$API/api/cart"
 time_it "put a product in the cart"                -X PUT "$API/api/cart/items/$p1" -d '{"quantity":2}'
 time_it "put another"                              -X PUT "$API/api/cart/items/$p2" -d '{"quantity":1}'
 time_it "the cart"                                 "$API/api/cart"
+if [ "${CHECKOUT:-0}" = 1 ]; then # places 5 real orders, so only when asked
+  for _ in 1 2 3 4 5; do
+    send -o /dev/null -X PUT "$API/api/cart/items/$p1" -d "{\"quantity\":1}"
+    total=$(send "$API/api/cart" | json .total)
+    send -o /dev/null -w "checkout with 2 products: %{http_code} %{time_total} s\n" "$API/api/checkout" -H "Idempotency-Key: $(node -p "crypto.randomUUID()")" \
+      -d "{\"paymentMethod\":\"card\",\"expectedTotal\":$total,\"city\":\"Nablus\",\"countryCode\":\"PS\"}"
+    send -o /dev/null -X PUT "$API/api/cart/items/$p2" -d "{\"quantity\":1}"
+  done
+fi
 send -o /dev/null -X DELETE "$API/api/cart"
 [ $failed = 0 ] && echo "== every request under $LIMIT_MS ms" || { echo "== SOMETHING IS WRONG"; exit 1; }

@@ -1,0 +1,24 @@
+ok       stores                                               first   66   median   17   slowest   66 ms     2.3 KB
+ok       categories                                           first  158   median   58   slowest  158 ms     0.4 KB
+ok       store rodriguez-figueroa-and-sanchez                 first   25   median   20   slowest   30 ms     0.1 KB
+ok         its products, newest                               first   51   median   34   slowest   51 ms     5.4 KB
+ok         one category, cheapest first                       first   29   median   30   slowest   56 ms     5.3 KB
+ok       store abbott-munoz-kids-190                          first   17   median   16   slowest   19 ms     0.1 KB
+ok         its products, newest                               first   21   median   16   slowest   21 ms     4.6 KB
+ok         one category, cheapest first                       first   17   median   16   slowest   18 ms     1.1 KB
+ok       whole market, newest                                 first   21   median   16   slowest   21 ms     5.3 KB
+ok       whole market, one category, dearest                  first   38   median   37   slowest   54 ms     4.9 KB
+ok       whole market, cheapest first, second page            first   85   median   75   slowest  127 ms    19.9 KB
+ok       one product                                          first   19   median   13   slowest   19 ms     0.2 KB
+ok       my orders (3,892 of them), first page                first  437   median   26   slowest  437 ms     4.6 KB
+ok       my orders, page 21 of 100                            first   26   median   24   slowest   33 ms    23.3 KB
+ok       one of my orders                                     first   34   median   16   slowest   34 ms     1.0 KB
+ok       put a product in the cart                            first  172   median   18   slowest  172 ms     0.3 KB
+ok       put another                                          first   18   median   17   slowest   21 ms     0.5 KB
+ok       the cart                                             first   16   median   13   slowest   16 ms     0.5 KB
+checkout with 2 products: 201 0.145262 s
+checkout with 2 products: 201 0.045154 s
+checkout with 2 products: 201 0.070811 s
+checkout with 2 products: 201 0.048478 s
+checkout with 2 products: 201 0.046298 s
+== every request under 1000 ms

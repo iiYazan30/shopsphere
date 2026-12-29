@@ -14,8 +14,8 @@ rm -r data/full                                                              # t
   same weekdays. Refunds and `updated_at` run about a week past that, as in the original.
 - `load.sh` refuses to touch existing tables unless you pass `--replace`, which drops the whole
   database. Run `db/migrate.sh` after every load.
-- `innodb_flush_log_at_trx_commit` is 2 in `compose.yaml` for the load. It goes back to 1
-  before the checkout is built.
+- For a faster load, first run `SET GLOBAL innodb_flush_log_at_trx_commit = 2` as root, and set it back to 1 after.
+  With 2, a power cut can lose the last second of orders.
 
 # Changing the schema
 

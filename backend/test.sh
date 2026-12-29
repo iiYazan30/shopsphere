@@ -4,4 +4,5 @@
 set -euo pipefail
 trap 'bash db/test-db.sh drop' EXIT
 bash db/test-db.sh create | tail -1
+rm -rf backend/target/surefire-reports
 (cd backend && mvn -q test "$@") && echo "Backend tests passed: $(cat backend/target/surefire-reports/*.txt | awk -F'[:,]' '/Tests run/ {n+=$2} END {print n}')"

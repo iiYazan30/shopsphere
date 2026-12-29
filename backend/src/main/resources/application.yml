@@ -9,9 +9,10 @@ spring:
     username: "${DB_USER:app}"
     password: "${APP_DB_PASSWORD:}"
     hikari:
-      maximum-pool-size: ${DB_POOL_SIZE:10}
+      maximum-pool-size: ${DB_POOL_SIZE:30}
       initialization-fail-timeout: -1
-      connection-timeout: 2000
+      # Buyers of one product wait for each other's commit. Measured by backend/oversell-demo.sh.
+      connection-timeout: 10000
   sql:
     init:
       mode: never

@@ -1,0 +1,9 @@
+320 customers with one piece each in the cart, 100 pieces in stock. All check out now:
+  201: 100 customers (slowest answer 3663 ms)
+  409: 220 customers (slowest answer 4784 ms)
+  finished in 4.8 s
++------------+--------+-------------+----------+---------------+
+| stock_left | orders | pieces_sold | payments | half_finished |
++------------+--------+-------------+----------+---------------+
+|          0 |    100 |         100 |      100 |             0 |
++------------+--------+-------------+----------+---------------+

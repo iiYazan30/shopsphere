@@ -7,8 +7,8 @@ services:
     command:
       - --innodb-buffer-pool-size=3G
       - --innodb-redo-log-capacity=1G
-      # Fast bulk load only. Must go back to 1 before the checkout exists (plan step 11).
-      - --innodb-flush-log-at-trx-commit=2
+      # Every commit is on disk before the customer hears "ordered".
+      - --innodb-flush-log-at-trx-commit=1
       - --local-infile=ON
       - --slow-query-log=ON
       - --slow-query-log-file=/var/lib/mysql/slow.log

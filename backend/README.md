@@ -7,6 +7,7 @@ and the passwords in `../.env`.
 cd backend && mvn spring-boot:run -Dspring-boot.run.profiles=demo   # http://localhost:8081
 bash backend/test.sh                                                # all tests, from the repo root
 bash backend/isolation-demo.sh                                      # needs the running demo profile
+bash backend/oversell-demo.sh                                       # 320 customers, 100 pieces; needs the built jar
 bash backend/speed-check.sh                                         # the same, about 20 seconds
 ```
 
@@ -23,6 +24,7 @@ The tests run on `shopdb_test`, which `test.sh` builds from the migrations and d
 | `tenancy` | `StoreAccess`: the one place that decides whether a store belongs to the signed-in merchant |
 | `audit` | Tells MySQL who is acting, for the `audit_log` triggers |
 | `catalog`, `orders`, `cart` | Browsing, "my orders", and the cart in Redis |
+| `checkout` | The order transaction (`OrderWriter`) and repeated requests |
 | `merchant`, `admin` | Endpoints of each role |
 | `error` | Every error as `application/problem+json` |
 
@@ -49,6 +51,7 @@ The tests run on `shopdb_test`, which `test.sh` builds from the migrations and d
 | Anyone | `GET /api/categories`, `/api/stores?after=&limit=`, `/api/stores/{slug}`, `/api/stores/{slug}/products?category=&sort=&cursor=&limit=`, `/api/products?category=&sort=&cursor=&limit=`, `/api/products/{productId}` |
 | Customer | `GET /api/my/orders?cursor=&limit=`, `/api/my/orders/{orderId}` |
 | Customer | `GET`, `DELETE /api/cart`; `PUT /api/cart/items/{productId}?replace=true`; `DELETE /api/cart/items/{productId}` |
+| Customer | `POST /api/checkout` with an `Idempotency-Key` header |
 
 A `POST`, `PUT`, `PATCH` or `DELETE` must repeat the `XSRF-TOKEN` cookie in the `X-XSRF-TOKEN` header.
 

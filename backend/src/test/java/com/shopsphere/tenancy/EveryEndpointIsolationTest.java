@@ -73,7 +73,7 @@ class EveryEndpointIsolationTest extends ApiTest {
     @TestFactory
     Stream<DynamicTest> merchantAndAdminEndpointsNeedSigningIn() {
         Business any = business();
-        return Stream.of("/api/merchant", "/api/admin", "/api/my", "/api/cart").flatMap(area ->
+        return Stream.of("/api/merchant", "/api/admin", "/api/my", "/api/cart", "/api/checkout").flatMap(area ->
                 each(area, e -> expect(401, e, fill(e, any, any), request -> request)));
     }
 
@@ -88,7 +88,8 @@ class EveryEndpointIsolationTest extends ApiTest {
                 each("/api/admin", e -> expect(403, e, fill(e, any, any), as(customer))),
                 each("/api/admin", e -> expect(403, e, fill(e, any, any), as(any.merchant()))),
                 each("/api/my", e -> expect(403, e, fill(e, any, any), as(any.merchant()))),
-                each("/api/cart", e -> expect(403, e, fill(e, any, any), as(any.merchant())))
+                each("/api/cart", e -> expect(403, e, fill(e, any, any), as(any.merchant()))),
+                each("/api/checkout", e -> expect(403, e, fill(e, any, any), as(any.merchant())))
         ).flatMap(tests -> tests);
     }
 

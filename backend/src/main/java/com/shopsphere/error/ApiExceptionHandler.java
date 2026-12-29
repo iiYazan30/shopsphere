@@ -8,6 +8,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
+import org.springframework.jdbc.CannotGetJdbcConnectionException;
+import org.springframework.transaction.CannotCreateTransactionException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -27,6 +29,14 @@ class ApiExceptionHandler extends ResponseEntityExceptionHandler {
         return handleExceptionInternal(exception, null, HttpHeaders.EMPTY, HttpStatus.INTERNAL_SERVER_ERROR, request);
     }
 
+    /** No database connection became free in time (or MySQL is down): the same request can work in a moment. */
+    @ExceptionHandler({CannotCreateTransactionException.class, CannotGetJdbcConnectionException.class})
+    ResponseEntity<Object> handleBusy(Exception exception, WebRequest request) {
+        HttpHeaders headers = new HttpHeaders();
+        headers.set(HttpHeaders.RETRY_AFTER, "2");
+        return handleExceptionInternal(exception, null, headers, HttpStatus.SERVICE_UNAVAILABLE, request);
+    }
+
     /** Adds "errors": {"email": "must not be blank"} so a form can show each message beside its field. */
     @Override
     protected ResponseEntity<Object> handleMethodArgumentNotValid(
@@ -43,7 +53,8 @@ class ApiExceptionHandler extends ResponseEntityExceptionHandler {
             Exception exception, Object body, HttpHeaders headers, HttpStatusCode status, WebRequest request) {
         if (status.is5xxServerError()) {
             logger.error("Request failed", exception);
-            body = ProblemDetail.forStatusAndDetail(status, "An unexpected error occurred.");
+            body = ProblemDetail.forStatusAndDetail(status, status.value() == 503
+                    ? "The shop is very busy. Try again in a moment." : "An unexpected error occurred.");
         } else if (status.value() == HttpStatus.NOT_FOUND.value()) {
             body = ProblemDetail.forStatusAndDetail(status, "The requested resource was not found.");
         }
