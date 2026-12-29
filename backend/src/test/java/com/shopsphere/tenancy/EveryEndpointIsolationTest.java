@@ -28,7 +28,15 @@ import org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandl
 class EveryEndpointIsolationTest extends ApiTest {
 
     /** Valid bodies for endpoints that name a store's row, so the answer is about the row and not about the body. */
-    private static final Map<String, String> BODIES = Map.of("PUT /api/cart/items/{productId}", "{\"quantity\":1}");
+    private static final Map<String, String> BODIES = Map.of(
+            "PUT /api/cart/items/{productId}", "{\"quantity\":1}",
+            "POST /api/merchant/stores/{storeId}/products",
+            "{\"sku\":\"NEW\",\"title\":\"Mug\",\"category\":\"Home\",\"price\":40,\"stockQty\":10}",
+            "PUT /api/merchant/stores/{storeId}/products/{productId}",
+            "{\"title\":\"Mug\",\"category\":\"Home\",\"price\":40,\"active\":true}",
+            "PATCH /api/merchant/stores/{storeId}/products/{productId}/stock", "{\"change\":1}",
+            "PATCH /api/merchant/stores/{storeId}/orders/{orderId}/status", "{\"status\":\"fulfilled\"}",
+            "PATCH /api/admin/stores/{storeId}/status", "{\"status\":\"suspended\"}");
 
     record Endpoint(HttpMethod method, String path) {
         @Override

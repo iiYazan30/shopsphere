@@ -1,0 +1,40 @@
+target full: mysql:3306/shopdb_full - sampling parameters from the live data ...
+200 stores, 7,408,986 orders, 43,999,992 events. Running 21 query shapes on 8 threads for 60s ...
+      5s     1,594 statements
+     10s     4,022 statements
+     15s     6,858 statements
+     20s     9,662 statements
+     25s    12,287 statements
+     30s    15,140 statements
+     35s    17,900 statements
+     40s    21,299 statements
+     45s    24,030 statements
+     50s    27,255 statements
+     55s    30,227 statements
+     60s    33,345 statements
+     65s    33,350 statements
+
+query                          execs   t/o  err    avg ms    p95 ms    max ms   total s
+order_search_by_city             610     0    0     177.3     266.3      4818     108.2
+daily_revenue_platform           284     0    0     357.3     568.0       772     101.5
+top_products_store               583     0    0     153.0     681.7      1244      89.2
+refunds_report                   266     0    0     142.8     229.5       476      38.0
+insert_event                    1739     0    0      20.0      42.7       124      34.7
+customer_search_lastname         851     0    0      23.9      67.1       255      20.3
+abandoned_checkouts              147     0    0     103.1     434.8      1797      15.2
+events_by_type_store             271     0    0      41.8     199.4       298      11.3
+product_view_funnel              305     0    0      27.6      77.3       160       8.4
+events_for_session               856     0    0       9.2      34.1       114       7.8
+recent_orders_store             2607     0    0       2.6       4.8        37       6.8
+store_dashboard_kpis            1189     0    0       5.1      20.3        71       6.1
+order_items_for_order           4101     0    0       1.5       4.4        35       6.0
+store_orders_by_status          1410     0    0       3.9       9.6        40       5.6
+customer_order_history          1950     0    0       2.4       5.9        34       4.7
+payments_for_order              2293     0    0       2.0       6.2        36       4.6
+order_by_id                     5210     0    0       0.7       1.7        14       3.8
+product_by_sku                  2909     0    0       0.8       1.9        11       2.2
+customer_by_email               2393     0    0       0.9       2.6        14       2.2
+order_by_number                 1711     0    0       0.9       2.5        14       1.6
+store_by_slug                   1665     0    0       0.7       1.6         9       1.2
+
+33350 statements in 65s = 513 statements/s (client-side view; now compare with sys.statement_analysis)

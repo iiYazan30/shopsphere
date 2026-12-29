@@ -21,7 +21,6 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.server.ResponseStatusException;
 
 @RestController
 @RequestMapping("/api/merchant/stores")
@@ -29,9 +28,6 @@ public class MerchantController {
 
     record NewStore(@NotBlank @Size(max = 100) String name,
                     @NotNull @Pattern(regexp = "AED|EGP|EUR|GBP|ILS|INR|JOD|SAR|TRY|USD", message = "is not supported") String currency) {
-    }
-
-    record Order(MerchantRepository.OrderHeader order, List<MerchantRepository.OrderLine> items) {
     }
 
     private final MerchantRepository merchants;
@@ -56,22 +52,6 @@ public class MerchantController {
     @GetMapping("/{storeId}")
     MerchantStore store(MerchantStore store) {
         return store;
-    }
-
-    @GetMapping("/{storeId}/products/{productId}")
-    MerchantRepository.Product product(MerchantStore store, @PathVariable long productId) {
-        return merchants.product(store, productId).orElseThrow(MerchantController::notFound);
-    }
-
-    @GetMapping("/{storeId}/orders/{orderId}")
-    Order order(MerchantStore store, @PathVariable long orderId) {
-        return merchants.order(store, orderId)
-                .map(order -> new Order(order, merchants.orderLines(store, orderId)))
-                .orElseThrow(MerchantController::notFound);
-    }
-
-    private static ResponseStatusException notFound() {
-        return new ResponseStatusException(HttpStatus.NOT_FOUND);
     }
 
     /** "Olive & Loom" becomes "olive-loom-3f9a1c"; the ending keeps two stores with one name apart. */

@@ -1,0 +1,24 @@
+store 1
+ok         dashboard, 30 days                                 first  378   median  275   slowest  393 ms     2.5 KB
+ok         dashboard, 90 days                                 first 1265   median  853   slowest 1265 ms     5.7 KB
+ok         orders, newest                                     first   50   median   21   slowest   50 ms     8.6 KB
+ok         orders, second page of 100                         first   46   median   25   slowest   46 ms    17.0 KB
+ok         orders waiting (pending)                           first   22   median   19   slowest   23 ms     8.6 KB
+ok         refunded orders                                    first   52   median   46   slowest   53 ms     8.6 KB
+ok         one order                                          first   29   median   16   slowest   29 ms     0.6 KB
+ok         products                                           first   49   median   35   slowest   54 ms     6.4 KB
+ok         products running out                               first   36   median   33   slowest   36 ms     6.3 KB
+store 181
+ok         dashboard, 30 days                                 first   30   median   29   slowest   41 ms     2.2 KB
+ok         dashboard, 90 days                                 first   32   median   30   slowest   37 ms     5.2 KB
+ok         orders, newest                                     first   20   median   20   slowest   24 ms     8.6 KB
+ok         orders, second page of 100                         first   19   median   17   slowest   21 ms    17.2 KB
+ok         orders waiting (pending)                           first   24   median   20   slowest   43 ms     8.6 KB
+ok         refunded orders                                    first   25   median   22   slowest   27 ms     8.6 KB
+ok         one order                                          first   15   median   15   slowest   16 ms     0.6 KB
+ok         products                                           first   12   median   13   slowest   20 ms     6.4 KB
+ok         products running out                               first   14   median   12   slowest   14 ms     0.7 KB
+admin
+ok         stores                                             first   28   median   12   slowest   32 ms     7.9 KB
+ok         suspended stores, by name                          first   11   median   11   slowest   12 ms     0.0 KB
+== every request under 2000 ms

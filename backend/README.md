@@ -9,6 +9,7 @@ bash backend/test.sh                                                # all tests,
 bash backend/isolation-demo.sh                                      # needs the running demo profile
 bash backend/oversell-demo.sh                                       # 320 customers, 100 pieces; needs the built jar
 bash backend/speed-check.sh                                         # the same, about 20 seconds
+bash backend/merchant-speed-check.sh                                # the merchant's and admin's pages
 ```
 
 The `demo` profile creates four accounts once: `admin@demo.test`, `merchant1@demo.test` (stores 1 and 181),
@@ -37,7 +38,8 @@ The tests run on `shopdb_test`, which `test.sh` builds from the migrations and d
 3. **Public:** add it to the list in `SecurityConfig`. Anything not listed needs signing in.
 4. **Not yours means 404,** the same answer as "does not exist". 403 is only for the wrong role.
 5. **Writing:** use `@Transactional`, otherwise the audit log does not know who made the change.
-6. `EveryEndpointIsolationTest` finds new endpoints by itself. Give it a value for a new path variable in `fill()`,
+6. **Locking several rows:** lock products in ascending id, and add `@RetryOnDeadlock` above `@Transactional`.
+7. `EveryEndpointIsolationTest` finds new endpoints by itself. Give it a value for a new path variable in `fill()`,
    and a valid body in `BODIES` when the endpoint takes one.
 
 ## Endpoints
@@ -46,8 +48,9 @@ The tests run on `shopdb_test`, which `test.sh` builds from the migrations and d
 |---|---|
 | Anyone | `POST /api/auth/register`, `/register-merchant`, `/login`, `/logout`; `GET /api/ping`, `/actuator/health` |
 | Signed in | `GET /api/auth/me` |
-| Merchant | `GET`, `POST /api/merchant/stores`; `GET /api/merchant/stores/{storeId}`, `…/products/{productId}`, `…/orders/{orderId}` |
-| Admin | `GET /api/admin/stores?after=&limit=` |
+| Merchant | `GET`, `POST /api/merchant/stores`; `GET /api/merchant/stores/{storeId}` |
+| Merchant, under that store | `GET`, `POST /products`; `GET`, `PUT /products/{productId}`; `PATCH /products/{productId}/stock`; `GET /orders`, `/orders/{orderId}`; `PATCH /orders/{orderId}/status`; `GET /dashboard?days=` |
+| Admin | `GET /api/admin/stores?after=&limit=&status=&q=`; `PATCH /api/admin/stores/{storeId}/status` |
 | Anyone | `GET /api/categories`, `/api/stores?after=&limit=`, `/api/stores/{slug}`, `/api/stores/{slug}/products?category=&sort=&cursor=&limit=`, `/api/products?category=&sort=&cursor=&limit=`, `/api/products/{productId}` |
 | Customer | `GET /api/my/orders?cursor=&limit=`, `/api/my/orders/{orderId}` |
 | Customer | `GET`, `DELETE /api/cart`; `PUT /api/cart/items/{productId}?replace=true`; `DELETE /api/cart/items/{productId}` |
