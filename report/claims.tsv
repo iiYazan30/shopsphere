@@ -1,6 +1,7 @@
 # Every number in report.html, and where it comes from. build.mjs fails if a number has no line here,
 # or if the third column is not in the file. shown <TAB> file <TAB> exact text in that file
 # '-' instead of a file: not a measurement; the third column says what it is.
+12323508 12323509 12325046	-	student numbers, as Yazan wrote them
 10636415 2026 102 08	-	course number, year, course code and group
 02 03 05 06 07 08 10 11 12 13 15 16 17 18 19 20 22	-	evidence folder numbers
 21 4.2 8.4 01 04 09	-	versions and objective names (T01 to T09)

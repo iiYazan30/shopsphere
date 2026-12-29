@@ -97,7 +97,7 @@ export function architecture() {
     arrow('M610 39V60', 'restore', 616, 53, 'start') + arrow('M472 149H554', 'metrics', 513, 144));
 }
 
-/** The ERD: columns come from docs/erd.md, and search_changes from its migration because that file does not have it. */
+/** The ERD, from docs/erd.md, which db/erd.sh generates from the live schema. */
 export function erd() {
   const source = read('docs/erd.md');
   const tables = {};
@@ -106,11 +106,6 @@ export function erd() {
       const [, type, column, key = '', optional] = row.match(/^\s+(\w+) (\w+)(?: (PK|FK|UK))?( "optional")?$/);
       return {type, column, key, optional: !!optional};
     });
-  }
-  if (!tables.search_changes) {
-    const ddl = read('db/migration/V22__search_changes.sql').match(/CREATE TABLE search_changes \(([\s\S]*?)\n\)/)[1];
-    tables.search_changes = [...ddl.matchAll(/^  ([a-z_]+)\s+([A-Z]+).*?(NOT NULL|NULL)/gm)]
-      .map(([, column, type, nullable]) => ({type: type.toLowerCase(), column, key: column === 'id' ? 'PK' : '', optional: nullable === 'NULL'}));
   }
   const enforced = [...source.matchAll(/^  (\w+) (\|\||\|o)--o\{ (\w+) : "(\w+)"/gm)]
     .map(([, parent, one, child, column]) => ({parent, child, column, optional: one === '|o'}));
