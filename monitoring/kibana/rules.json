@@ -1,0 +1,35 @@
+[
+  {
+    "id": "ef0ba761-9f6d-4fe8-9279-c11ff002b7c1",
+    "name": "Long transaction",
+    "rule_type_id": ".es-query",
+    "consumer": "stackAlerts",
+    "schedule": {"interval": "10s"},
+    "searchType": "esqlQuery",
+    "tag": "An open transaction can block purge and hold locks",
+    "query": "FROM shop-metrics | WHERE kind == \"system\" AND @timestamp >= NOW() - 20 seconds | SORT @timestamp DESC | LIMIT 1 | WHERE mysql.longest_trx_s >= 30 | KEEP mysql.longest_trx_s, mysql.longest_trx_thread, mysql.longest_trx_user | RENAME mysql.longest_trx_s AS age, mysql.longest_trx_thread AS thread, mysql.longest_trx_user AS user",
+    "message": "{{#context.hits}}Open transaction: {{_source.age}} s, thread {{_source.thread}}, user {{_source.user}}.{{/context.hits}}"
+  },
+  {
+    "id": "ef0ba761-9f6d-4fe8-9279-c11ff002b7c2",
+    "name": "Slow requests",
+    "rule_type_id": ".es-query",
+    "consumer": "stackAlerts",
+    "schedule": {"interval": "10s"},
+    "searchType": "esqlQuery",
+    "tag": "Store pages and checkout target 1 second",
+    "query": "FROM shop-metrics | WHERE kind == \"system\" AND @timestamp >= NOW() - 1 minute | STATS requests = SUM(http.requests), slow = SUM(CASE(http.p95_ms > 1000, 1, 0)) | WHERE requests >= 20 AND slow >= 3",
+    "message": "HTTP p95 exceeded 1,000 ms in at least three samples with 20 or more requests in the last minute."
+  },
+  {
+    "id": "ef0ba761-9f6d-4fe8-9279-c11ff002b7c3",
+    "name": "Server errors",
+    "rule_type_id": ".es-query",
+    "consumer": "stackAlerts",
+    "schedule": {"interval": "10s"},
+    "searchType": "esqlQuery",
+    "tag": "Require 20 requests to avoid alerting on sparse traffic",
+    "query": "FROM shop-metrics | WHERE kind == \"system\" AND @timestamp >= NOW() - 1 minute | STATS requests = SUM(http.requests), errors = SUM(http.errors_5xx) | WHERE requests >= 20 AND errors * 100.0 > requests",
+    "message": "More than 1% of requests in the last minute returned 5xx, with at least 20 requests."
+  }
+]

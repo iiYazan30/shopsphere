@@ -3,18 +3,28 @@ package com.shopsphere.auth;
 import jakarta.servlet.DispatcherType;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.util.List;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.core.annotation.Order;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ProblemDetail;
+import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.logout.HttpStatusReturningLogoutSuccessHandler;
 import org.springframework.security.web.context.HttpSessionSecurityContextRepository;
+import org.springframework.security.web.context.NullSecurityContextRepository;
 import org.springframework.security.web.context.SecurityContextRepository;
 import tools.jackson.databind.json.JsonMapper;
 
@@ -29,6 +39,29 @@ class SecurityConfig {
 
     SecurityConfig(JsonMapper json) {
         this.json = json;
+    }
+
+    @Bean
+    @Order(1)
+    SecurityFilterChain metricsSecurity(HttpSecurity http, @Value("${metrics.password}") String password)
+            throws Exception {
+        byte[] expected = password.getBytes(StandardCharsets.UTF_8);
+        return http
+                .securityMatcher("/actuator/prometheus")
+                .sessionManagement(sessions -> sessions.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                .securityContext(context -> context.securityContextRepository(new NullSecurityContextRepository()))
+                .requestCache(cache -> cache.disable())
+                .authenticationManager(authentication -> {
+                    byte[] supplied = authentication.getCredentials().toString().getBytes(StandardCharsets.UTF_8);
+                    if (expected.length == 0 || !"monitor".equals(authentication.getName())
+                            || !MessageDigest.isEqual(expected, supplied)) {
+                        throw new BadCredentialsException("Invalid metrics credentials");
+                    }
+                    return UsernamePasswordAuthenticationToken.authenticated("monitor", null, List.of());
+                })
+                .authorizeHttpRequests(requests -> requests.anyRequest().authenticated())
+                .httpBasic(Customizer.withDefaults())
+                .build();
     }
 
     @Bean

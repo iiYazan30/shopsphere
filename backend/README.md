@@ -69,6 +69,9 @@ A `POST`, `PUT`, `PATCH` or `DELETE` must repeat the `XSRF-TOKEN` cookie in the 
 `SERVER_PORT`, `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `APP_DB_PASSWORD`, `DB_POOL_SIZE`, `REDIS_HOST`,
 `REDIS_PORT` and `REDIS_DATABASE` override the defaults in `application.yml`.
 
+`GET /actuator/prometheus` uses HTTP Basic with user `monitor` and `METRICS_PASSWORD` from `../.env`.
+Set the password before starting the backend to enable access. See [Monitoring](../monitoring/README.md).
+
 ## Product search
 
 The worker uses the `products` alias and builds it from MySQL if missing. It swaps the alias after a rebuild, removes

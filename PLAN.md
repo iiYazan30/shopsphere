@@ -1,6 +1,6 @@
 # ShopSphere: plan and decisions
 
-The shared reference for Yazan, Claude and Codex. Last updated 29 December 2026, after step 18.
+The shared reference for Yazan, Claude and Codex. Last updated 29 December 2026, after step 19.
 
 - **When sources disagree, the repo wins:** git log and [evidence/](evidence/) first, then this file, then the
   original [plan document](https://claude.ai/artifact/S1nG5omtafxhS9cW1MAowL) (in Arabic).
@@ -43,7 +43,7 @@ of at most 10 pages, and a contribution table.
 | Migrations | Flyway 13.15.0 |
 | Search | Elasticsearch 9.5.9 (step 10, not committed yet) |
 | Backup | Percona XtraBackup 8.4 (step 17, not committed yet) |
-| Monitoring | Kibana (step 19, not started) |
+| Monitoring | Kibana 9.5.9 on the free licence, and our own collector on Node 24 |
 
 Everything runs on Yazan's PC: 16 GB of RAM, with WSL capped at 10 GB.
 
@@ -76,7 +76,7 @@ Each step adds one thing, passes its check, and gets its own commit before the n
 | | **Phase 5: operations** | | | |
 | 17 | Weekly full and daily backup, binary log copied continuously, restore trial | `CHECKSUM TABLE` equal on the second server; time measured | Claude | Done, commit "Step 17", [evidence](evidence/17-backup/README.md) |
 | 18 | Point-in-time restore after setting all prices to zero by mistake | Prices back, later orders kept, RPO and RTO in numbers | Claude | Done, commit "Step 18", [evidence](evidence/18-pitr/README.md) |
-| 19 | Kibana health board and three alerts | A long transaction really raises an alert | Codex | Next |
+| 19 | Kibana health board and three alerts | A long transaction really raises an alert | Codex | Done, commit "Step 19", [evidence](evidence/19-monitoring/README.md) |
 | 20 | Second server becomes a replica (bonus) | Threads running, checksums equal, lag drawn under load | Claude | Next |
 | 21 | Sharding on smaller data, two servers (bonus, optional) | One store's query goes to one server, a platform report to both | Claude | Not started. First to drop if time is short, then 20 |
 | | **Phase 6: delivery** | | | |
@@ -150,6 +150,9 @@ Seven were kept in step 6. Step 13 replaced one of them, so these seven exist no
 | 28 Dec | XtraBackup for backups | Supports MySQL 8.4 and restores much faster than `mysqldump`, by the T07 slides | `mysqldump` |
 | 29 Dec | Transaction ids (GTID) on the server, and one backup set kept | A restore can skip one transaction, and the replica finds its place; the disk has no room for more sets | Binary log positions only |
 | 29 Dec | Undo a mistake by restoring the second server to just before it, then copying only the ruined column back | The shop stays open and later orders and price edits stay | Rolling the shop back: loses later orders. Skipping the one transaction: later orders wrote the zero price again |
+| 29 Dec | Kibana's own rules raise the alerts and write them to an index that the board shows | The free licence includes this; email and Slack are paid | Our collector deciding the alerts |
+| 29 Dec | Kibana and the collector start only with the `monitoring` profile | Kibana needs about 1 GB, and the second MySQL server needs that memory | Always on |
+| 29 Dec | Alert limits: transaction open 30 s, p95 above 1 s, 5xx above 1% | Checkout waits at most 5 s and reports stop at 20 s; 1 s is our page target; both request alerts need 20 requests a minute | — |
 | 29 Dec | Do not compact Docker's disk file | Its roughly 12 GB of free space is reused by new data; compacting only hands it back to Windows. Yazan frees space on C: | Compacting, which stops Docker and WSL |
 | 29 Dec | One thread per task, in the shape below | Yazan's choice: more exact work, easier review | One long thread for many steps |
 
@@ -177,6 +180,8 @@ Measured on Yazan's PC. "Store 1" is the biggest store, with 12% of all orders.
 | All 60,001 prices back after a mistake (RTO) | | 494 s | [18](evidence/18-pitr/pitr-demo.txt) |
 | Orders lost in it, of 65 | | 0 | [18](evidence/18-pitr/pitr-demo.txt) |
 | Binary log archive behind the server, worst seen | | 271 ms | [18](evidence/18-pitr/pitr-demo.txt) |
+| A transaction left open raises an alert (limit 30 s) | | 45 to 50 s after opening | [19](evidence/19-monitoring/alerts.txt) |
+| MySQL time used by monitoring | | 3.8 ms per 5 s (median) | [19](evidence/19-monitoring/README.md) |
 | 320 customers, last 100 pieces | | 100 orders, 0 left | [11](evidence/11-checkout/oversell-demo.txt) |
 | Orders lost to deadlocks, of 1,200 | 762 | 0 | [12](evidence/12-deadlocks/experiment.txt) |
 
@@ -217,8 +222,6 @@ deliverable. Source: [Codex best practices](https://learn.chatgpt.com/docs/learn
 
 - **Contribution table:** how the work is split between the 3 members is still to do (step 23).
 - **Disk for step 17:** the backup and the restored server need room beside the live database. Check free space first.
-- **Kibana alerts:** the free version may be too limited. Check at the start of step 19; the fallback is that our own
-  metrics collector records the alert.
 - **Test data in `shopdb_full`:** our browser and speed checks left nine test orders, by the project notes, and step 18 left
   105 (each run adds about 65) with about 240,000 audit rows. Count them before quoting row totals in the video.
 - **Root README:** it still says "five passwords". The uncommitted work of steps 10 and 17 adds more, so it needs an

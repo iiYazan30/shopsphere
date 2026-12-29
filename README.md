@@ -13,6 +13,7 @@ The database is the course capstone dataset at full scale: 6M orders and 44M cli
 | `frontend/` | React application |
 | `search/` | Sets up the search account in Elasticsearch |
 | `backup/` | Backup, restore and comparison scripts ([how to use them](backup/README.md)) |
+| `monitoring/` | [Health board and alert replay](monitoring/README.md) |
 
 ## Start
 
@@ -23,6 +24,8 @@ cp .env.example .env        # then set the eight passwords
 docker compose up -d --wait
 bash search/setup.sh        # once: the account the backend searches with
 ```
+
+Monitoring uses four additional passwords and an encryption key. See [Monitoring](monitoring/README.md).
 
 If Docker Desktop stops with "dockerInference: The file cannot be accessed by the system", press Quit and never
 "Reset to factory defaults", which erases every database and backup. Then run this, which moves the leftover socket files

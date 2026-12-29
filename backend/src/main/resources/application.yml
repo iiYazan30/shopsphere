@@ -43,13 +43,20 @@ management:
   endpoints:
     web:
       exposure:
-        include: health,info
+        include: health,info,prometheus
+  metrics:
+    distribution:
+      slo:
+        http.server.requests: 10ms,25ms,50ms,100ms,200ms,300ms,500ms,750ms,1s,2s,5s,10s
   endpoint:
     health:
       probes:
         enabled: true
       show-components: always
       show-details: never
+
+metrics:
+  password: "${METRICS_PASSWORD:}"
 
 search:
   url: "http://127.0.0.1:${ELASTIC_PORT:9200}"

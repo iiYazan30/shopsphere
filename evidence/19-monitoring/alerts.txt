@@ -1,0 +1,19 @@
+$ bash monitoring/long-transaction.sh     (while node monitoring/load.mjs --workers 6 was running)
++0 s open | app thread 2134
++50 s fired | Open transaction: 44 s, thread 2134, user app.
++50 s kill | app thread 2134
++68 s recovered | Long transaction cleared.
+PASS | the long transaction fired and recovered.
+
+$ node monitoring/load.mjs --seconds 185 --workers 6
+Requests 70303 | errors 0 | p50 7.8 ms | p95 40.5 ms
+
+Every document in shop-alerts (UTC):
+2026-12-29T15:06:48 fired     Long transaction | Open transaction: 36 s, thread 2065, user app.
+2026-12-29T15:07:08 recovered Long transaction | Long transaction cleared.
+2026-12-29T15:10:06 fired     Slow requests    | HTTP p95 exceeded 1,000 ms in at least three samples with 20 or more requests in the last minute.
+2026-12-29T15:11:18 recovered Slow requests    | Slow requests cleared.
+2026-12-29T15:11:59 fired     Long transaction | Open transaction: 44 s, thread 2134, user app.
+2026-12-29T15:12:17 recovered Long transaction | Long transaction cleared.
+2026-12-29T15:13:34 fired     Server errors    | More than 1% of requests in the last minute returned 5xx, with at least 20 requests.
+2026-12-29T15:14:52 recovered Server errors    | Server errors cleared.

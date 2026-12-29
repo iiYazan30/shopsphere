@@ -1,0 +1,7 @@
+{
+  "name": "shopsphere-collector",
+  "private": true,
+  "type": "module",
+  "engines": {"node": ">=24"},
+  "dependencies": {"mysql2": "3.27.0"}
+}
