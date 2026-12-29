@@ -15,6 +15,10 @@ services:
       - --long-query-time=0.5
       - --log-slow-extra=ON
       - --max-connections=300
+      # Every transaction gets an id of its own: a restore can skip one mistake, and a replica knows where it is.
+      - --gtid-mode=ON
+      - --enforce-gtid-consistency=ON
+      - --binlog-expire-logs-seconds=604800
       # Lets the migration account create the audit triggers while the binary log is on.
       - --log-bin-trust-function-creators=ON
       # Sort more in memory while building indexes (the default is 1 MB).
@@ -24,6 +28,7 @@ services:
       APP_DB_PASSWORD: ${APP_DB_PASSWORD:?set it in .env}
       MIGRATOR_DB_PASSWORD: ${MIGRATOR_DB_PASSWORD:?set it in .env}
       REPORT_DB_PASSWORD: ${REPORT_DB_PASSWORD:?set it in .env}
+      BACKUP_DB_PASSWORD: ${BACKUP_DB_PASSWORD:?set it in .env}
     ports:
       - "127.0.0.1:${MYSQL_PORT:-3307}:3306"
     volumes:
@@ -84,6 +89,63 @@ services:
       start_period: 90s
     restart: unless-stopped
 
+  # Copies the binary log out of MySQL while it is being written.
+  binlog-archive:
+    image: percona/percona-xtrabackup:8.4.0-8.1
+    user: root
+    entrypoint: ["bash", "/backup/archive-binlog.sh"]
+    environment:
+      MYSQL_PWD: ${BACKUP_DB_PASSWORD}
+    volumes:
+      - backups:/backups
+      - ./backup:/backup:ro
+    mem_limit: 128m
+    depends_on:
+      mysql: { condition: service_healthy }
+    restart: unless-stopped
+
+  # Takes and unpacks backups. Runs only through backup/*.sh.
+  backup:
+    profiles: ["tools"]
+    image: percona/percona-xtrabackup:8.4.0-8.1
+    user: root
+    entrypoint: ["bash"]
+    environment:
+      MYSQL_PWD: ${BACKUP_DB_PASSWORD}
+    volumes:
+      - mysql-data:/var/lib/mysql:ro
+      - backups:/backups
+      - restore-data:/restore
+      - ./backup:/backup:ro
+
+  # The second server: a restored copy. Runs only through backup/restore.sh.
+  mysql2:
+    profiles: ["second"]
+    image: mysql:8.4
+    command:
+      - --server-id=2
+      - --innodb-buffer-pool-size=1G
+      - --innodb-redo-log-capacity=512M
+      - --max-connections=100
+      - --gtid-mode=ON
+      - --enforce-gtid-consistency=ON
+      - --log-bin-trust-function-creators=ON
+      - --skip-replica-start
+      - --super-read-only=ON
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+    ports:
+      - "127.0.0.1:${MYSQL2_PORT:-3308}:3306"
+    volumes:
+      - restore-data:/var/lib/mysql
+    mem_limit: 2g
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=$$MYSQL_ROOT_PASSWORD mysqladmin ping -h 127.0.0.1 -uroot --silent"]
+      interval: 3s
+      timeout: 5s
+      retries: 60
+      start_period: 30s
+
   # Python tools (data generator, workload runner). Runs only on demand.
   tools:
     profiles: ["tools"]
@@ -116,3 +178,5 @@ volumes:
   mysql-data:
   redis-data:
   search-data:
+  backups:
+  restore-data:

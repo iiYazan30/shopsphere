@@ -1,0 +1,2 @@
+== the backup account reads no shop data
+ERROR 1142 (42000) at line 1: SELECT command denied to user 'shop_backup'@'127.0.0.1' for table 'users'

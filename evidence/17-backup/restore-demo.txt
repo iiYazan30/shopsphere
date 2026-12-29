@@ -1,0 +1,28 @@
+full backup in 69 s: 6083 MB
+removed the older set 2026-12-29T133351Z
+daily backup 1 in 28 s: 2 MB
+unpacked the full backup in 265 s
+applied the redo log and 1 daily backups in 20 s
+files ready after 289 s
+replayed 1 binary log files from binlog.000015:198 in 0 s
+now at 5ac63c5e-02ff-11f2-8625-3a153a48c44b:1-1545
+restored in 298 s
+PASS  the transactions and all 13 tables are identical:
+transactions	5ac63c5e-02ff-11f2-8625-3a153a48c44b:1-1545
+shopdb_full.audit_log	3595530224
+shopdb_full.checkout_requests	3651050069
+shopdb_full.customers	3332210253
+shopdb_full.events	3946386494
+shopdb_full.flyway_schema_history	2233950011
+shopdb_full.order_items	565085250
+shopdb_full.orders	1877380497
+shopdb_full.payments	1247375202
+shopdb_full.products	4244175468
+shopdb_full.search_changes	4274009283
+shopdb_full.stores	3307023224
+shopdb_full.tenants	2016893206
+shopdb_full.users	1278530380
+
+real	8m58.413s
+user	0m1.799s
+sys	0m2.301s

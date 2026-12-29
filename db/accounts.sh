@@ -1,20 +1,26 @@
 #!/usr/bin/env bash
-# Creates the three limited accounts and resets their rights. Runs inside the mysql container.
+# Creates the four limited accounts and resets their rights. Runs inside the mysql container.
 #   accounts.sh create               before migrating: the accounts, and the migrator's rights
 #   accounts.sh grant DB [DB...]     after migrating: table rights of the application and of reports
 # Table rights need the tables to exist, which is why there are two parts.
 set -euo pipefail
 export MYSQL_PWD="$MYSQL_ROOT_PASSWORD"
-: "${APP_DB_PASSWORD:?}" "${MIGRATOR_DB_PASSWORD:?}" "${REPORT_DB_PASSWORD:?}"
+: "${APP_DB_PASSWORD:?}" "${MIGRATOR_DB_PASSWORD:?}" "${REPORT_DB_PASSWORD:?}" "${BACKUP_DB_PASSWORD:?}"
 sql() { mysql -uroot "$@"; }
 
 case "${1:-}" in
 create)
   sql <<SQL
-CREATE USER IF NOT EXISTS 'app'@'%', 'shop_migrator'@'%', 'shop_report'@'%';
+CREATE USER IF NOT EXISTS 'app'@'%', 'shop_migrator'@'%', 'shop_report'@'%', 'shop_backup'@'%';
 ALTER USER 'app'@'%' IDENTIFIED BY '$APP_DB_PASSWORD',
            'shop_migrator'@'%' IDENTIFIED BY '$MIGRATOR_DB_PASSWORD',
-           'shop_report'@'%' IDENTIFIED BY '$REPORT_DB_PASSWORD';
+           'shop_report'@'%' IDENTIFIED BY '$REPORT_DB_PASSWORD',
+           'shop_backup'@'%' IDENTIFIED BY '$BACKUP_DB_PASSWORD';
+-- Copies files and the binary log. Cannot read the shop's tables with SELECT.
+GRANT BACKUP_ADMIN, PROCESS, RELOAD, LOCK TABLES, REPLICATION CLIENT, REPLICATION SLAVE ON *.* TO 'shop_backup'@'%';
+GRANT SELECT ON performance_schema.log_status TO 'shop_backup'@'%';
+GRANT SELECT ON performance_schema.keyring_component_status TO 'shop_backup'@'%';
+GRANT SELECT ON performance_schema.replication_group_members TO 'shop_backup'@'%';
 -- Changes structure. Used only while migrating.
 GRANT ALL ON shopdb_full.* TO 'shop_migrator'@'%';
 GRANT ALL ON shopdb_test.* TO 'shop_migrator'@'%';

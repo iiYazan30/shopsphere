@@ -12,13 +12,14 @@ The database is the course capstone dataset at full scale: 6M orders and 44M cli
 | `backend/` | Spring Boot API |
 | `frontend/` | React application |
 | `search/` | Sets up the search account in Elasticsearch |
+| `backup/` | Backup, restore and comparison scripts ([how to use them](backup/README.md)) |
 
 ## Start
 
 Needs Docker Desktop, about 45 GB of free disk while loading, and 16 GB of RAM.
 
 ```sh
-cp .env.example .env        # then set the seven passwords
+cp .env.example .env        # then set the eight passwords
 docker compose up -d --wait
 bash search/setup.sh        # once: the account the backend searches with
 ```

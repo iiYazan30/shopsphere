@@ -65,7 +65,7 @@ Each step adds one thing, passes its check, and gets its own commit before the n
 | | **Phase 3: backend** | | | |
 | 8 | Sign-in, roles, tenant isolation in one place | Another merchant's data gives 404, tested on every endpoint | Claude | Done, `3cd267a`, [evidence](evidence/08-auth/README.md) |
 | 9 | Browsing, my orders, cart in Redis | Every request under 1 s on the full data | Codex | Done, `196aa66`, [evidence](evidence/09-shopping/README.md) |
-| 10 | Search in Elasticsearch, kept in sync, and the search page | Search and filters under 2 s; an edit shows within seconds | Codex | Done, commit "Step 10", [evidence](evidence/10-search/README.md) |
+| 10 | Search in Elasticsearch, kept in sync, and the search page | Search and filters under 2 s; an edit shows within seconds | Codex | Done, `a319f7e`, [evidence](evidence/10-search/README.md) |
 | 11 | Checkout as one transaction | 320 attempts on 100 pieces give 100 orders and 0 stock | Claude | Done, `0c00c9a`, [evidence](evidence/11-checkout/README.md) |
 | 12 | Deadlock shown, then removed | 8 workers: deadlocks before, zero after | Claude | Done, `687518c`, [evidence](evidence/12-deadlocks/README.md) |
 | 13 | Merchant API, store suspension by the admin | Dashboard of the biggest store under 2 s | Codex | Done, `c795ba5`, [evidence](evidence/13-merchant/README.md) |
@@ -74,10 +74,10 @@ Each step adds one thing, passes its check, and gets its own commit before the n
 | 15 | Cart, checkout, my orders | A whole order in the browser without errors | Codex | Done, `e422621`, [evidence](evidence/15-cart-checkout/README.md) |
 | 16 | Merchant pages and admin page | Merchant edits a product and sees sales; admin suspends a store | Codex | Done, `d6c494b`, [evidence](evidence/16-merchant-admin/README.md) |
 | | **Phase 5: operations** | | | |
-| 17 | Weekly full and daily backup, binary log copied continuously, restore trial | `CHECKSUM TABLE` equal on the second server; time measured | Claude | **In progress**, uncommitted |
-| 18 | Point-in-time restore after setting all prices to zero by mistake | Prices back, later orders kept, RPO and RTO in numbers | Claude | Next, after 17 |
+| 17 | Weekly full and daily backup, binary log copied continuously, restore trial | `CHECKSUM TABLE` equal on the second server; time measured | Claude | Done, commit "Step 17", [evidence](evidence/17-backup/README.md) |
+| 18 | Point-in-time restore after setting all prices to zero by mistake | Prices back, later orders kept, RPO and RTO in numbers | Claude | Next |
 | 19 | Kibana health board and three alerts | A long transaction really raises an alert | Codex | Next |
-| 20 | Second server becomes a replica (bonus) | Threads running, checksums equal, lag drawn under load | Claude | Next, after 17 and 18 |
+| 20 | Second server becomes a replica (bonus) | Threads running, checksums equal, lag drawn under load | Claude | Next, after 18 |
 | 21 | Sharding on smaller data, two servers (bonus, optional) | One store's query goes to one server, a platform report to both | Claude | Not started. First to drop if time is short, then 20 |
 | | **Phase 6: delivery** | | | |
 | 22 | Speed and clean-up round on the full data | Both speed targets met in the browser's Network panel | Both | Not started |
@@ -148,6 +148,7 @@ Seven were kept in step 6. Step 13 replaced one of them, so these seven exist no
 | 29 Dec | The group is 3 students, confirmed by Yazan | The course brief says groups of 4 | — |
 | 28 Dec | One second MySQL server: first the restore target (17, 18), then the replica (20) | The database is not stored three times | A separate server for each |
 | 28 Dec | XtraBackup for backups | Supports MySQL 8.4 and restores much faster than `mysqldump`, by the T07 slides | `mysqldump` |
+| 29 Dec | Transaction ids (GTID) on the server, and one backup set kept | A restore can skip one transaction, and the replica finds its place; the disk has no room for more sets | Binary log positions only |
 | 29 Dec | Do not compact Docker's disk file | Its roughly 12 GB of free space is reused by new data; compacting only hands it back to Windows. Yazan frees space on C: | Compacting, which stops Docker and WSL |
 | 29 Dec | One thread per task, in the shape below | Yazan's choice: more exact work, easier review | One long thread for many steps |
 
@@ -170,6 +171,8 @@ Measured on Yazan's PC. "Store 1" is the biggest store, with 12% of all orders.
 | Slowest shopping request, all under the 1 s target | | 437 ms | [11](evidence/11-checkout/speed-check.txt) |
 | Slowest search on the full data | | 106 ms | [10](evidence/10-search/search-check.txt) |
 | A merchant's edit appears in search | | 0.4 s | [10](evidence/10-search/search-check.txt) |
+| Full backup, 6.1 GB compressed | | 69 s | [17](evidence/17-backup/restore-demo.txt) |
+| Restore on the second server, all 13 tables equal | | 298 s | [17](evidence/17-backup/restore-demo.txt) |
 | 320 customers, last 100 pieces | | 100 orders, 0 left | [11](evidence/11-checkout/oversell-demo.txt) |
 | Orders lost to deadlocks, of 1,200 | 762 | 0 | [12](evidence/12-deadlocks/experiment.txt) |
 

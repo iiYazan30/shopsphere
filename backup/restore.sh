@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Rebuilds the shop on the second server (mysql2, port 3308) from the newest backup set and the archived binary log.
+# The first server is only read, never written. Run from the repo root:
+#   bash backup/restore.sh                        everything the archive has
+#   bash backup/restore.sh --skip UUID:NUMBER     everything except that one transaction (a mistake)
+#   bash backup/restore.sh --until UUID:NUMBER    everything before that transaction
+set -euo pipefail
+export MSYS_NO_PATHCONV=1
+export ROOT_PWD=$(grep ^MYSQL_ROOT_PASSWORD= .env | cut -d= -f2 | tr -d '\r')
+start=$SECONDS
+docker compose --profile second rm -sf mysql2 </dev/null >/dev/null 2>&1
+docker compose run --rm -T backup /backup/unpack.sh </dev/null
+echo "files ready after $((SECONDS - start)) s"
+docker compose up -d --wait mysql2 </dev/null >/dev/null 2>&1
+docker compose run --rm -T -e ROOT_PWD backup /backup/replay.sh "$@" </dev/null
+echo "restored in $((SECONDS - start)) s"
