@@ -197,12 +197,46 @@ a.button { text-decoration: none; }
 .quantity-field { width: 72px; min-width: 44px; padding-inline: 6px; }
 .quantity-stepper { display: flex; gap: 4px; }
 .quantity-stepper .button { min-width: 44px; padding-inline: 8px; }
-.cart-dialog { width: min(440px, calc(100% - 32px)); padding: 24px; border: 2px solid var(--ink); color: var(--ink); background: var(--paper); }
-.cart-dialog::backdrop { background: rgb(23 18 26 / 55%); }
+.confirm-dialog { width: min(440px, calc(100% - 32px)); padding: 24px; border: 2px solid var(--ink); color: var(--ink); background: var(--paper); }
+.confirm-dialog::backdrop { background: rgb(23 18 26 / 55%); }
 .dialog-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: 16px; }
 .order-page { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; overflow-wrap: anywhere; }
 .order-page > .button, .order-page > .order-link { justify-self: start; }
 .order-heading { margin: -32px calc(-1 * var(--gutter)) 0; padding: 32px var(--gutter); }
+.management-page { justify-items: start; }
+.management-page .order-heading { justify-self: stretch; }
+.merchant-toolbar ~ .order-heading { margin-block-start: 0; }
+.merchant-toolbar, .merchant-toolbar nav, .management-actions, .management-filters {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 12px 20px;
+}
+.merchant-toolbar nav a[aria-current="page"] { font-weight: 600; }
+.management-filters { align-items: end; }
+.management-filters > label:has(input[type="checkbox"]) { align-self: center; }
+.list-field { display: grid; gap: 4px; }
+.management-page .table-scroll, .dashboard-latest { width: 100%; min-width: 0; }
+.stock-section, .dashboard-latest, .sales-band { display: grid; gap: 16px; }
+.sales-band .figure-hero { font-size: clamp(48px, 8vw, 120px); overflow-wrap: anywhere; }
+.sales-figures, .dashboard-columns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.sales-figures, .sales-figures dd, .sales-chart { margin: 0; }
+.sales-figures dt, .sales-note, .sales-chart figcaption { color: var(--on-dark); }
+.sales-chart { width: min(100%, 960px); }
+.sales-chart svg { display: block; width: 100%; }
+.sales-chart g:hover .sales-hit, .sales-chart g:focus .sales-hit { fill: #ffffff24; }
+.sales-chart figcaption { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.sales-value { color: var(--paper); width: 100%; min-height: 1.5em; }
+.sales-legend::before { content: ''; display: inline-block; width: .7em; height: .7em; margin-inline-end: .4em; background: currentColor; }
+.dashboard-columns { width: 100%; }
+.dashboard-columns section { display: grid; align-content: start; gap: 8px; min-width: 0; }
+.dashboard-list { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.dashboard-list li { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.dashboard-list .dashboard-status { display: grid; grid-template-columns: 6em minmax(0, 1fr) auto; align-items: center; }
+.status-track, .status-bar { display: block; height: 8px; }
+.status-track { background: var(--linen-cloth); }
+.status-bar { background: var(--focus); }
+.status-bar-red { background: var(--madder); }
+@media (max-width: 680px) {
+  .dashboard-columns, .sales-figures { grid-template-columns: 1fr; }
+}
 .order-link { display: inline-flex; min-height: 44px; align-items: center; }
 .order-page th, .order-page td { white-space: nowrap; }
 .order-lines, .payment-list { margin: 0; padding: 0; list-style: none; }
@@ -234,3 +268,11 @@ a.button { text-decoration: none; }
   .store-band-art { height: 160px; }
   .product-detail { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Merchant and admin links are touch targets too. */
+.management-page a:not(.button) { display: inline-flex; min-height: 44px; align-items: center; }
+.list-field, .list-field .field { min-width: 0; max-width: 100%; }
+.management-page .order-lines, .management-page .order-summary { width: 100%; }
+/* The page's heading already says it; the caption stays for screen readers. */
+.order-page caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.dashboard-list .number { white-space: nowrap; }

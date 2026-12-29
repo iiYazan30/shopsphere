@@ -9,23 +9,29 @@ export function useKeyset<T>(
   path: ApiPath,
   readPage: (path: ApiPath, signal: AbortSignal) => Promise<Page<T>>,
   cursorParam = 'cursor',
+  { keepPrevious = false } = {},
 ) {
   const [result, setResult] = useState<Result<T>>()
   const controller = useRef<AbortController | null>(null)
   const inFlight = useRef(false)
   const current = result?.path === path ? result : undefined
+  const sameList = (previous: Result<T> | undefined) =>
+    keepPrevious && previous?.path.split('?')[0] === path.split('?')[0]
 
   useEffect(() => {
     const request = new AbortController()
     controller.current = request
     inFlight.current = true
-    setResult({ path, items: [], nextCursor: null, loading: true })
+    setResult(previous => ({
+      path, items: previous && sameList(previous) ? previous.items : [],
+      nextCursor: null, loading: true,
+    }))
     void readPage(path, request.signal).then(
       page => { if (!request.signal.aborted) setResult({ path, ...page, loading: false }) },
       error => { if (!request.signal.aborted) setResult({ path, items: [], nextCursor: null, loading: false, error }) },
     ).finally(() => { if (!request.signal.aborted) inFlight.current = false })
     return () => request.abort()
-  }, [path, readPage])
+  }, [path, readPage, keepPrevious])
 
   async function loadMore() {
     const request = controller.current
@@ -39,21 +45,28 @@ export function useKeyset<T>(
     try {
       const page = await readPage(nextPath, request.signal)
       if (!request.signal.aborted) {
-        setResult({ path, items: [...current.items, ...page.items], nextCursor: page.nextCursor, loading: false })
+        setResult(previous => ({ path, items: [...(previous?.items ?? []), ...page.items], nextCursor: page.nextCursor, loading: false }))
       }
     } catch (error) {
-      if (!request.signal.aborted) setResult({ ...current, loading: false, error })
+      if (!request.signal.aborted) setResult(previous => previous && { ...previous, loading: false, error })
     } finally {
       if (!request.signal.aborted) inFlight.current = false
     }
   }
 
+  function updateItem(matches: (item: T) => boolean, item: T) {
+    setResult(previous => previous?.path === path
+      ? { ...previous, items: previous.items.map(row => matches(row) ? item : row) }
+      : previous)
+  }
+
   return {
-    items: current?.items ?? [],
+    items: (current ?? (sameList(result) ? result : undefined))?.items ?? [],
     error: current?.error,
     loading: current?.loading ?? true,
     hasMore: current?.nextCursor != null,
     loadMore,
+    updateItem,
   }
 }
 

@@ -1,6 +1,7 @@
-import { createContext, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { ApiError, apiFetch, type ApiPath } from '../api/client'
 import type { Cart, Product } from '../api/types'
+import { ConfirmDialog } from '../components/ConfirmDialog'
 import { useSession } from './session'
 
 type AddResult = { quantity: number; atLimit: boolean } | undefined
@@ -40,15 +41,13 @@ export function CartProvider({ children }: { children: ReactNode }) {
   }), [customerId])
   const [result, setResult] = useState<{ queue: typeof queue; cart?: Cart; error?: unknown }>()
   const [work, setWork] = useState<{ queue: typeof queue; count: number }>()
-  const dialog = useRef<HTMLDialogElement>(null)
-  const keepButton = useRef<HTMLButtonElement>(null)
   const [prompt, setPrompt] = useState<{ storeName: string }>()
   const confirmation = useRef<((replace: boolean) => void) | null>(null)
 
   function closeDialog(replace: boolean) {
     const resolve = confirmation.current
     confirmation.current = null
-    if (dialog.current?.open) dialog.current.close()
+    setPrompt(undefined)
     resolve?.(replace)
   }
 
@@ -59,12 +58,6 @@ export function CartProvider({ children }: { children: ReactNode }) {
       setPrompt({ storeName: name })
     })
   }
-
-  useLayoutEffect(() => {
-    if (!prompt || !confirmation.current) return
-    dialog.current?.showModal()
-    keepButton.current?.focus()
-  }, [prompt])
 
   function enqueue<T>(operation: (signal: AbortSignal) => Promise<T>) {
     const signal = queue.controller.signal
@@ -155,14 +148,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
       add,
     }}>
       {children}
-      <dialog ref={dialog} className="cart-dialog" aria-labelledby="replace-cart-message"
-        onCancel={event => { event.preventDefault(); closeDialog(false) }}>
-        <p id="replace-cart-message">Your cart has items from {prompt?.storeName}. Start a new cart with this product?</p>
-        <div className="dialog-actions">
-          <button className="button" type="button" onClick={() => closeDialog(true)}>Start a new cart</button>
-          <button className="button button-outline" type="button" ref={keepButton} onClick={() => closeDialog(false)}>Keep my cart</button>
-        </div>
-      </dialog>
+      <ConfirmDialog message={prompt && `Your cart has items from ${prompt.storeName}. Start a new cart with this product?`}
+        confirmLabel="Start a new cart" cancelLabel="Keep my cart" onAnswer={closeDialog} />
     </CartContext.Provider>
   )
 }

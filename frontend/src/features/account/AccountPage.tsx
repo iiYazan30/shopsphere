@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
-import { Link, Navigate, useLocation, useSearchParams } from 'react-router'
+import { Link, Navigate, useSearchParams } from 'react-router'
 import { ApiError } from '../../api/client'
 import type { User } from '../../api/types'
 import { useSession } from '../../app/session'
 import { usePageTitle } from '../../app/usePageTitle'
-import { ErrorState, LoadError, LoadingState, NotFound } from '../../components/States'
+import { LoadError, LoadingState } from '../../components/States'
 import { countries } from './countries'
 
 function destination(user: User, next: string | null) {
@@ -142,27 +142,5 @@ function AccountForm({ mode, next }: { mode: Mode; next: string | null }) {
       </form>
       {signingIn && <Link to={next === null ? '/register' : `/register?next=${encodeURIComponent(next)}`}>Register</Link>}
     </>
-  )
-}
-
-export function RolePage({ role }: { role: 'merchant' | 'admin' }) {
-  const { status, user, error, reload } = useSession()
-  const { pathname, search } = useLocation()
-  const heading = role === 'merchant' ? 'My stores' : 'Admin'
-  usePageTitle(heading)
-  if (status === 'guest' && !error) {
-    return <Navigate to={`/signin?next=${encodeURIComponent(pathname + search)}`} replace />
-  }
-  return (
-    <div className="page-content account-page">
-      {error instanceof ApiError && error.status === 404 ? <NotFound /> : <h1>{heading}</h1>}
-      {status === 'loading' && <LoadingState label="Checking your session" />}
-      {!!error && !(error instanceof ApiError && error.status === 404) && (
-        <ErrorState detail="We could not check your session." onRetry={reload} />
-      )}
-      {user && (user.role === role
-        ? <p>{role === 'merchant' ? 'Manage your stores here.' : 'Manage ShopSphere stores here.'}</p>
-        : <p>{role === 'merchant' ? 'This page is for merchants.' : 'This page is for the admin.'}</p>)}
-    </div>
   )
 }

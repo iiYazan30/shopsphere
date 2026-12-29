@@ -9,9 +9,10 @@ type SiteHeaderProps = {
   loading?: boolean
   onSignOut?: () => void
   signingOut?: boolean
+  showPrimary?: boolean
 }
 
-export function SiteHeader({ cartCount, onSearch, user, loading, onSignOut, signingOut }: SiteHeaderProps) {
+export function SiteHeader({ cartCount, onSearch, user, loading, onSignOut, signingOut, showPrimary = true }: SiteHeaderProps) {
   function submitSearch(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const query = new FormData(event.currentTarget).get('q')
@@ -21,10 +22,10 @@ export function SiteHeader({ cartCount, onSearch, user, loading, onSignOut, sign
   return (
     <header className="site-header">
       <Link className="site-brand" to="/">ShopSphere</Link>
-      <nav className="site-nav" aria-label="Primary">
+      {showPrimary && <nav className="site-nav" aria-label="Primary">
         <NavLink to="/products">Products</NavLink>
         <NavLink to="/stores">Stores</NavLink>
-      </nav>
+      </nav>}
       {onSearch && (
         <form className="site-search" role="search" onSubmit={submitSearch}>
           <input className="field" type="search" name="q" aria-label="Search products" placeholder="Search products" />

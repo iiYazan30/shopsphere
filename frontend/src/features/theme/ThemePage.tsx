@@ -1,19 +1,15 @@
 import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
-import { DataTable, type TableColumn } from '../../components/DataTable'
 import { ProductCard } from '../../components/ProductCard'
 import { EmptyState, ErrorState, LoadingState } from '../../components/States'
 import { sampleCategories, sampleOrders, sampleProducts, sampleStates, sampleStore } from '../../sample/sample-data'
 import { usePageTitle } from '../../app/usePageTitle'
-import { money } from '../../money'
+import { DashboardOrdersTable } from '../orders/DashboardOrdersTable'
 
-const columns: TableColumn<(typeof sampleOrders)[number]>[] = [
-  { id: 'order', heading: 'Order', cell: order => order.id },
-  { id: 'customer', heading: 'Customer', cell: order => order.customer },
-  { id: 'status', heading: 'Status', cell: order => order.status },
-  { id: 'items', heading: 'Items', cell: order => order.items, numeric: true },
-  { id: 'total', heading: 'Total', cell: order => money(order.total, sampleStore.currency), numeric: true },
-]
+const previewOrders = sampleOrders.map(order => ({
+  id: order.id, orderNumber: order.id, customerName: order.customer, status: order.status,
+  itemCount: order.items, total: order.total, currency: sampleStore.currency,
+}))
 
 export function ThemePage() {
   usePageTitle('Theme')
@@ -72,7 +68,7 @@ export function ThemePage() {
         )}
         <ErrorState {...sampleStates.errorWithoutRetry} />
       </section>
-      <DataTable caption="Latest orders" columns={columns} rows={sampleOrders} rowKey={order => order.id} />
+      <DashboardOrdersTable caption="Latest orders" rows={previewOrders} />
     </div>
   )
 }

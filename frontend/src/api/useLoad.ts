@@ -17,5 +17,12 @@ export function useLoad<T>(path: ApiPath | null) {
   }, [path, attempt])
 
   const current = result?.path === path && result.attempt === attempt ? result : undefined
-  return { data: current?.data, error: current?.error, loading: path !== null && !current, reload: () => setAttempt(value => value + 1) }
+  function replaceData(data: T) {
+    setResult(previous => previous?.path === path && previous.attempt === attempt
+      ? { ...previous, data, error: undefined }
+      : previous)
+  }
+
+  return { data: current?.data, error: current?.error, loading: path !== null && !current,
+    reload: () => setAttempt(value => value + 1), replaceData }
 }

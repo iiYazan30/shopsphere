@@ -16,6 +16,7 @@ export function AppLayout() {
   const [signingOut, setSigningOut] = useState(false)
   const [signOutError, setSignOutError] = useState('')
   const { user, status, signOut } = useSession()
+  const merchantPage = user?.role === 'merchant' && (pathname === '/merchant' || pathname.startsWith('/merchant/'))
   const { cart } = useCart()
   const cartCount = !user || user.role === 'customer'
     ? availableItemCount(cart)
@@ -45,7 +46,7 @@ export function AppLayout() {
       <StitchDefs />
       <a className="skip-link" href="#main">Skip to content</a>
       <SiteHeader user={user} loading={status === 'loading'} onSignOut={() => void logout()} signingOut={signingOut}
-        cartCount={cartCount} onSearch={theme ? search : undefined} />
+        cartCount={cartCount} onSearch={theme ? search : undefined} showPrimary={!merchantPage} />
       {signOutError && <p className="header-error" role="alert">{signOutError}</p>}
       <main id="main" tabIndex={-1} ref={main}>
         {theme && <StoreBand store={sampleStore} description={`${sampleProducts.length} products`} productsHref="#products" />}

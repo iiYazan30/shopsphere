@@ -1,4 +1,5 @@
 import { Link, useParams, useSearchParams } from 'react-router'
+import type { ReactNode } from 'react'
 import { apiFetch, type ApiPath } from '../../api/client'
 import type { OrderDetail, OrderPage, OrderRow } from '../../api/types'
 import { useKeyset } from '../../api/useKeyset'
@@ -13,13 +14,13 @@ import { countries } from '../account/countries'
 
 const dateFormat = new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeStyle: 'short' })
 
-function OrderDate({ value }: { value: string }) {
+export function OrderDate({ value }: { value: string }) {
   // The database keeps UTC; the page shows the reader's own clock.
   const date = new Date(`${value}Z`)
   return <time dateTime={value}>{Number.isNaN(date.getTime()) ? value : dateFormat.format(date)}</time>
 }
 
-function statusWords(status: string) {
+export function statusWords(status: string) {
   const words = status.replaceAll('_', ' ')
   return words.charAt(0).toUpperCase() + words.slice(1)
 }
@@ -73,12 +74,19 @@ export function OrderDetailPage() {
   usePageTitle(data?.order.orderNumber ?? 'Order')
   return <div className="page-content order-page">
     {!valid ? <NotFound /> : loading ? <LoadingState label="Loading order" />
-      : data ? <OrderDetails data={data} placed={params.get('placed') === '1'} />
+      : data ? <OrderDetails data={data} placed={params.get('placed') === '1'}
+        store={<Link className="order-link" to={storePath(data.order.storeSlug)}>{data.order.storeName}</Link>} />
         : <LoadError error={error} detail="We could not load this order." onRetry={reload} />}
   </div>
 }
 
-function OrderDetails({ data, placed }: { data: OrderDetail; placed: boolean }) {
+type OrderParts = Omit<OrderDetail, 'order'> & {
+  order: Omit<OrderDetail['order'], 'itemCount' | 'storeName' | 'storeSlug'>
+}
+
+export function OrderDetails({ data, placed, store, facts, productPath = id => `/products/${id}` }: {
+  data: OrderParts; placed?: boolean; store: ReactNode; facts?: ReactNode; productPath?: (id: number) => string
+}) {
   const { order, items, payments } = data
   const country = countries.find(([code]) => code === order.shippingCountry)?.[1] ?? order.shippingCountry
   return <>
@@ -87,7 +95,8 @@ function OrderDetails({ data, placed }: { data: OrderDetail; placed: boolean }) 
     <dl className="order-facts">
       <dt>Status</dt><dd>{statusWords(order.status)}</dd>
       <dt>Date</dt><dd><OrderDate value={order.createdAt} /></dd>
-      <dt>Store</dt><dd><Link className="order-link" to={storePath(order.storeSlug)}>{order.storeName}</Link></dd>
+      <dt>Store</dt><dd>{store}</dd>
+      {facts}
       <dt>Shipping address</dt><dd>{order.shippingCity}, {country}</dd>
     </dl>
     <ul className="order-lines" aria-label="Order items">
@@ -95,7 +104,7 @@ function OrderDetails({ data, placed }: { data: OrderDetail; placed: boolean }) 
         <div className="order-line-product">
           <ProductThumb id={item.productId} title={item.title} />
           <div>
-            <Link className="order-link" to={`/products/${item.productId}`}>{item.title}</Link>
+            <Link className="order-link" to={productPath(item.productId)}>{item.title}</Link>
             <p className="number">{item.quantity} × {money(item.unitPrice, order.currency)}</p>
           </div>
         </div>

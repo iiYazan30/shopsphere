@@ -286,10 +286,11 @@ it('denies the merchant page to a customer', async () => {
 it('shows the merchant page to merchants and ends the session on a later 401', async () => {
   mockApi(url => {
     if (url.pathname === '/api/auth/me') return Response.json(merchant)
+    if (url.pathname === '/api/merchant/stores') return Response.json([])
     if (url.pathname === '/api/private') return problem(401, 'Session ended.')
   })
   renderRoute('/merchant')
-  expect(await screen.findByText('Manage your stores here.')).toBeTruthy()
+  expect(await screen.findByText('You have no stores yet.')).toBeTruthy()
   expect(screen.getByRole('link', { name: 'My stores' }).getAttribute('href')).toBe('/merchant')
   await act(async () => { await expect(apiFetch('/private')).rejects.toMatchObject({ status: 401 }) })
   expect(await screen.findByRole('heading', { level: 1, name: 'Sign in' })).toBeTruthy()
