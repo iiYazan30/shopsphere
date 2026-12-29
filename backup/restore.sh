@@ -8,6 +8,9 @@ set -euo pipefail
 export MSYS_NO_PATHCONV=1
 export ROOT_PWD=$(grep ^MYSQL_ROOT_PASSWORD= .env | cut -d= -f2 | tr -d '\r')
 start=$SECONDS
+case "${1:-}" in ""|--skip|--until) ;; *) echo "unknown option $1" >&2; exit 2 ;; esac
+# A transaction that cannot be found must stop us now, before the second server is emptied.
+[ $# = 0 ] || docker compose run --rm -T backup /backup/archive.sh locate "${2:?UUID:NUMBER}" </dev/null >/dev/null
 docker compose --profile second rm -sf mysql2 </dev/null >/dev/null 2>&1
 docker compose run --rm -T backup /backup/unpack.sh </dev/null
 echo "files ready after $((SECONDS - start)) s"

@@ -8,7 +8,7 @@ unpack() { # from, to
   mkdir -p "$2"
   (cd "$1" && find . -type d) | (cd "$2" && xargs mkdir -p)
   (cd "$1" && find . -type f -name '*.zst' -print0) | xargs -0 -P 6 -I{} sh -c 'zstd -dqf "$1/$3" -o "$2/${3%.zst}"' _ "$1" "$2" {}
-  (cd "$1" && find . -type f ! -name '*.zst' -exec cp {} "$2/{}" \;)
+  (cd "$1" && find . -type f ! -name '*.zst' -print0) | xargs -0 -r -I{} cp "$1/{}" "$2/{}"
 }
 prepare() {
   xtrabackup --prepare --use-memory=1G --no-server-version-check --target-dir=/restore "$@" >/tmp/log 2>&1 \

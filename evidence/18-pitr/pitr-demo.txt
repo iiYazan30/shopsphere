@@ -1,0 +1,50 @@
+
+[16:46:18] 1. Before: is recovery possible at all?
+ok    newest backup /backups/sets/2026-12-29T141722Z/daily-1 ends at binlog.000015:198; 1 binary log file(s) since then, all in the archive
+merchant changed product 2 from 52.44 to 53.44: newer than the backup, only the binary log knows it
+observed: the archive was at most 271 ms behind the server, over 58 moments with new writes
+saved 60001 correct prices, sum 2255670.61; 12 orders placed so far
+
+[16:46:58] 2. The mistake: UPDATE products SET price = 0   (the WHERE was forgotten)
+60001 products now cost 0
+
+[16:47:05] 3. The shop stays open: a merchant corrects one price by hand, customers keep ordering
+merchant set product 7 (was 40.61) to 45.61; each order below has it and a product that costs 0
+
+[16:47:06] 4. Recovery starts. Which transaction was it?
+ok    newest backup /backups/sets/2026-12-29T141722Z/daily-1 ends at binlog.000015:198; 1 binary log file(s) since then, all in the archive
+transaction 5ac63c5e-02ff-11f2-8625-3a153a48c44b:2004, committed 14:47:04 UTC, set 60001 prices to zero
+
+[16:47:29] 5. Second server: newest backup, then the binary log up to that transaction
+unpacked the full backup in 307 s
+applied the redo log and 1 daily backups in 17 s
+files ready after 332 s
+replayed 1 binary log files from binlog.000015:198 in 116 s
+now at 5ac63c5e-02ff-11f2-8625-3a153a48c44b:1-2003
+it holds every transaction before 5ac63c5e-02ff-11f2-8625-3a153a48c44b:2004, and nothing else
+restored in 460 s
+
+[16:55:10] 6. The right prices go back to the running shop
+prices brought back: 60000
+waiting for search to hear about it
+
+[16:55:49] 7. Check
+PASS  all 60001 prices are the saved ones, except product 7, which keeps the merchant's later 45.61
+PASS  product 2 has 53.44, the price changed after the backup, not the backup's 52.44
+PASS  all 65 orders the app confirmed are there with lines, payment and the same total:
+      12 before the mistake, 53 after it (49 while prices were wrong), ids 7409043 to 7409095
+      other answers to a checkout: none
+NOTE  48 of them have a product at price 0. They stay as the customer confirmed them; the owner decides about those.
+
+[16:55:52] 8. Numbers
+RPO, this mistake         0 transactions lost: the second server holds everything before it, the first was never rolled back
+RPO, first server lost    observed: the archive was at most 271 ms behind the server, over 58 moments with new writes
+RTO, start to repaired    494 s
+  finding the transaction 22 s
+  second server restored  461 s
+  prices back in the shop 11 s
+prices were wrong for     496 s   (nobody had to notice it here; in real life, add that time)
+search index caught up    21 s after the repair
+the two merchant edits are undone, so the prices are as they were before this script
+
+[16:55:56] PASSED

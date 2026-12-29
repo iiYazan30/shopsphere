@@ -1,6 +1,6 @@
 # ShopSphere: plan and decisions
 
-The shared reference for Yazan, Claude and Codex. Last updated 29 December 2026, at commit `d6c494b` (step 16).
+The shared reference for Yazan, Claude and Codex. Last updated 29 December 2026, after step 18.
 
 - **When sources disagree, the repo wins:** git log and [evidence/](evidence/) first, then this file, then the
   original [plan document](https://claude.ai/artifact/S1nG5omtafxhS9cW1MAowL) (in Arabic).
@@ -75,9 +75,9 @@ Each step adds one thing, passes its check, and gets its own commit before the n
 | 16 | Merchant pages and admin page | Merchant edits a product and sees sales; admin suspends a store | Codex | Done, `d6c494b`, [evidence](evidence/16-merchant-admin/README.md) |
 | | **Phase 5: operations** | | | |
 | 17 | Weekly full and daily backup, binary log copied continuously, restore trial | `CHECKSUM TABLE` equal on the second server; time measured | Claude | Done, commit "Step 17", [evidence](evidence/17-backup/README.md) |
-| 18 | Point-in-time restore after setting all prices to zero by mistake | Prices back, later orders kept, RPO and RTO in numbers | Claude | Next |
+| 18 | Point-in-time restore after setting all prices to zero by mistake | Prices back, later orders kept, RPO and RTO in numbers | Claude | Done, commit "Step 18", [evidence](evidence/18-pitr/README.md) |
 | 19 | Kibana health board and three alerts | A long transaction really raises an alert | Codex | Next |
-| 20 | Second server becomes a replica (bonus) | Threads running, checksums equal, lag drawn under load | Claude | Next, after 18 |
+| 20 | Second server becomes a replica (bonus) | Threads running, checksums equal, lag drawn under load | Claude | Next |
 | 21 | Sharding on smaller data, two servers (bonus, optional) | One store's query goes to one server, a platform report to both | Claude | Not started. First to drop if time is short, then 20 |
 | | **Phase 6: delivery** | | | |
 | 22 | Speed and clean-up round on the full data | Both speed targets met in the browser's Network panel | Both | Not started |
@@ -149,6 +149,7 @@ Seven were kept in step 6. Step 13 replaced one of them, so these seven exist no
 | 28 Dec | One second MySQL server: first the restore target (17, 18), then the replica (20) | The database is not stored three times | A separate server for each |
 | 28 Dec | XtraBackup for backups | Supports MySQL 8.4 and restores much faster than `mysqldump`, by the T07 slides | `mysqldump` |
 | 29 Dec | Transaction ids (GTID) on the server, and one backup set kept | A restore can skip one transaction, and the replica finds its place; the disk has no room for more sets | Binary log positions only |
+| 29 Dec | Undo a mistake by restoring the second server to just before it, then copying only the ruined column back | The shop stays open and later orders and price edits stay | Rolling the shop back: loses later orders. Skipping the one transaction: later orders wrote the zero price again |
 | 29 Dec | Do not compact Docker's disk file | Its roughly 12 GB of free space is reused by new data; compacting only hands it back to Windows. Yazan frees space on C: | Compacting, which stops Docker and WSL |
 | 29 Dec | One thread per task, in the shape below | Yazan's choice: more exact work, easier review | One long thread for many steps |
 
@@ -173,6 +174,9 @@ Measured on Yazan's PC. "Store 1" is the biggest store, with 12% of all orders.
 | A merchant's edit appears in search | | 0.4 s | [10](evidence/10-search/search-check.txt) |
 | Full backup, 6.1 GB compressed | | 69 s | [17](evidence/17-backup/restore-demo.txt) |
 | Restore on the second server, all 13 tables equal | | 298 s | [17](evidence/17-backup/restore-demo.txt) |
+| All 60,001 prices back after a mistake (RTO) | | 494 s | [18](evidence/18-pitr/pitr-demo.txt) |
+| Orders lost in it, of 65 | | 0 | [18](evidence/18-pitr/pitr-demo.txt) |
+| Binary log archive behind the server, worst seen | | 271 ms | [18](evidence/18-pitr/pitr-demo.txt) |
 | 320 customers, last 100 pieces | | 100 orders, 0 left | [11](evidence/11-checkout/oversell-demo.txt) |
 | Orders lost to deadlocks, of 1,200 | 762 | 0 | [12](evidence/12-deadlocks/experiment.txt) |
 
@@ -215,8 +219,8 @@ deliverable. Source: [Codex best practices](https://learn.chatgpt.com/docs/learn
 - **Disk for step 17:** the backup and the restored server need room beside the live database. Check free space first.
 - **Kibana alerts:** the free version may be too limited. Check at the start of step 19; the fallback is that our own
   metrics collector records the alert.
-- **Test data in `shopdb_full`:** our browser and speed checks left nine test orders, by the project notes. Count them
-  before quoting row totals in the video.
+- **Test data in `shopdb_full`:** our browser and speed checks left nine test orders, by the project notes, and step 18 left
+  105 (each run adds about 65) with about 240,000 audit rows. Count them before quoting row totals in the video.
 - **Root README:** it still says "five passwords". The uncommitted work of steps 10 and 17 adds more, so it needs an
   update with those commits.
 - **Partitions** exist until June 2027. Add the next month before then ([how](db/README.md)).
