@@ -14,12 +14,13 @@ it('shows the site links and supplied cart count, and submits the search', () =>
   const search = vi.fn()
   render(
     <MemoryRouter>
-      <SiteHeader cartCount={3} links={[{ label: 'Theme', to: '/theme' }]} onSearch={search} />
+      <SiteHeader cartCount={3} onSearch={search} />
     </MemoryRouter>,
   )
 
   expect(screen.getByRole('link', { name: 'ShopSphere' }).getAttribute('href')).toBe('/')
-  expect(screen.getByRole('link', { name: 'Theme' }).getAttribute('href')).toBe('/theme')
+  expect(screen.getByRole('link', { name: 'Products' }).getAttribute('href')).toBe('/products')
+  expect(screen.getByRole('link', { name: 'Stores' }).getAttribute('href')).toBe('/stores')
   expect(screen.getByText('Cart (3)')).toBeTruthy()
   fireEvent.change(screen.getByRole('searchbox'), { target: { value: '  mug  ' } })
   fireEvent.submit(screen.getByRole('search'))
@@ -27,14 +28,15 @@ it('shows the site links and supplied cart count, and submits the search', () =>
 })
 
 it('renders the product and uses the supplied store currency', () => {
-  const product = sampleProducts[0]
+  const product = { ...sampleProducts[0], currency: 'EUR' }
   const add = vi.fn()
   const { container } = render(
-    <ProductCard product={product} store={{ ...sampleStore, currency: 'EUR' }} onAddToCart={add} />,
+    <MemoryRouter><ProductCard product={product} onAddToCart={add} /></MemoryRouter>,
   )
 
   expect(screen.getByRole('heading', { name: 'Ceramic Mug' })).toBeTruthy()
-  expect(screen.getByText(sampleStore.name)).toBeTruthy()
+  expect(screen.getByRole('link', { name: sampleStore.name }).getAttribute('href')).toBe('/stores/olive-and-loom')
+  expect(screen.getByRole('link', { name: 'Ceramic Mug' }).getAttribute('href')).toBe('/products/1')
   expect(screen.getByText('€48.00')).toBeTruthy()
   expect(container.querySelector('svg[aria-hidden="true"] path')).toBeTruthy()
   fireEvent.click(screen.getByRole('button', { name: /add to cart/i }))
@@ -42,7 +44,7 @@ it('renders the product and uses the supplied store currency', () => {
 })
 
 it('replaces the add-to-cart action with Sold out at zero stock', () => {
-  render(<ProductCard product={sampleProducts[1]} store={sampleStore} onAddToCart={vi.fn()} />)
+  render(<MemoryRouter><ProductCard product={sampleProducts[1]} /></MemoryRouter>)
 
   expect(screen.getByText('Sold out')).toBeTruthy()
   expect(screen.queryByRole('button', { name: /add to cart/i })).toBeNull()

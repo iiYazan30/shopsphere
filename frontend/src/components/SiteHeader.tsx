@@ -1,30 +1,47 @@
 import type { FormEvent } from 'react'
 import { Link, NavLink } from 'react-router'
+import type { User } from '../api/types'
 
 type SiteHeaderProps = {
-  cartCount: number
-  links: readonly { to: string; label: string }[]
-  onSearch: (query: string) => void
+  cartCount?: number
+  onSearch?: (query: string) => void
+  user?: User | null
+  loading?: boolean
+  onSignOut?: () => void
+  signingOut?: boolean
 }
 
-export function SiteHeader({ cartCount, links, onSearch }: SiteHeaderProps) {
+export function SiteHeader({ cartCount, onSearch, user, loading, onSignOut, signingOut }: SiteHeaderProps) {
   function submitSearch(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const query = new FormData(event.currentTarget).get('q')
-    if (typeof query === 'string') onSearch(query.trim())
+    if (typeof query === 'string') onSearch?.(query.trim())
   }
 
   return (
     <header className="site-header">
       <Link className="site-brand" to="/">ShopSphere</Link>
-      <form className="site-search" role="search" onSubmit={submitSearch}>
-        <input className="field" type="search" name="q" aria-label="Search products" placeholder="Search products" />
-        <button className="button" type="submit">Search</button>
-      </form>
       <nav className="site-nav" aria-label="Primary">
-        {links.map(({ to, label }) => <NavLink key={to} to={to}>{label}</NavLink>)}
+        <NavLink to="/products">Products</NavLink>
+        <NavLink to="/stores">Stores</NavLink>
       </nav>
-      <span className="cart-count number" aria-live="polite">Cart ({cartCount})</span>
+      {onSearch && (
+        <form className="site-search" role="search" onSubmit={submitSearch}>
+          <input className="field" type="search" name="q" aria-label="Search products" placeholder="Search products" />
+          <button className="button" type="submit">Search</button>
+        </form>
+      )}
+      <div className="site-account">
+        {user ? (
+          <>
+            <span>{user.fullName}</span>
+            {user.role === 'merchant' && <NavLink to="/merchant">My stores</NavLink>}
+            {user.role === 'admin' && <NavLink to="/admin">Admin</NavLink>}
+            <button className="button button-outline" type="button" disabled={signingOut} onClick={onSignOut}>Sign out</button>
+          </>
+        ) : !loading && <NavLink to="/signin">Sign in</NavLink>}
+        {cartCount !== undefined && <span className="cart-count number" aria-live="polite">Cart ({cartCount})</span>}
+      </div>
     </header>
   )
 }

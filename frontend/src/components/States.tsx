@@ -1,4 +1,7 @@
 import { useMemo } from 'react'
+import { Link } from 'react-router'
+import { ApiError } from '../api/client'
+import { usePageTitle } from '../app/usePageTitle'
 import { Stitched } from '../theme/Stitched.jsx'
 import { productTileBorder } from '../theme/stitch.js'
 
@@ -26,16 +29,32 @@ export function EmptyState({ message, actionLabel, onAction }: EmptyStateProps) 
   )
 }
 
-type ErrorStateProps = { title: string; detail: string; onRetry?: () => void }
+type ErrorStateProps = { title?: string; detail: string; onRetry?: () => void }
 
 export function ErrorState({ title, detail, onRetry }: ErrorStateProps) {
   return (
     <div className="content-state">
       <div role="alert">
-        <h2>{title}</h2>
+        {title && <h2>{title}</h2>}
         <p>{detail}</p>
       </div>
       {onRetry && <button className="button" type="button" onClick={onRetry}>Try again</button>}
     </div>
   )
+}
+
+export function NotFound() {
+  usePageTitle('Page not found')
+  return (
+    <div className="content-state">
+      <h1>Page not found</h1>
+      <Link className="button" to="/products">Browse products</Link>
+    </div>
+  )
+}
+
+export function LoadError({ error, detail, onRetry }: { error: unknown; detail: string; onRetry: () => void }) {
+  return error instanceof ApiError && error.status === 404
+    ? <NotFound />
+    : <ErrorState detail={detail} onRetry={onRetry} />
 }

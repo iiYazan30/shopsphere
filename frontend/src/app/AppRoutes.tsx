@@ -1,28 +1,33 @@
-import { Route, Routes, useMatch } from 'react-router'
-import { AdminPage } from '../features/admin/AdminPage'
+import { Route, Routes } from 'react-router'
+import { AccountPage, RolePage } from '../features/account/AccountPage'
 import { HomePage } from '../features/home/HomePage'
-import { MerchantPage } from '../features/merchant/MerchantPage'
+import { ProductPage } from '../features/products/ProductPage'
+import { ProductsPage } from '../features/products/ProductsPage'
 import { StorePage } from '../features/stores/StorePage'
+import { StoresPage } from '../features/stores/StoresPage'
 import { ThemePage } from '../features/theme/ThemePage'
-import { sampleProducts, sampleStore } from '../sample/sample-data'
+import { NotFound } from '../components/States'
 import { AppLayout } from './AppLayout'
+import { SessionProvider } from './session'
 
 export function AppRoutes() {
-  const theme = useMatch('/theme')
-  const storeBand = theme
-    ? { store: sampleStore, productCount: sampleProducts.length, productsHref: '#products' }
-    : undefined
-
   return (
-    <Routes>
-      <Route element={<AppLayout storeBand={storeBand} />}>
-        <Route index element={<HomePage />} />
-        <Route path="stores/:slug" element={<StorePage />} />
-        <Route path="merchant" element={<MerchantPage />} />
-        <Route path="admin" element={<AdminPage />} />
-        <Route path="theme" element={<ThemePage />} />
-        <Route path="*" element={<h1>Page not found</h1>} />
-      </Route>
-    </Routes>
+    <SessionProvider>
+      <Routes>
+        <Route element={<AppLayout />}>
+          <Route index element={<HomePage />} />
+          <Route path="products" element={<ProductsPage />} />
+          <Route path="products/:productId" element={<ProductPage />} />
+          <Route path="stores" element={<StoresPage />} />
+          <Route path="stores/:slug" element={<StorePage />} />
+          <Route path="signin" element={<AccountPage mode="signin" />} />
+          <Route path="register" element={<AccountPage mode="register" />} />
+          <Route path="merchant" element={<RolePage role="merchant" />} />
+          <Route path="admin" element={<RolePage role="admin" />} />
+          <Route path="theme" element={<ThemePage />} />
+          <Route path="*" element={<div className="page-content"><NotFound /></div>} />
+        </Route>
+      </Routes>
+    </SessionProvider>
   )
 }

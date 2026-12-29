@@ -1,21 +1,22 @@
 import { useState } from 'react'
-import { Link, useOutletContext, useSearchParams } from 'react-router'
+import { Link, useSearchParams } from 'react-router'
 import { DataTable, type TableColumn } from '../../components/DataTable'
 import { ProductCard } from '../../components/ProductCard'
 import { EmptyState, ErrorState, LoadingState } from '../../components/States'
 import { sampleCategories, sampleOrders, sampleProducts, sampleStates, sampleStore } from '../../sample/sample-data'
+import { usePageTitle } from '../../app/usePageTitle'
+import { money } from '../../money'
 
-const orderMoney = new Intl.NumberFormat('en', { style: 'currency', currency: sampleStore.currency })
 const columns: TableColumn<(typeof sampleOrders)[number]>[] = [
   { id: 'order', heading: 'Order', cell: order => order.id },
   { id: 'customer', heading: 'Customer', cell: order => order.customer },
   { id: 'status', heading: 'Status', cell: order => order.status },
   { id: 'items', heading: 'Items', cell: order => order.items, numeric: true },
-  { id: 'total', heading: 'Total', cell: order => orderMoney.format(order.total), numeric: true },
+  { id: 'total', heading: 'Total', cell: order => money(order.total, sampleStore.currency), numeric: true },
 ]
 
 export function ThemePage() {
-  const addToCart = useOutletContext<() => void>()
+  usePageTitle('Theme')
   const [params, setParams] = useSearchParams()
   const [sort, setSort] = useState('featured')
   const [retried, setRetried] = useState(false)
@@ -34,7 +35,7 @@ export function ThemePage() {
   }
 
   return (
-    <div className="theme-preview">
+    <div className="page-content theme-preview">
       <section aria-labelledby="products">
         <nav className="category-links" aria-label="Product categories">
           {sampleCategories.map(name => (
@@ -57,7 +58,7 @@ export function ThemePage() {
         {products.length ? (
           <div className="product-grid">
             {products.map(product => (
-              <ProductCard key={product.id} product={product} store={sampleStore} onAddToCart={addToCart} />
+              <ProductCard key={product.id} product={product} />
             ))}
           </div>
         ) : <EmptyState message={sampleStates.empty} actionLabel="Show all products" onAction={browseProducts} />}

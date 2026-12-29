@@ -1,32 +1,33 @@
 import { useMemo } from 'react'
+import { Link } from 'react-router'
+import type { Product } from '../api/types'
+import { money } from '../money'
 import { Stitched } from '../theme/Stitched.jsx'
-import { productTile, type StitchProduct } from '../theme/stitch.js'
-
-export type CardProduct = StitchProduct & { price: number; stock_qty: number }
+import { productTile } from '../theme/stitch.js'
 
 type ProductCardProps = {
-  product: CardProduct
-  store: { name: string; currency: string }
-  onAddToCart: (product: CardProduct) => void
+  product: Product
+  onAddToCart?: (product: Product) => void
 }
 
-export function ProductCard({ product, store, onAddToCart }: ProductCardProps) {
-  const { id, title, category, price, stock_qty } = product
+export function ProductCard({ product, onAddToCart }: ProductCardProps) {
+  const { id, title, category, price, currency, stockQty, storeName, storeSlug } = product
   const art = useMemo(() => productTile({ id, title, category }), [id, title, category])
-  const priceText = new Intl.NumberFormat('en', { style: 'currency', currency: store.currency }).format(price)
 
   return (
     <article className="product-card">
-      <Stitched art={art} className="product-art" />
-      <h3 className="product-name">{title}</h3>
-      <p className="product-store muted">{store.name}</p>
+      <Link className="product-link" to={`/products/${id}`}>
+        <Stitched art={art} className="product-art" />
+        <h3 className="product-name">{title}</h3>
+      </Link>
+      <Link className="product-store" to={`/stores/${encodeURIComponent(storeSlug)}`}>{storeName}</Link>
       <div className="product-purchase">
-        <p className="price number">{priceText}</p>
-        {stock_qty > 0 ? (
+        <p className="price number">{money(price, currency)}</p>
+        {stockQty === 0 ? <p className="muted">Sold out</p> : onAddToCart && (
           <button className="button" type="button" aria-label={`Add to cart: ${title}`} onClick={() => onAddToCart(product)}>
             Add to cart
           </button>
-        ) : <p className="muted">Sold out</p>}
+        )}
       </div>
     </article>
   )
