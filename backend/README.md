@@ -7,6 +7,7 @@ and the passwords in `../.env`.
 cd backend && mvn spring-boot:run -Dspring-boot.run.profiles=demo   # http://localhost:8081
 bash backend/test.sh                                                # all tests, from the repo root
 bash backend/isolation-demo.sh                                      # needs the running demo profile
+bash backend/speed-check.sh                                         # the same, about 20 seconds
 ```
 
 The `demo` profile creates four accounts once: `admin@demo.test`, `merchant1@demo.test` (stores 1 and 181),
@@ -21,6 +22,7 @@ The tests run on `shopdb_test`, which `test.sh` builds from the migrations and d
 | `auth` | Accounts, sign-in, sessions in Redis, and `SecurityConfig`: which role may call which address |
 | `tenancy` | `StoreAccess`: the one place that decides whether a store belongs to the signed-in merchant |
 | `audit` | Tells MySQL who is acting, for the `audit_log` triggers |
+| `catalog`, `orders`, `cart` | Browsing, "my orders", and the cart in Redis |
 | `merchant`, `admin` | Endpoints of each role |
 | `error` | Every error as `application/problem+json` |
 
@@ -44,6 +46,9 @@ The tests run on `shopdb_test`, which `test.sh` builds from the migrations and d
 | Signed in | `GET /api/auth/me` |
 | Merchant | `GET`, `POST /api/merchant/stores`; `GET /api/merchant/stores/{storeId}`, `…/products/{productId}`, `…/orders/{orderId}` |
 | Admin | `GET /api/admin/stores?after=&limit=` |
+| Anyone | `GET /api/categories`, `/api/stores?after=&limit=`, `/api/stores/{slug}`, `/api/stores/{slug}/products?category=&sort=&cursor=&limit=`, `/api/products?category=&sort=&cursor=&limit=`, `/api/products/{productId}` |
+| Customer | `GET /api/my/orders?cursor=&limit=`, `/api/my/orders/{orderId}` |
+| Customer | `GET`, `DELETE /api/cart`; `PUT /api/cart/items/{productId}?replace=true`; `DELETE /api/cart/items/{productId}` |
 
 A `POST`, `PUT`, `PATCH` or `DELETE` must repeat the `XSRF-TOKEN` cookie in the `X-XSRF-TOKEN` header.
 
