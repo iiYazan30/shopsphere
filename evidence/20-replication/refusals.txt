@@ -1,0 +1,17 @@
+== mysql2 gets a hole, like after restore.sh --skip (it is rebuilt right after this)
+FAIL  mysql2 is not an unbroken older state of the first server: 5ac63c5e-02ff-11f2-8625-3a153a48c44b:1-3826:4000. Run backup/restore.sh first.
+exit 1
+== compare.sh while the second server is off
+service "mysql2" is not running
+service "mysql2" is not running
+exit 1
+== compare.sh when one row of tenants differs (put back afterwards)
+12c12
+< shopdb_full.tenants	2016893206
+---
+> shopdb_full.tenants	3683340106
+FAIL  different (< first server, > second server)
+exit 1
+shopdb_full.tenants	2016893206
+receiver|applier|receiver error|worker error|coordinator error|super_read_only
+ON|ON|0|0|0|1

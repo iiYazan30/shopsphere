@@ -1,6 +1,6 @@
 # ShopSphere: plan and decisions
 
-The shared reference for Yazan, Claude and Codex. Last updated 29 December 2026, after step 19.
+The shared reference for Yazan, Claude and Codex. Last updated 29 December 2026, after step 20.
 
 - **When sources disagree, the repo wins:** git log and [evidence/](evidence/) first, then this file, then the
   original [plan document](https://claude.ai/artifact/S1nG5omtafxhS9cW1MAowL) (in Arabic).
@@ -77,7 +77,7 @@ Each step adds one thing, passes its check, and gets its own commit before the n
 | 17 | Weekly full and daily backup, binary log copied continuously, restore trial | `CHECKSUM TABLE` equal on the second server; time measured | Claude | Done, commit "Step 17", [evidence](evidence/17-backup/README.md) |
 | 18 | Point-in-time restore after setting all prices to zero by mistake | Prices back, later orders kept, RPO and RTO in numbers | Claude | Done, commit "Step 18", [evidence](evidence/18-pitr/README.md) |
 | 19 | Kibana health board and three alerts | A long transaction really raises an alert | Codex | Done, commit "Step 19", [evidence](evidence/19-monitoring/README.md) |
-| 20 | Second server becomes a replica (bonus) | Threads running, checksums equal, lag drawn under load | Claude | Next |
+| 20 | Second server becomes a replica (bonus) | Threads running, checksums equal, lag drawn under load | Claude, Codex | Done, commit "Step 20", [evidence](evidence/20-replication/README.md) |
 | 21 | Sharding on smaller data, two servers (bonus, optional) | One store's query goes to one server, a platform report to both | Claude | Not started. First to drop if time is short, then 20 |
 | | **Phase 6: delivery** | | | |
 | 22 | Speed and clean-up round on the full data | Both speed targets met in the browser's Network panel | Both | Not started |
@@ -153,6 +153,8 @@ Seven were kept in step 6. Step 13 replaced one of them, so these seven exist no
 | 29 Dec | Kibana's own rules raise the alerts and write them to an index that the board shows | The free licence includes this; email and Slack are paid | Our collector deciding the alerts |
 | 29 Dec | Kibana and the collector start only with the `monitoring` profile | Kibana needs about 1 GB, and the second MySQL server needs that memory | Always on |
 | 29 Dec | Alert limits: transaction open 30 s, p95 above 1 s, 5xx above 1% | Checkout waits at most 5 s and reports stop at 20 s; 1 s is our page target; both request alerts need 20 requests a minute | — |
+| 29 Dec | The replica is not read by the shop yet | It was up to 12 s behind under load: a customer could miss their own new order | Sending all reads to it |
+| 29 Dec | The replica starts again by itself, so MySQL keeps its password readable on that server | It must survive a restart. The account can only read the binary log | Giving the password by hand at every start |
 | 29 Dec | Do not compact Docker's disk file | Its roughly 12 GB of free space is reused by new data; compacting only hands it back to Windows. Yazan frees space on C: | Compacting, which stops Docker and WSL |
 | 29 Dec | One thread per task, in the shape below | Yazan's choice: more exact work, easier review | One long thread for many steps |
 
@@ -181,6 +183,8 @@ Measured on Yazan's PC. "Store 1" is the biggest store, with 12% of all orders.
 | Orders lost in it, of 65 | | 0 | [18](evidence/18-pitr/pitr-demo.txt) |
 | Binary log archive behind the server, worst seen | | 271 ms | [18](evidence/18-pitr/pitr-demo.txt) |
 | A transaction left open raises an alert (limit 30 s) | | 45 to 50 s after opening | [19](evidence/19-monitoring/alerts.txt) |
+| Replica behind the first server under a write load, peak | | 12.2 s | [20](evidence/20-replication/lag.txt) |
+| Replica caught up after the last write | | 10.7 s | [20](evidence/20-replication/lag.txt) |
 | MySQL time used by monitoring | | 3.8 ms per 5 s (median) | [19](evidence/19-monitoring/README.md) |
 | 320 customers, last 100 pieces | | 100 orders, 0 left | [11](evidence/11-checkout/oversell-demo.txt) |
 | Orders lost to deadlocks, of 1,200 | 762 | 0 | [12](evidence/12-deadlocks/experiment.txt) |

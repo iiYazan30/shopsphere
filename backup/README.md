@@ -16,7 +16,7 @@ bash backup/restore.sh        # onto the second server, mysql2, on port 3308
 bash backup/compare.sh        # same transactions, and CHECKSUM TABLE of every table (stop the backend first)
 ```
 
-`restore.sh` **empties the second server** and rebuilds it: full copy, daily copies in order, then the archived binary
+`restore.sh` **empties the second server**, also when it is a [replica](../replication/README.md), and rebuilds it: full copy, daily copies in order, then the archived binary
 log. It never writes to the first server.
 
 ## Undo one mistake while the shop stays open

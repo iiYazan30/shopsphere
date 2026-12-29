@@ -118,7 +118,7 @@ services:
       - restore-data:/restore
       - ./backup:/backup:ro
 
-  # The second server: a restored copy. Runs only through backup/restore.sh.
+  # The second server: a live replica (replication/setup.sh), or the target of a restore (backup/restore.sh).
   mysql2:
     profiles: ["second"]
     image: mysql:8.4
@@ -130,8 +130,15 @@ services:
       - --gtid-mode=ON
       - --enforce-gtid-consistency=ON
       - --log-bin-trust-function-creators=ON
-      - --skip-replica-start
+      # Refuses every write that does not come from the first server, from admin accounts too. Replication starts by itself
+      # after a restart; a server that was just restored has no source configured, so there nothing starts.
       - --super-read-only=ON
+      # The default name contains the container's name, which changes when the container is made again.
+      - --relay-log=relay-bin
+      # After a crash: throw away what was fetched but not applied, and fetch it again.
+      - --relay-log-recovery=ON
+      # Its own binary log is not archived. One day is enough, for the disk's sake.
+      - --binlog-expire-logs-seconds=86400
     environment:
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
     ports:

@@ -1,0 +1,54 @@
+
+[18:43:40] 1. Both replication threads run, without errors
+caught up with 5ac63c5e-02ff-11f2-8625-3a153a48c44b:1-7056 after 1 s
+receiver|applier|receiver error|worker error|coordinator error|super_read_only
+ON|ON|0|0|0|1
+
+[18:43:42] 2. The replica refuses a write, even from root
+ERROR 1290 (HY000) at line 1: The MySQL server is running with the --super-read-only option so it cannot execute this statement
+
+[18:43:43] 3. A throwaway shop for the load, which the replica copies by itself
+Successfully applied 22 migrations to schema `shopdb_test`, now at version v22 (execution time 00:20.560s)
+101000 products
+caught up with 5ac63c5e-02ff-11f2-8625-3a153a48c44b:1-7195 after 1 s
+
+[18:44:46] 4. Lag: 8 s quiet, 40 s of orders with one price change of 100,000 products in the middle, then quiet
+price change: 100000 products in one transaction, 7.5 s on the first server
+orders: 2645 in 40 s, 66 a second, 4 customers without a pause
+caught up with 5ac63c5e-02ff-11f2-8625-3a153a48c44b:1-9841 after 9 s
+Samples: 301
+Replica sampling interval: median 213.27 ms, highest 983.955 ms
+Peak lag: 12.249 s at +56.442 s (replica_ms 1798562743110.138)
+Lag during load: median 2.411 s, p95 9.841 s
+Most transactions waiting: 592 at +48.43 s
+Recovery after writes stop: 10.692 s
+Peak Seconds_Behind_Source: 17 s
+Threads: receiver and applier ON in every sample
+
+[18:45:52] 5. The replica is stopped while the first server keeps writing, then started
+caught up with 5ac63c5e-02ff-11f2-8625-3a153a48c44b:1-9842 after 0 s
+receiver|applier|receiver error|worker error|coordinator error|super_read_only
+ON|ON|0|0|0|1
+the replica now has: Written while the replica was off
+
+[18:46:11] 6. The load's database goes away, on both servers
+caught up with 5ac63c5e-02ff-11f2-8625-3a153a48c44b:1-9864 after 0 s
+
+[18:46:17] 7. Nothing writes now: is every table of the shop the same on both?
+PASS  the transactions and all 13 tables are identical:
+transactions	5ac63c5e-02ff-11f2-8625-3a153a48c44b:1-9864
+shopdb_full.audit_log	2382141559
+shopdb_full.checkout_requests	3830680384
+shopdb_full.customers	3332210253
+shopdb_full.flyway_schema_history	2233950011
+shopdb_full.order_items	3363654031
+shopdb_full.orders	1940787103
+shopdb_full.payments	1403051953
+shopdb_full.products	1067852583
+shopdb_full.search_changes	0
+shopdb_full.stores	3307023224
+shopdb_full.tenants	2016893206
+shopdb_full.users	1278530380
+shopdb_full.events	3946386494
+
+[18:47:55] PASSED

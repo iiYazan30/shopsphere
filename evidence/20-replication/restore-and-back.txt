@@ -1,0 +1,23 @@
+$ bash backup/restore.sh --until 5ac63c5e-02ff-11f2-8625-3a153a48c44b:3500      (mysql2 was a replica until here)
+unpacked the full backup in 221 s
+applied the redo log and 1 daily backups in 14 s
+files ready after 241 s
+replayed 1 binary log files from binlog.000015:198 in 194 s
+now at 5ac63c5e-02ff-11f2-8625-3a153a48c44b:1-3499
+it holds every transaction before 5ac63c5e-02ff-11f2-8625-3a153a48c44b:3500, and nothing else
+restored in 447 s
+exit 0
+
+== after restore.sh --until: is anything flowing in by itself?
+receiver|applier|receiver error|worker error|coordinator error|super_read_only
+0|0|1
+FAIL  not a healthy read-only replica
+exit 1
+5ac63c5e-02ff-11f2-8625-3a153a48c44b:1-3499
+== back to a replica
+mysql2 starts from 5ac63c5e-02ff-11f2-8625-3a153a48c44b:1-3499
+the first server is at 5ac63c5e-02ff-11f2-8625-3a153a48c44b:1-3832
+caught up with 5ac63c5e-02ff-11f2-8625-3a153a48c44b:1-3832 after 6 s
+receiver|applier|receiver error|worker error|coordinator error|super_read_only
+ON|ON|0|0|0|1
+exit 0

@@ -5,13 +5,19 @@ set -euo pipefail
 export MSYS_NO_PATHCONV=1
 on() { docker compose exec -T "$1" sh -c 'MYSQL_PWD=$MYSQL_ROOT_PASSWORD exec mysql -uroot -N shopdb_full -e "$1"' _ "$2" </dev/null; }
 tables=$(on mysql "SELECT GROUP_CONCAT('\`', table_name, '\`' ORDER BY table_name) FROM information_schema.tables WHERE table_schema='shopdb_full' AND table_type='BASE TABLE'")
-work=$(mktemp -d); trap 'rm -f "$work"/mysql "$work"/mysql2; rmdir "$work"' EXIT
+work=$(mktemp -d); trap 'rm -rf "$work"' EXIT
 [ -n "$tables" ] || { echo "FAIL  the first server has no tables" >&2; exit 1; }
-ask="SELECT 'transactions', REPLACE(@@gtid_executed, '\n', ''); CHECKSUM TABLE $tables"
-on mysql "$ask" >"$work/mysql" & first=$!
-on mysql2 "$ask" >"$work/mysql2" & second=$!
+# events is most of the data, so each server reads it beside the other tables.
+rest=${tables/'`events`,'/}
+[ "$rest" != "$tables" ] || { echo "FAIL  the first server has no events table" >&2; exit 1; }
+jobs=()
+for server in mysql mysql2; do
+  on $server "SELECT 'transactions', REPLACE(@@gtid_executed, '\n', ''); CHECKSUM TABLE $rest" >"$work/$server.rest" & jobs+=($!)
+  on $server "CHECKSUM TABLE events" >"$work/$server.events" & jobs+=($!)
+done
 # One by one, because a plain wait forgets failures. An empty or missing answer must never count as equal.
-wait $first; wait $second
+for job in "${jobs[@]}"; do wait "$job"; done
+for server in mysql mysql2; do cat "$work/$server.rest" "$work/$server.events" >"$work/$server"; done
 expected=$(($(tr -cd , <<<"$tables" | wc -c) + 2))
 for server in mysql mysql2; do
   [ "$(wc -l <"$work/$server")" = "$expected" ] && ! grep -q NULL "$work/$server" \

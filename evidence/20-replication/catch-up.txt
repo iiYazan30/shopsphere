@@ -1,0 +1,5 @@
+mysql2 starts from 5ac63c5e-02ff-11f2-8625-3a153a48c44b:1-2003
+the first server is at 5ac63c5e-02ff-11f2-8625-3a153a48c44b:1-3826
+caught up with 5ac63c5e-02ff-11f2-8625-3a153a48c44b:1-3826 after 42 s
+receiver|applier|receiver error|worker error|coordinator error|super_read_only
+ON|ON|0|0|0|1

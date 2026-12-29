@@ -1,0 +1,8 @@
+Samples: 301
+Replica sampling interval: median 213.27 ms, highest 983.955 ms
+Peak lag: 12.249 s at +56.442 s (replica_ms 1798562743110.138)
+Lag during load: median 2.411 s, p95 9.841 s
+Most transactions waiting: 592 at +48.43 s
+Recovery after writes stop: 10.692 s
+Peak Seconds_Behind_Source: 17 s
+Threads: receiver and applier ON in every sample
