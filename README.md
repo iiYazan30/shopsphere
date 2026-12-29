@@ -23,6 +23,14 @@ docker compose up -d --wait
 bash search/setup.sh        # once: the account the backend searches with
 ```
 
+If Docker Desktop stops with "dockerInference: The file cannot be accessed by the system", press Quit and never
+"Reset to factory defaults", which erases every database and backup. Then run this, which moves the leftover socket files
+aside and starts Docker:
+
+```sh
+powershell -ExecutionPolicy Bypass -File tools/start-docker.ps1
+```
+
 MySQL listens on `127.0.0.1:3307`, Redis on `127.0.0.1:6380` and Elasticsearch on `127.0.0.1:9200`, so MySQL and Redis
 do not clash with ones already installed. On Windows, cap WSL memory in `%USERPROFILE%\.wslconfig`,
 then run `wsl --shutdown` and restart Docker Desktop:

@@ -8,10 +8,12 @@ ShopSphere is a multi-tenant marketplace on MySQL 8.4, for a university database
 From the repo root, in Git Bash unless noted. Setup and passwords: [README.md](README.md).
 
 ```sh
-docker compose up -d --wait                                         # MySQL on 3307, Redis on 6380
+docker compose up -d --wait                                         # MySQL on 3307, Redis on 6380, search on 9200
 cd backend && mvn spring-boot:run -Dspring-boot.run.profiles=demo   # API on http://localhost:8081
 cd frontend && npm install && npm run dev                           # pages on http://localhost:5173
 ```
+
+Docker Desktop fails on `dockerInference`? `powershell -ExecutionPolicy Bypass -File tools/start-docker.ps1`. Never reset it.
 
 ## Test
 
