@@ -1,0 +1,19 @@
+ok     merchant1  their stores                                  /api/merchant/stores                         200    38 ms
+ok     merchant1  their store                                   /api/merchant/stores/1                       200    18 ms
+ok     merchant1  their second store                            /api/merchant/stores/181                     200    17 ms
+ok     merchant1  their product                                 /api/merchant/stores/1/products/1            200    26 ms
+ok     merchant1  their order                                   /api/merchant/stores/1/orders/5999983        200    40 ms
+ok     merchant1  store of merchant 2                           /api/merchant/stores/2                       404    24 ms
+ok     merchant1  order of merchant 2 in their store            /api/merchant/stores/2/orders/5999991        404    18 ms
+ok     merchant1  order of merchant 2, own store id             /api/merchant/stores/1/orders/5999991        404    21 ms
+ok     merchant1  product of merchant 2, own store id           /api/merchant/stores/1/products/2544         404    21 ms
+ok     merchant1  a store that does not exist                   /api/merchant/stores/999999                  404    17 ms
+ok     merchant2  the same order, by its owner                  /api/merchant/stores/2/orders/5999991        200    18 ms
+ok     customer   a customer opens merchant pages               /api/merchant/stores                         403    12 ms
+ok     merchant1  a merchant opens admin pages                  /api/admin/stores                            403    12 ms
+ok     admin      the admin opens them                          /api/admin/stores                            200    29 ms
+ok     guest      no sign-in                                    /api/merchant/stores                         401    15 ms
+ok     the session cookie is HttpOnly and SameSite=Lax
+ok     merchant1 signs out: 204
+ok     merchant1  the old cookie after signing out              /api/merchant/stores                         401     5 ms
+== all as expected

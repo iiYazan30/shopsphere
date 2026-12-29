@@ -21,6 +21,9 @@ spring:
       port: ${REDIS_PORT:6380}
       connect-timeout: 2s
       timeout: 2s
+      database: ${REDIS_DATABASE:0}
+  session:
+    timeout: 12h
   web:
     error:
       include-stacktrace: never
@@ -28,6 +31,12 @@ spring:
 
 server:
   port: ${SERVER_PORT:8081}
+  servlet:
+    session:
+      cookie:
+        name: SESSION
+        http-only: true
+        same-site: lax
 
 management:
   endpoints:

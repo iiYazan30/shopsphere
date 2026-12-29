@@ -18,10 +18,7 @@ check() { # description, expected text, actual output
 }
 
 echo "== every migration, on an empty database"
-root -e "DROP DATABASE IF EXISTS shopdb_test; CREATE DATABASE shopdb_test DEFAULT CHARACTER SET utf8mb4 DEFAULT COLLATE utf8mb4_0900_ai_ci"
-in_mysql /db/accounts.sh create
-docker compose run --rm -T migrate migrate | grep -E "Migrating|Successfully|ERROR"
-in_mysql /db/accounts.sh grant ${GRANT_FULL-shopdb_full} shopdb_test
+bash db/test-db.sh create
 
 echo "== same schema as shopdb_full"
 describe() { root -e "
@@ -71,6 +68,5 @@ check "report: customer emails"               "ERROR 1143" "$(as shop_report "SE
 check "report: users"                         "ERROR 1142" "$(as shop_report "SELECT * FROM users")"
 check "report: UPDATE"                        "ERROR 1142" "$(as shop_report "UPDATE orders SET total=0")"
 
-root -e "DROP DATABASE shopdb_test"
-in_mysql /db/accounts.sh grant ${GRANT_FULL-shopdb_full}
+bash db/test-db.sh drop
 if [ $failed = 0 ]; then echo "== all passed"; else echo "== FAILED"; exit 1; fi

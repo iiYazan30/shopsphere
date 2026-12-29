@@ -1,0 +1,5 @@
+Each protection removed on purpose, then the isolation tests run:
+store check without tenant_id: caught (Tests run: 26, Failures: 3, Errors: 0)
+order query without store_id: caught (Tests run: 26, Failures: 1, Errors: 0)
+product query without store_id: caught (Tests run: 26, Failures: 1, Errors: 0)
+admin rule deleted: caught (Tests run: 26, Failures: 2, Errors: 0)

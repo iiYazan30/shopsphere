@@ -17,7 +17,7 @@ The database is the course capstone dataset at full scale: 6M orders and 44M cli
 Needs Docker Desktop, about 45 GB of free disk while loading, and 16 GB of RAM.
 
 ```sh
-cp .env.example .env        # then set the four passwords
+cp .env.example .env        # then set the five passwords
 docker compose up -d --wait
 ```
 

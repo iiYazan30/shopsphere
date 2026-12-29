@@ -1,28 +1,51 @@
 # ShopSphere backend
 
-From `backend/`, use Maven and JDK 21 or newer.
+Spring Boot 4.2 on Java 21, with plain SQL through `JdbcClient`. Needs MySQL and Redis from `docker compose up -d`
+and the passwords in `../.env`.
 
 ```sh
-mvn spring-boot:run
-mvn -q -B test
+cd backend && mvn spring-boot:run -Dspring-boot.run.profiles=demo   # http://localhost:8081
+bash backend/test.sh                                                # all tests, from the repo root
+bash backend/isolation-demo.sh                                      # needs the running demo profile
 ```
 
-`GET /api/ping` returns the service status. `GET /actuator/health`
-shows the `db` and `redis` component statuses. The application and tests
-start without MySQL or Redis. An unavailable dependency reports `DOWN`
-in the health response.
+The `demo` profile creates four accounts once: `admin@demo.test`, `merchant1@demo.test` (stores 1 and 181),
+`merchant2@demo.test` (stores 2 and 182) and `customer@demo.test`. Their password is `DEMO_PASSWORD` in `.env`.
 
-| Environment variable | Default |
-| --- | --- |
-| `SERVER_PORT` | `8081` |
-| `DB_HOST` | `127.0.0.1` |
-| `DB_PORT` | `3307` |
-| `DB_NAME` | `shopdb_full` |
-| `DB_USER` | `app` |
-| `DB_PASSWORD` | `app` |
-| `DB_POOL_SIZE` | `10` |
-| `REDIS_HOST` | `127.0.0.1` |
-| `REDIS_PORT` | `6380` |
+The tests run on `shopdb_test`, which `test.sh` builds from the migrations and drops, and on Redis database 1.
 
-Spring Boot's standard environment variables can override the other
-properties in `src/main/resources/application.yml`.
+## Where things are
+
+| Package | What it does |
+|---|---|
+| `auth` | Accounts, sign-in, sessions in Redis, and `SecurityConfig`: which role may call which address |
+| `tenancy` | `StoreAccess`: the one place that decides whether a store belongs to the signed-in merchant |
+| `audit` | Tells MySQL who is acting, for the `audit_log` triggers |
+| `merchant`, `admin` | Endpoints of each role |
+| `error` | Every error as `application/problem+json` |
+
+## Rules for a new endpoint
+
+1. **Merchant:** put it under `/api/merchant/stores/{storeId}/` and declare a `MerchantStore` parameter. The store is
+   checked before the method runs. Pass that object to the repository and filter by `store.id()` in every query.
+2. **Customer:** put it under `/api/my/` or `/api/cart`, and filter by the signed-in `AppUser`, never by an id
+   from the request.
+3. **Public:** add it to the list in `SecurityConfig`. Anything not listed needs signing in.
+4. **Not yours means 404,** the same answer as "does not exist". 403 is only for the wrong role.
+5. **Writing:** use `@Transactional`, otherwise the audit log does not know who made the change.
+6. `EveryEndpointIsolationTest` finds new endpoints by itself. Give it a value for a new path variable in `fill()`,
+   and a valid body in `BODIES` when the endpoint takes one.
+
+## Endpoints
+
+| Who | Endpoint |
+|---|---|
+| Anyone | `POST /api/auth/register`, `/register-merchant`, `/login`, `/logout`; `GET /api/ping`, `/actuator/health` |
+| Signed in | `GET /api/auth/me` |
+| Merchant | `GET`, `POST /api/merchant/stores`; `GET /api/merchant/stores/{storeId}`, `…/products/{productId}`, `…/orders/{orderId}` |
+| Admin | `GET /api/admin/stores?after=&limit=` |
+
+A `POST`, `PUT`, `PATCH` or `DELETE` must repeat the `XSRF-TOKEN` cookie in the `X-XSRF-TOKEN` header.
+
+`SERVER_PORT`, `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `APP_DB_PASSWORD`, `DB_POOL_SIZE`, `REDIS_HOST`,
+`REDIS_PORT` and `REDIS_DATABASE` override the defaults in `application.yml`.
