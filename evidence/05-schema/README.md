@@ -4,7 +4,7 @@
 
 | File | Shows | Command |
 |---|---|---|
-| `test-migrations.txt` | All migrations run on an empty database and give exactly the schema of `shopdb_full`; 17 checks of what each account can and cannot do | `bash db/test-migrations.sh` |
+| `test-migrations.txt` | All migrations run on an empty database and give exactly the schema of `shopdb_full`; checks of what each account can and cannot do | `bash db/test-migrations.sh` |
 | `migrate.txt` | The same migrations on the full dataset, with times | `bash db/migrate.sh` |
 
 **What was added.** `users` (one account per person, with a role), `customers.user_id`, `stores.status`, checks that

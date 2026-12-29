@@ -29,10 +29,12 @@ describe() { root -e "
   UNION ALL SELECT 'index', table_name, seq_in_index, index_name, column_name, non_unique, is_visible, '' FROM information_schema.statistics WHERE table_schema='$1'
   UNION ALL SELECT 'constraint', table_name, '', constraint_name, constraint_type, enforced, '', '' FROM information_schema.table_constraints WHERE table_schema='$1'
   UNION ALL SELECT 'trigger', event_object_table, '', trigger_name, MD5(action_statement), action_timing, event_manipulation, '' FROM information_schema.triggers WHERE trigger_schema='$1'
-  UNION ALL SELECT 'partition', table_name, partition_ordinal_position, partition_name, partition_expression, partition_description, '', '' FROM information_schema.partitions WHERE table_schema='$1' AND partition_name IS NOT NULL
+  UNION ALL SELECT DISTINCT 'partitions', table_name, '', partition_method, partition_expression, '', '', '' FROM information_schema.partitions WHERE table_schema='$1' AND partition_name IS NOT NULL
   ORDER BY 1,2,4,3,5" | grep -v flyway_schema_history; }
 if difference=$(diff <(describe shopdb_full) <(describe shopdb_test)); then echo "PASS  $(describe shopdb_test | wc -l) columns, indexes, constraints and triggers are identical"
 else echo "FAIL  they differ (< shopdb_full, > built from the migrations):"; echo "$difference"; failed=1; fi
+
+check "next month can be added to events" "added p2027_07 (up to 2027-08-01)" "$(in_mysql /db/partitions/add-month.sh shopdb_test 2>&1)"
 
 echo "== the application account does its job"
 as app "

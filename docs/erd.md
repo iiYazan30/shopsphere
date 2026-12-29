@@ -61,7 +61,7 @@ erDiagram
     enum device
     char country_code
     json properties "optional"
-    datetime occurred_at
+    datetime occurred_at PK
   }
   order_items {
     bigint id PK
@@ -78,7 +78,7 @@ erDiagram
     int tenant_id
     int store_id FK
     bigint customer_id FK
-    varchar order_number
+    varchar order_number UK
     enum status
     enum channel
     char currency

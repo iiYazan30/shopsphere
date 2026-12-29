@@ -40,3 +40,6 @@ Passwords are in `.env`. To change one, edit it, run `docker compose up -d --wai
 
 `audit_log` is filled by triggers. At the start of every transaction the backend must run
 `SET @app_user_id = ?, @app_role = ?`, because pooled connections keep the previous user's values.
+
+`events` has one partition per month. Before a new month without a partition starts (they exist until June 2027), run
+`docker compose exec mysql bash /db/partitions/add-month.sh`. Always give a date range when querying `events`.

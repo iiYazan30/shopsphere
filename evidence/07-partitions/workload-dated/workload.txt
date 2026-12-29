@@ -1,0 +1,88 @@
+target full: mysql:3306/shopdb_full - sampling parameters from the live data ...
+200 stores, 6,000,000 orders, 43,999,992 events. Running 21 query shapes on 8 threads for 300s ...
+      5s     1,921 statements
+     10s     4,769 statements
+     15s     8,169 statements
+     20s    11,189 statements
+     25s    13,968 statements
+     30s    16,736 statements
+     35s    20,088 statements
+     40s    23,244 statements
+     45s    26,622 statements
+     50s    29,670 statements
+     55s    32,296 statements
+     60s    35,374 statements
+     65s    38,578 statements
+     70s    41,798 statements
+     75s    44,756 statements
+     80s    47,866 statements
+     85s    51,054 statements
+     90s    53,946 statements
+     95s    56,612 statements
+    100s    60,357 statements
+    105s    63,337 statements
+    110s    66,284 statements
+    115s    69,525 statements
+    120s    73,074 statements
+    125s    75,905 statements
+    130s    79,216 statements
+    135s    82,045 statements
+    140s    84,945 statements
+    145s    87,806 statements
+    150s    91,175 statements
+    155s    94,513 statements
+    160s    97,475 statements
+    165s   100,175 statements
+    170s   103,122 statements
+    175s   105,891 statements
+    180s   108,790 statements
+    185s   111,977 statements
+    190s   115,506 statements
+    195s   118,420 statements
+    200s   121,864 statements
+    205s   125,338 statements
+    210s   128,103 statements
+    215s   131,134 statements
+    220s   134,046 statements
+    225s   136,954 statements
+    230s   140,103 statements
+    235s   142,785 statements
+    240s   146,062 statements
+    245s   149,386 statements
+    250s   152,601 statements
+    255s   155,611 statements
+    260s   158,613 statements
+    265s   162,167 statements
+    270s   164,899 statements
+    275s   167,773 statements
+    280s   171,062 statements
+    285s   173,899 statements
+    290s   176,756 statements
+    295s   179,627 statements
+    300s   182,697 statements
+    305s   182,702 statements
+
+query                          execs   t/o  err    avg ms    p95 ms    max ms   total s
+daily_revenue_platform          1540     0    0     347.0     574.1       833     534.5
+top_products_store              3202     0    0     162.7     716.7      1368     521.1
+order_search_by_city            3150     0    0     157.1     261.8      3349     494.8
+refunds_report                  1565     0    0     148.4     236.7       492     232.3
+insert_event                    9437     0    0      10.2      18.6       137      95.8
+customer_search_lastname        4664     0    0      17.5      45.6       231      81.8
+store_orders_by_status          7934     0    0       9.5      34.7       143      75.5
+events_by_type_store            1581     0    0      36.3     180.8       365      57.3
+abandoned_checkouts              820     0    0      67.3     302.9       504      55.2
+order_items_for_order          22323     0    0       1.9       5.4        67      42.1
+recent_orders_store            14319     0    0       2.7       5.4        50      39.2
+store_dashboard_kpis            6413     0    0       5.1      20.6        76      32.9
+payments_for_order             12571     0    0       1.9       5.6        65      24.1
+order_by_id                    28309     0    0       0.8       1.8        24      22.0
+product_view_funnel             1600     0    0      13.7      29.7       211      21.9
+customer_order_history         10988     0    0       1.5       4.2        34      16.9
+product_by_sku                 15802     0    0       0.7       1.8        27      11.8
+events_for_session              4841     0    0       2.2       6.0        53      10.8
+customer_by_email              12596     0    0       0.8       1.9        21       9.9
+order_by_number                 9568     0    0       0.8       2.1        17       7.6
+store_by_slug                   9479     0    0       0.7       1.7        18       6.6
+
+182702 statements in 305s = 599 statements/s (client-side view; now compare with sys.statement_analysis)

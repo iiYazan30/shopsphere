@@ -1,7 +1,7 @@
 == every migration, on an empty database
- Container shopsphere-migrate-run-86a434689a11 Creating 
- Container shopsphere-migrate-run-86a434689a11 Created 
-Successfully validated 8 migrations (execution time 00:00.083s)
+ Container shopsphere-migrate-run-b8902ee601f0 Creating 
+ Container shopsphere-migrate-run-b8902ee601f0 Created 
+Successfully validated 19 migrations (execution time 00:00.077s)
 Migrating schema `shopdb_test` to version "1 - course tables"
 Migrating schema `shopdb_test` to version "2 - users"
 Migrating schema `shopdb_test` to version "3 - link customers to users"
@@ -10,9 +10,21 @@ Migrating schema `shopdb_test` to version "5 - product checks"
 Migrating schema `shopdb_test` to version "6 - audit log"
 Migrating schema `shopdb_test` to version "7 - order items store id"
 Migrating schema `shopdb_test` to version "8 - order items store id required"
-Successfully applied 8 migrations to schema `shopdb_test`, now at version v8 (execution time 00:02.305s)
+Migrating schema `shopdb_test` to version "9 - index orders number"
+Migrating schema `shopdb_test` to version "10 - index orders store created"
+Migrating schema `shopdb_test` to version "11 - index payments status created"
+Migrating schema `shopdb_test` to version "12 - index events session"
+Migrating schema `shopdb_test` to version "13 - index events store time"
+Migrating schema `shopdb_test` to version "14 - index events product type"
+Migrating schema `shopdb_test` to version "15 - index orders created"
+Migrating schema `shopdb_test` to version "16 - use the new indexes"
+Migrating schema `shopdb_test` to version "17 - cover product views"
+Migrating schema `shopdb_test` to version "18 - partition events by month"
+Migrating schema `shopdb_test` to version "19 - compact event indexes"
+Successfully applied 19 migrations to schema `shopdb_test`, now at version v19 (execution time 00:14.680s)
 == same schema as shopdb_full
-PASS  163 columns, indexes, constraints and triggers are identical
+PASS  183 columns, indexes, constraints and triggers are identical
+PASS  next month can be added to events  ->  added p2027_07 (up to 2027-08-01)
 == the application account does its job
 PASS  price change is recorded with who did it  ->  1	merchant	products	100.00	120.00
 PASS  checkout's stock change is not repeated in the log  ->  stock 4, log rows 1
