@@ -3,7 +3,7 @@
 Generated from the live schema by `db/erd.sh`; the full DDL is in [`db/migration/`](../db/migration).
 Solid lines are foreign keys the database enforces. Dashed lines are references it does not enforce:
 `tenant_id` and `order_items.store_id` are copies that keep each store's data together, and `events` is an
-append-only log without foreign keys.
+append-only log without foreign keys. `search_changes` is a queue that empties itself, so it has none either.
 
 ```mermaid
 erDiagram
@@ -25,6 +25,8 @@ erDiagram
   products |o..o{ events : "product_id"
   orders |o..o{ events : "order_id"
   users |o..o{ audit_log : "actor_user_id"
+  stores ||..o{ search_changes : "store_id"
+  products |o..o{ search_changes : "product_id"
   audit_log {
     bigint id PK
     datetime changed_at
@@ -121,6 +123,12 @@ erDiagram
     decimal price
     int stock_qty
     tinyint is_active
+    datetime created_at
+  }
+  search_changes {
+    bigint id PK
+    int store_id
+    bigint product_id "optional"
     datetime created_at
   }
   stores {

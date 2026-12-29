@@ -113,7 +113,6 @@ a.button { text-decoration: none; }
 .store-band.loading-state .loading-line:last-child { width: 160px; height: 44px; margin: 0; }
 .page-content { padding: 32px var(--gutter) 56px; }
 .footer-band { display: block; width: 100%; height: 45px; background: var(--madder); }
-.theme-preview { display: grid; grid-template-columns: minmax(0, 1fr); gap: 56px; }
 .category-links { border-bottom: 1px solid var(--line); }
 .catalog-heading {
   display: flex;
@@ -140,7 +139,6 @@ a.button { text-decoration: none; }
   margin-block-start: 8px;
   min-height: 44px;
 }
-.theme-states { display: grid; justify-items: start; gap: 24px; }
 .loading-state { width: min(100%, 192px); }
 .loading-line { height: 16px; margin-block-start: 8px; background: var(--linen-cloth); }
 .loading-line-short { width: 60%; }

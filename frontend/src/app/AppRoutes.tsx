@@ -14,7 +14,6 @@ import { ProductsPage } from '../features/products/ProductsPage'
 import { SearchPage } from '../features/search/SearchPage'
 import { StorePage } from '../features/stores/StorePage'
 import { StoresPage } from '../features/stores/StoresPage'
-import { ThemePage } from '../features/theme/ThemePage'
 import { NotFound } from '../components/States'
 import { AppLayout } from './AppLayout'
 import { CartProvider } from './cart'
@@ -52,7 +51,6 @@ export function AppRoutes() {
               </Route>
             </Route>
             <Route path="admin" element={<RoleRoute role="admin" denial="This page is for the admin."><AdminPage /></RoleRoute>} />
-            <Route path="theme" element={<ThemePage />} />
             <Route path="*" element={<div className="page-content"><NotFound /></div>} />
           </Route>
         </Routes>

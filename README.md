@@ -1,48 +1,133 @@
 # ShopSphere
 
-A multi-tenant marketplace on MySQL 8.4, built for the Advanced Database course (DB-102).
-The database is the course capstone dataset at full scale: 6M orders and 44M clickstream events.
+A multi-tenant marketplace on MySQL 8.4, built for Advanced Database Systems (10636415, DB-102), Fall 2026, group 08.
+200 stores share one database with 6 million orders and 44 million clickstream events. Shoppers browse, search and
+order; merchants manage only their own stores; an admin can suspend a store.
 
-| Folder | What is in it |
-|---|---|
-| `kit/` | Unmodified course kit: schema, data generator, workload |
-| `db/` | Load scripts, migrations and accounts ([how to use them](db/README.md)), and the [ERD](docs/erd.md) |
-| `tools/` | Container that runs the kit's Python programs |
-| `evidence/` | Measurements, with the commands that produced them |
-| `backend/` | Spring Boot API |
-| `frontend/` | React application |
-| `search/` | Sets up the search account in Elasticsearch |
-| `backup/` | Backup, restore and comparison scripts ([how to use them](backup/README.md)) |
-| `monitoring/` | [Health board and alert replay](monitoring/README.md) |
-| `replication/` | The live second server: [setup, status and demo](replication/README.md) |
+**Stack:** MySQL 8.4, Redis 8, Elasticsearch 9.5 and Kibana in Docker; Spring Boot 4.2 on Java 21; React 19 with Vite.
 
-## Start
+## What you need
 
-Needs Docker Desktop, about 45 GB of free disk while loading, and 16 GB of RAM.
+- Docker Desktop, Git, JDK 21 or newer, Maven 3.9 and Node.js 24.
+- 16 GB of RAM. About 45 GB of free disk for the full data; the small data needs far less.
+- A Bash terminal, opened in the repository folder. On Windows use Git Bash, and run this first in every new terminal.
+  It stops Git Bash from rewriting paths such as `/data/full`:
 
 ```sh
-cp .env.example .env        # then set the eight passwords
-docker compose up -d --wait
-bash search/setup.sh        # once: the account the backend searches with
+export MSYS_NO_PATHCONV=1
 ```
 
-Monitoring uses four additional passwords and an encryption key. See [Monitoring](monitoring/README.md). The replica uses
-one more: [Replica](replication/README.md).
-
-If Docker Desktop stops with "dockerInference: The file cannot be accessed by the system", press Quit and never
-"Reset to factory defaults", which erases every database and backup. Then run this, which moves the leftover socket files
-aside and starts Docker:
-
-```sh
-powershell -ExecutionPolicy Bypass -File tools/start-docker.ps1
-```
-
-MySQL listens on `127.0.0.1:3307`, Redis on `127.0.0.1:6380` and Elasticsearch on `127.0.0.1:9200`, so MySQL and Redis
-do not clash with ones already installed. On Windows, cap WSL memory in `%USERPROFILE%\.wslconfig`,
-then run `wsl --shutdown` and restart Docker Desktop:
+On Windows, also cap Docker's memory in `%USERPROFILE%\.wslconfig`, then run `wsl --shutdown` and restart Docker Desktop:
 
 ```ini
 [wsl2]
 memory=10GB
 swap=4GB
+```
+
+## Run it
+
+**1. Passwords.** They live in `.env`, which Git ignores. This creates the file and fills every empty password with a
+random one:
+
+```sh
+cp .env.example .env
+for name in $(grep -oE '^[A-Z_]+(PASSWORD|KEY)=' .env); do sed -i -E "s/^$name\r?$/$name$(openssl rand -hex 16)/" .env; done
+```
+
+**2. Servers.** Only these three for now: the backup services need the account and tables that steps 3 and 4 create.
+
+```sh
+docker compose up -d --wait mysql redis elasticsearch
+bash search/setup.sh
+```
+
+**3. Data.** Generate **one** of the two sizes, then load it. Both have the same 200 stores and use the same commands.
+
+```sh
+docker compose run --rm tools python generate.py --scale 0.05 --out /data/full   # small: 300,000 orders, 2.2M events
+docker compose run --rm tools python generate.py --scale 1 --out /data/full      # full: 6M orders, 44M events, 6.5 GB of CSV
+```
+
+```sh
+docker compose exec mysql bash /db/load/load.sh
+```
+
+**4. Our schema.** Adds our tables, indexes, partitions and limited accounts, then starts the backup services:
+
+```sh
+bash db/migrate.sh
+docker compose up -d --wait
+docker compose exec mysql bash /db/verify.sh     # optional: row counts, dates and sizes
+rm -r data/full                                  # optional: the CSV files are no longer needed
+```
+
+On our PC the full data took 9 minutes to generate and 22 to load, and partitioning `events` took another 34. The
+measurements in `evidence/` are all from the full data. More about loading: [db/README.md](db/README.md).
+
+**5. Backend and pages.** Each in its own terminal:
+
+```sh
+cd backend && mvn spring-boot:run -Dspring-boot.run.profiles=demo
+```
+
+```sh
+cd frontend && npm install && npm run dev
+```
+
+Open <http://localhost:5173>. The backend fills the search index by itself after its first start.
+
+| Sign in as | To see |
+|---|---|
+| `customer@demo.test` | Cart, checkout and order history |
+| `merchant1@demo.test`, `merchant2@demo.test` | Products, orders and dashboard of their own stores |
+| `admin@demo.test` | Every store, and suspending one |
+
+All four use the `DEMO_PASSWORD` from `.env`.
+
+**Optional parts:** [Kibana health board and alerts](monitoring/README.md), [backup and restore](backup/README.md),
+[live replica](replication/README.md).
+
+## Test
+
+With the servers of step 2 running and the schema of step 4 in place:
+
+```sh
+bash backend/test.sh                          # every backend test, on a throwaway database
+bash db/test-migrations.sh                    # every migration on an empty database, and the limits of each account
+cd frontend && npm test && npm run build
+```
+
+Run one at a time: the first two create and drop the same database, `shopdb_test`.
+
+## Where things are
+
+| Folder | What is in it |
+|---|---|
+| [`backend/`](backend/README.md) | Spring Boot API: endpoints, tenant isolation rules, tests, oversell demo |
+| [`frontend/`](frontend/README.md) | React application |
+| [`db/`](db/README.md) | Loading, migrations, accounts, indexes, partitions, deadlock experiment |
+| [`docs/`](docs/erd.md) | The ERD, and the [theme specification](docs/theme/SPEC.md) |
+| [`evidence/`](evidence/) | Measurements of every step, with the commands that produced them |
+| [`backup/`](backup/README.md) | Backup, restore and point-in-time recovery |
+| [`monitoring/`](monitoring/README.md) | Metrics collector, Kibana board, alerts |
+| [`replication/`](replication/README.md) | The second server as a replica, and its lag |
+| [`report/`](report/README.md) | The final report and what builds it |
+| [`search/`](search/setup.sh) | Creates the search account in Elasticsearch |
+| [`kit/`](kit/SOURCE.md) | Unmodified course kit: schema, data generator, workload |
+| [`tools/`](tools/Dockerfile) | Container for the kit's Python programs, and the Docker Desktop fix below |
+
+**Full DDL:** [`db/migration/`](db/migration), in order from V1 (the course's tables) to the newest.
+**Plan and decisions, with reasons:** [PLAN.md](PLAN.md).
+
+## When something is in the way
+
+- **Ports:** MySQL 3307, Redis 6380, Elasticsearch 9200, Kibana 5601, second MySQL 3308, API 8081, pages 5173. All but
+  the last two can be changed in `.env`. If you change `MYSQL_PORT`, add `DB_PORT` with the same number for the backend.
+- **"dockerInference: The file cannot be accessed by the system":** press Quit in Docker Desktop, never "Reset to factory
+  defaults", which erases every database and backup. Then run this in PowerShell. It moves leftover socket files aside
+  and starts Docker:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools/start-docker.ps1
 ```

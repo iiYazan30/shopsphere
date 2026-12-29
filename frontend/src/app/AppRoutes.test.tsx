@@ -86,23 +86,7 @@ it('shows the real home catalog and total', async () => {
   expect(fetchMock).toHaveBeenCalledWith('/api/stores?limit=8', expect.anything())
   expect(screen.getByRole('searchbox', { name: 'Search products' })).toBeTruthy()
   expect(screen.getByRole('link', { name: 'Cart (0)' }).getAttribute('href')).toBe('/cart')
-})
-
-it('shows the theme preview with no catalog requests and no theme link', async () => {
-  const fetchMock = mockApi()
-  renderRoute('/theme')
-
-  expect(screen.getByRole('heading', { name: 'Olive & Loom' })).toBeTruthy()
-  expect(screen.getByText('4 products')).toBeTruthy()
   expect(document.querySelectorAll('svg > defs')).toHaveLength(1)
-  expect(screen.getByRole('table', { name: 'Latest orders' })).toBeTruthy()
-  expect(screen.getByText('Loading products')).toBeTruthy()
-  expect(screen.getByText('Sold out')).toBeTruthy()
-  expect(screen.getAllByRole('alert')).toHaveLength(2)
-  expect(screen.queryByRole('link', { name: 'Theme' })).toBeNull()
-
-  await screen.findByRole('link', { name: 'Sign in' })
-  expect(fetchMock.mock.calls.map(([path]) => path)).toEqual(['/api/auth/me'])
 })
 
 it('signs in and follows a safe next path', async () => {

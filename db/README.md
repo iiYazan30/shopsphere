@@ -1,5 +1,7 @@
 # Loading the full dataset
 
+In Git Bash, run `export MSYS_NO_PATHCONV=1` first, or it rewrites the paths. `--scale 0.05` gives a small dataset.
+
 ```sh
 docker compose run --rm tools python generate.py --scale 1 --out /data/full   # 6.5 GB of CSV
 docker compose exec mysql bash /db/load/load.sh                              # creates and fills shopdb_full

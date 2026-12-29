@@ -9,10 +9,9 @@ import { AddToCart } from './AddToCart'
 type ProductCardProps = {
   product: Product
   onAddToCart?: (product: Product) => void
-  preview?: boolean
 }
 
-export function ProductCard({ product, onAddToCart, preview }: ProductCardProps) {
+export function ProductCard({ product, onAddToCart }: ProductCardProps) {
   const { id, title, category, price, currency, stockQty, storeName, storeSlug } = product
   const art = useMemo(() => productTile({ id, title, category }), [id, title, category])
 
@@ -29,7 +28,7 @@ export function ProductCard({ product, onAddToCart, preview }: ProductCardProps)
           <button className="button" type="button" aria-label={`Add to cart: ${title}`} onClick={() => onAddToCart(product)}>
             Add to cart
           </button>
-        ) : !preview && <AddToCart product={product} />}
+        ) : <AddToCart product={product} />}
       </div>
     </article>
   )

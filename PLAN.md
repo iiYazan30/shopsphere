@@ -41,8 +41,8 @@ of at most 10 pages, and a contribution table.
 | Frontend | React 19, Vite 8, TypeScript 7 |
 | Cart and sessions | Redis 8 |
 | Migrations | Flyway 13.15.0 |
-| Search | Elasticsearch 9.5.9 (step 10, not committed yet) |
-| Backup | Percona XtraBackup 8.4 (step 17, not committed yet) |
+| Search | Elasticsearch 9.5.9 |
+| Backup | Percona XtraBackup 8.4 |
 | Monitoring | Kibana 9.5.9 on the free licence, and our own collector on Node 24 |
 
 Everything runs on Yazan's PC: 16 GB of RAM, with WSL capped at 10 GB.
@@ -81,7 +81,7 @@ Each step adds one thing, passes its check, and gets its own commit before the n
 | 21 | Sharding on smaller data, two servers (bonus, optional) | One store's query goes to one server, a platform report to both | Claude | Not started. First to drop if time is short, then 20 |
 | | **Phase 6: delivery** | | | |
 | 22 | Speed and clean-up round on the full data | Both speed targets met in the browser's Network panel | Claude, Codex | Done, commit "Step 22", [evidence](evidence/22-speed/README.md) |
-| 23 | README, report, contribution table, video script | Runs on a clean machine from the README; everything in the video repeats live | Both | Not started |
+| 23 | README, report, contribution table, video script | Runs on a clean machine from the README; everything in the video repeats live | Both | Report drafted and README written. Open: contribution table, video, and a run on a clean machine |
 
 Codex writes and Claude reviews, corrects and tests every Codex step.
 
@@ -231,7 +231,8 @@ deliverable. Source: [Codex best practices](https://learn.chatgpt.com/docs/learn
 - **Disk for step 17:** the backup and the restored server need room beside the live database. Check free space first.
 - **Test data in `shopdb_full`:** 122 test orders, 118 in store 1 and 4 in store 3, counted after step 22 ([how](evidence/22-speed/README.md)).
   Every run of a checkout check adds more, so count again before quoting row totals in the video.
-- **Root README:** it still says "five passwords". The uncommitted work of steps 10 and 17 adds more, so it needs an
-  update with those commits.
+- **Clean machine:** the README's data load, migrations and first start have not been run from a fresh clone. The clone
+  itself, the password step, `npm install`, the frontend tests and both builds have.
 - **Partitions** exist until June 2027. Add the next month before then ([how](db/README.md)).
-- **No Git remote** was set up as of 28 December, and the submission needs a repository.
+- **No Git remote** yet, and the submission needs a repository. On 29 December the tracked files and the whole history
+  of `main` held no password, token or file above 1.8 MB. Commits carry the author's email address.
