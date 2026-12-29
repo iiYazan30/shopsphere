@@ -1,0 +1,38 @@
+$ bash backup/restore.sh --until 5ac63c5e-02ff-11f2-8625-3a153a48c44b:3500      (the newest set already contains it, so the older set must be used)
+using /backups/sets/2026-12-29T141722Z with 1 daily backups
+unpacked the full backup in 330 s
+applied the redo log and 1 daily backups in 18 s
+files ready after 367 s
+replayed 1 binary log files from binlog.000015:198 in 205 s
+now at 5ac63c5e-02ff-11f2-8625-3a153a48c44b:1-3499
+it holds every transaction before 5ac63c5e-02ff-11f2-8625-3a153a48c44b:3500, and nothing else
+restored in 591 s
+exit 0
+
+$ bash backup/restore.sh       (the set the scheduler made)
+using /backups/sets/2026-12-29T175915Z with 3 daily backups
+unpacked the full backup in 319 s
+applied the redo log and 3 daily backups in 54 s
+files ready after 380 s
+replayed 1 binary log files from binlog.000021:198 in 0 s
+now at 5ac63c5e-02ff-11f2-8625-3a153a48c44b:1-11366
+restored in 390 s
+exit 0
+
+$ bash backup/compare.sh
+PASS  the transactions and all 13 tables are identical:
+transactions	5ac63c5e-02ff-11f2-8625-3a153a48c44b:1-11366
+shopdb_full.audit_log	3252886561
+shopdb_full.checkout_requests	1377648874
+shopdb_full.customers	3332210253
+shopdb_full.flyway_schema_history	2233950011
+shopdb_full.order_items	1431174606
+shopdb_full.orders	2121780590
+shopdb_full.payments	3264270639
+shopdb_full.products	4021325488
+shopdb_full.search_changes	0
+shopdb_full.stores	3307023224
+shopdb_full.tenants	2016893206
+shopdb_full.users	1278530380
+shopdb_full.events	3946386494
+exit 0

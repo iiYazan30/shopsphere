@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
-# Runs in the backup container: unpacks the newest set straight into the second server's empty data folder, so no
+# Runs in the backup container: unpacks the newest backup, or the newest one from before a transaction, straight into the second server's empty data folder, so no
 # second unpacked copy is ever on the disk, then applies the redo log and the daily backups.
 set -euo pipefail
-latest=$(ls -d /backups/sets/20*Z | tail -1)   # stops here when there is no backup, before anything is emptied
+#   unpack.sh [UUID:NUMBER]
+picked=$(bash /backup/archive.sh pick "$@")   # stops here when there is no such backup, before anything is emptied
+read -r latest count <<<"$picked"
 find /restore -mindepth 1 -delete
 unpack() { # from, to
   mkdir -p "$2"
@@ -14,7 +16,8 @@ prepare() {
   xtrabackup --prepare --use-memory=1G --no-server-version-check --target-dir=/restore "$@" >/tmp/log 2>&1 \
     || { tail -20 /tmp/log >&2; exit 1; }
 }
-days=$(ls -d "$latest"/daily-* 2>/dev/null | sort -V || true)
+days=$(ls -d "$latest"/daily-* 2>/dev/null | sort -V | head -n "$count" || true)
+echo "using $latest with $count daily backups"
 t=$SECONDS; unpack "$latest/full" /restore; echo "unpacked the full backup in $((SECONDS - t)) s"
 t=$SECONDS
 if [ -z "$days" ]; then prepare

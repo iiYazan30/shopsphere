@@ -1,15 +1,40 @@
 #!/usr/bin/env bash
 # Runs in a container with the backups volume. Questions about the archived binary log:
 #   archive.sh check          is every binary log since the newest backup in the archive, byte for byte?
-#   archive.sh find           transactions that set the price of 1,000 or more products to zero: id, commit time, products
-#   archive.sh locate ID      file and position where transaction UUID:NUMBER begins; fails if the backup already has it
+#   archive.sh find           transactions since the oldest backup that set the price of 1,000 or more products to zero:
+#                             id, commit time, products
+#   archive.sh pick [ID]      the newest backup, or the newest one from before transaction UUID:NUMBER: set and daily backups
+#   archive.sh locate ID      file and position where that transaction begins, after the backup that pick chooses
 #   archive.sh lag SECONDS    how far the archive runs behind the server while something writes
 set -euo pipefail
 cd /backups/binlog
-latest=$(ls -d /backups/sets/20*Z | tail -1)
-last=$(ls -d "$latest"/daily-* 2>/dev/null | sort -V | tail -1 || true)
-read -r first position _ < <(zstd -dqc "${last:-$latest/full}/xtrabackup_binlog_info.zst")
-[ -n "$first" ] && [ -n "$position" ] || { echo "the newest backup does not say where its binary log ends" >&2; exit 1; }
+info() { zstd -dqc "$1/xtrabackup_binlog_info.zst"; }
+# Is transaction UUID:NUMBER in this set of ids, such as uuid:1-90:92-95,uuid2:1-7?
+contains() {
+  tr -d ' \n\t' <<<"$1" | awk -v id="$2" 'BEGIN { split(id, want, ":") } { n = split($0, set, ",")
+    for (i = 1; i <= n; i++) { m = split(set[i], part, ":"); if (part[1] != want[1]) continue
+      for (k = 2; k <= m; k++) { split(part[k], r, "-"); if (want[2] + 0 >= r[1] + 0 && want[2] + 0 <= (r[2] == "" ? r[1] : r[2]) + 0) found = 1 } } }
+    END { exit !found }'
+}
+all=$(for set in $(ls -d /backups/sets/20*Z); do echo "$set/full"; ls -d "$set"/daily-* 2>/dev/null | sort -V || true; done)
+[ -n "$all" ] || { echo "there is no backup" >&2; exit 1; }
+backup=$(tail -1 <<<"$all")
+case $1 in
+find) backup=$(head -1 <<<"$all") ;;
+pick|locate)
+  if [ -n "${2:-}" ]; then
+    [[ $2 =~ ^[0-9a-f-]{36}:[0-9]+$ ]] || { echo "not a transaction id (UUID:NUMBER): $2" >&2; exit 2; }
+    backup=
+    while read -r one; do contains "$(info "$one" | cut -f3-)" "$2" || { backup=$one; break; }; done < <(tac <<<"$all")
+    [ -n "$backup" ] || { echo "every backup already contains transaction $2" >&2; exit 1; }
+  fi ;;
+esac
+if [ "$1" = pick ]; then
+  day=${backup##*/}; [ "$day" = full ] && day=daily-0
+  echo "${backup%/*} ${day#daily-}"; exit
+fi
+read -r first position _ < <(info "$backup")
+[ -n "$first" ] && [ -n "$position" ] || { echo "$backup does not say where its binary log ends" >&2; exit 1; }
 server() { mysql -hmysql -ushop_backup -N -e "$1"; }
 # Every file from the backup on, without a hole: replaying past a missing file would lose changes silently.
 files=$(ls binlog.* | awk -v first="$first" '$0 >= first')
@@ -31,7 +56,7 @@ check)
     checked=$((checked + 1))
   done <<<"$on_server"
   [ "$checked" -gt 0 ] || { echo "FAIL  the server named no binary log"; exit 1; }
-  echo "ok    newest backup ${last:-$latest/full} ends at $first:$position; $checked binary log file(s) since then, all in the archive"
+  echo "ok    newest backup $backup ends at $first:$position; $checked binary log file(s) since then, all in the archive"
   ;;
 find)
   mysqlbinlog -v --base64-output=decode-rows --start-position="$position" $files | awk '
@@ -48,8 +73,8 @@ locate)
     at=$(mysqlbinlog "$log" | awk -v id="'$2'" '/^# at /{p=$3} /GTID_NEXT=/ && index($0, id) && !found {print p; found=1}')
     [ -n "$at" ] && break
   done
-  [ -n "${at:-}" ] || { echo "transaction $2 is not in the archive after the newest backup" >&2; exit 1; }
-  [ "$log" != "$first" ] || [ "$at" -ge "$position" ] || { echo "the newest backup already contains transaction $2" >&2; exit 1; }
+  [ -n "${at:-}" ] || { echo "transaction $2 is not in the archive after $backup" >&2; exit 1; }
+  [ "$log" != "$first" ] || [ "$at" -ge "$position" ] || { echo "$backup already contains transaction $2" >&2; exit 1; }
   echo "$log $at"
   ;;
 lag)
@@ -72,5 +97,5 @@ lag)
   [ $samples -gt 0 ] || { echo "FAIL  nothing was written meanwhile, so nothing was measured"; exit 1; }
   echo "observed: the archive was at most $worst ms behind the server, over $samples moments with new writes"
   ;;
-*) echo "check, find, locate or lag" >&2; exit 2 ;;
+*) echo "check, find, pick, locate or lag" >&2; exit 2 ;;
 esac

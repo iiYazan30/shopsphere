@@ -118,6 +118,38 @@ services:
       - restore-data:/restore
       - ./backup:/backup:ro
 
+  # Starts the weekly full and the daily backup by itself, and catches up after the PC was asleep or off.
+  # Other times: BACKUP_FULL_AT="Sat 14:00" BACKUP_DAILY_AT=14:00 docker compose up -d backup-scheduler (or in .env)
+  backup-scheduler:
+    image: percona/percona-xtrabackup:8.4.0-8.1
+    user: root
+    entrypoint: ["bash"]
+    command: ["/backup/schedule.sh"]
+    init: true
+    environment:
+      MYSQL_PWD: ${BACKUP_DB_PASSWORD}
+      FULL_AT: ${BACKUP_FULL_AT:-Fri 21:00}
+      DAILY_AT: ${BACKUP_DAILY_AT:-21:00}
+      # Most seconds a run may take, and gigabytes that must stay free on the PC after a backup.
+      FULL_LIMIT: ${BACKUP_FULL_LIMIT:-1800}
+      DAILY_LIMIT: ${BACKUP_DAILY_LIMIT:-900}
+      RESERVE_GB: ${BACKUP_RESERVE_GB:-5}
+      LATE_AFTER: ${BACKUP_LATE_AFTER:-600}
+      RETRY_AFTER: ${BACKUP_RETRY_AFTER:-1800}
+      TRIES: ${BACKUP_TRIES:-3}
+      # Palestine, with its summer time. The image has no time zone names, so the rule is written out.
+      TZ: ${BACKUP_TZ:-EET-2EEST,M3.4.4/50,M10.4.4/50}
+    volumes:
+      - mysql-data:/var/lib/mysql:ro
+      - backups:/backups
+      - ./backup:/backup:ro
+    mem_limit: 1g
+    # Time for a running backup to stop and clean up.
+    stop_grace_period: 30s
+    depends_on:
+      mysql: { condition: service_healthy }
+    restart: unless-stopped
+
   # The second server: a live replica (replication/setup.sh), or the target of a restore (backup/restore.sh).
   mysql2:
     profiles: ["second"]

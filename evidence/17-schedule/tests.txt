@@ -1,0 +1,104 @@
+ok    no backup yet
+ok    daily without a full is refused
+ok    first full
+ok    two daily backups
+ok    daily, damaged: refused, nothing left behind
+ok    daily, gap: refused, nothing left behind
+ok    daily, dies: refused, nothing left behind
+ok    full, damaged: the good set stays
+ok    second full: both sets are kept
+ok    the binary log since the older set is kept
+ok    pick: newest
+ok    pick: in no backup yet
+ok    pick: only in the newest daily
+ok    pick: in the newest full, so the older set
+ok    pick: between the older daily backups
+ok    pick: in every backup
+ok    third full: the oldest set goes
+ok    and the binary log from before it
+ok    too little space: exit 74, nothing deleted
+ok    the same for a daily one
+ok    the disk fills up meanwhile: stopped and thrown away
+ok    another backup is busy: exit 75
+ok    and ready says so
+ok    a restore is reading: exit 75
+ok    after the restore it runs
+ok    a restore that died blocks 2 hours at most
+ok    time limit: stopped, half a backup thrown away
+ok    archive not following: backup kept, with a warning
+PASS
+
+ok epoch interval due
+ok epoch interval next
+ok exact interval due
+ok exact interval next
+ok spring week due
+ok spring week next
+ok autumn week due
+ok autumn week next
+ok 23 hour day due
+ok 23 hour day next
+ok 25 hour day due
+ok 25 hour day next
+ok exact daily due
+ok exact daily next
+ok spring count
+ok autumn count
+ok first backup is full and covers daily
+ok last stdout line
+ok fresh status
+ok ages and next slots
+ok overdue without a scheduler
+ok daily within grace period
+ok daily catch-up
+ok three uncovered slots
+ok stdout matches history
+ok full first and daily after failure
+ok failure includes stderr
+ok password redacted
+ok daily during retry delay
+ok no early retry
+ok retry up to TRIES
+ok one late announcement
+ok gave up once with next slot
+ok daily after giving up
+ok new slot gets a fresh attempt
+ok a full catch-up runs alone
+ok but the missed daily backups are reported too
+ok a first backup is not called missed
+ok a late retry of a run that began on time is not called missed
+ok MySQL wait once
+ok hourly reminder
+ok busy once
+ok waiting costs no tries
+ok disk refusal
+ok time limit after retry delay
+ok no daily without a good full
+ok unreadable last is visible
+ok manual full covers both slots
+ok status without history
+ok status is read-only
+ok TERM preserves running
+ok TERM stops backup
+ok stopped and overdue
+ok status shows running marker
+ok TERM while idle
+ok interrupted run reported
+ok startup schedule
+ok interrupted backup caught up
+ok bounded history
+ok caught up after restart
+ok last five incidents
+ok oldest displayed incident
+ok reject FULL_AT=Foo 21:00
+ok reject DAILY_AT=24:00
+ok reject DAILY_AT=every:0
+ok reject FULL_LIMIT=0
+ok reject DAILY_LIMIT=-1
+ok reject LATE_AFTER=no
+ok reject RETRY_AFTER=-2
+ok reject TRIES=08
+ok reject TICK=0
+ok reject TZ=bad
+ok reject STATE=
+ok reject TAKE=

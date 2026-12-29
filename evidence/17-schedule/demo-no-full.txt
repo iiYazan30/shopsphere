@@ -1,0 +1,35 @@
+
+== 2. The scheduler is off at 20:36, when a daily backup should start, and comes back later
+2026-12-29 20:36:47 +0200  SCHEDULE  full Mon 00:00, daily 20:36, last full 2026-12-29 19:59:15 +0200 (37 min ago), last backup 2026-12-29 20:08:46 +0200 (28 min ago), next full 2027-01-04 00:00:00 +0200, next daily 2026-12-30 20:36:00 +0200
+2026-12-29 20:36:47 +0200  MISSED  daily backup of 2026-12-29 20:36:00 +0200 did not start on time and is 47 s late; daily times without a backup: 1; the next run covers them
+2026-12-29 20:36:47 +0200  START  daily
+2026-12-29 20:37:16 +0200  DONE  daily backup 4 of set 2026-12-29T175915Z, in 29 s: 2 MB, checked
+
+== 3. Every process of the scheduler is frozen at 20:39, as when the PC sleeps, and goes on later
+2026-12-29 20:37:22 +0200  SCHEDULE  full Mon 00:00, daily 20:39, last full 2026-12-29 19:59:15 +0200 (38 min ago), last backup 2026-12-29 20:36:47 +0200 (35 s ago), next full 2027-01-04 00:00:00 +0200, next daily 2026-12-29 20:39:00 +0200
+2026-12-29 20:39:45 +0200  MISSED  daily backup of 2026-12-29 20:39:00 +0200 did not start on time and is 45 s late; daily times without a backup: 1; the next run covers them
+2026-12-29 20:39:45 +0200  START  daily
+2026-12-29 20:40:10 +0200  DONE  daily backup 5 of set 2026-12-29T175915Z, in 24 s: 2 MB, checked
+
+== 4. Failures at 20:42: the backup may take only 1 second, is tried twice, then the scheduler gives up until the next day
+2026-12-29 20:40:16 +0200  SCHEDULE  full Mon 00:00, daily 20:42, last full 2026-12-29 19:59:15 +0200 (41 min ago), last backup 2026-12-29 20:39:46 +0200 (30 s ago), next full 2027-01-04 00:00:00 +0200, next daily 2026-12-29 20:42:00 +0200
+2026-12-29 20:42:17 +0200  START  daily
+2026-12-29 20:42:18 +0200  FAILED  daily time limit 1s
+2026-12-29 20:42:38 +0200  START  daily
+2026-12-29 20:42:39 +0200  FAILED  daily time limit 1s
+2026-12-29 20:42:39 +0200  GAVE UP  daily slot 2026-12-29 20:42:00 +0200, next 2026-12-30 20:42:00 +0200
+
+== 5. The disk is too full at 20:44: 900 GB must stay free, which this PC does not have
+2026-12-29 20:42:44 +0200  SCHEDULE  full Mon 00:00, daily 20:44, last full 2026-12-29 19:59:15 +0200 (43 min ago), last backup 2026-12-29 20:39:46 +0200 (2 min ago), next full 2027-01-04 00:00:00 +0200, next daily 2026-12-29 20:44:00 +0200
+2026-12-29 20:44:04 +0200  START  daily
+2026-12-29 20:44:04 +0200  FAILED  daily too little disk space: 21032 MB free on the PC, 922100 MB needed for a daily backup (500 for the backup, the rest stays free). Nothing was started or deleted. Free some space on the disk.
+the good backups are the same as before the failures
+
+last full 2026-12-29 19:59:15 +0200 (44 min ago), last backup 2026-12-29 20:39:46 +0200 (4 min ago), next full 2027-01-04 00:00:00 +0200, next daily 2026-12-30 20:44:00 +0200
+2026-12-29 20:39:45 +0200  MISSED  daily backup of 2026-12-29 20:39:00 +0200 did not start on time and is 45 s late; daily times without a backup: 1; the next run covers them
+2026-12-29 20:42:18 +0200  FAILED  daily time limit 1s
+2026-12-29 20:42:39 +0200  FAILED  daily time limit 1s
+2026-12-29 20:42:39 +0200  GAVE UP  daily slot 2026-12-29 20:42:00 +0200, next 2026-12-30 20:42:00 +0200
+2026-12-29 20:44:04 +0200  FAILED  daily too little disk space: 21032 MB free on the PC, 922100 MB needed for a daily backup (500 for the backup, the rest stays free). Nothing was started or deleted. Free some space on the disk.
+
+the real schedule is back

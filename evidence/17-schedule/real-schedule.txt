@@ -1,0 +1,13 @@
+$ docker compose logs backup-scheduler      (no test settings: the schedule of compose.yaml)
+2026-12-29 20:44:09 +0200  SCHEDULE  full Fri 21:00, daily 21:00, last full 2026-12-29 19:59:15 +0200 (44 min ago), last backup 2026-12-29 20:39:46 +0200 (4 min ago), next full 2027-01-01 21:00:00 +0200, next daily 2026-12-29 21:00:00 +0200
+2026-12-29 21:00:12 +0200  START  daily
+2026-12-29 21:00:37 +0200  DONE  daily backup 6 of set 2026-12-29T175915Z, in 25 s: 2 MB, checked
+
+$ bash backup/backup.sh status
+last full 2026-12-29 19:59:15 +0200 (62 min ago), last backup 2026-12-29 21:00:12 +0200 (70 s ago), next full 2027-01-01 21:00:00 +0200, next daily 2026-12-30 21:00:00 +0200
+2026-12-29 20:39:45 +0200  MISSED  daily backup of 2026-12-29 20:39:00 +0200 did not start on time and is 45 s late; daily times without a backup: 1; the next run covers them
+2026-12-29 20:42:18 +0200  FAILED  daily time limit 1s
+2026-12-29 20:42:39 +0200  FAILED  daily time limit 1s
+2026-12-29 20:42:39 +0200  GAVE UP  daily slot 2026-12-29 20:42:00 +0200, next 2026-12-30 20:42:00 +0200
+2026-12-29 20:44:04 +0200  FAILED  daily too little disk space: 21032 MB free on the PC, 922100 MB needed for a daily backup (500 for the backup, the rest stays free). Nothing was started or deleted. Free some space on the disk.
+exit 0

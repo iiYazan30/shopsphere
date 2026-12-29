@@ -42,7 +42,7 @@ of at most 10 pages, and a contribution table.
 | Cart and sessions | Redis 8 |
 | Migrations | Flyway 13.15.0 |
 | Search | Elasticsearch 9.5.9 |
-| Backup | Percona XtraBackup 8.4 |
+| Backup | Percona XtraBackup 8.4, started by our own scheduler service in Docker Compose |
 | Monitoring | Kibana 9.5.9 on the free licence, and our own collector on Node 24 |
 
 Everything runs on Yazan's PC: 16 GB of RAM, with WSL capped at 10 GB.
@@ -74,7 +74,7 @@ Each step adds one thing, passes its check, and gets its own commit before the n
 | 15 | Cart, checkout, my orders | A whole order in the browser without errors | Codex | Done, `e422621`, [evidence](evidence/15-cart-checkout/README.md) |
 | 16 | Merchant pages and admin page | Merchant edits a product and sees sales; admin suspends a store | Codex | Done, `d6c494b`, [evidence](evidence/16-merchant-admin/README.md) |
 | | **Phase 5: operations** | | | |
-| 17 | Weekly full and daily backup, binary log copied continuously, restore trial | `CHECKSUM TABLE` equal on the second server; time measured | Claude | Done, commit "Step 17", [evidence](evidence/17-backup/README.md) |
+| 17 | Weekly full and daily backup, binary log copied continuously, restore trial | `CHECKSUM TABLE` equal on the second server; time measured | Claude | Done, commit "Step 17", [evidence](evidence/17-backup/README.md). Runs by itself since commit "Step 17, schedule", [evidence](evidence/17-schedule/README.md) |
 | 18 | Point-in-time restore after setting all prices to zero by mistake | Prices back, later orders kept, RPO and RTO in numbers | Claude | Done, commit "Step 18", [evidence](evidence/18-pitr/README.md) |
 | 19 | Kibana health board and three alerts | A long transaction really raises an alert | Codex | Done, commit "Step 19", [evidence](evidence/19-monitoring/README.md) |
 | 20 | Second server becomes a replica (bonus) | Threads running, checksums equal, lag drawn under load | Claude, Codex | Done, commit "Step 20", [evidence](evidence/20-replication/README.md) |
@@ -148,7 +148,10 @@ Seven were kept in step 6. Step 13 replaced one of them, so these seven exist no
 | 29 Dec | The group is 3 students, confirmed by Yazan | The course brief says groups of 4 | — |
 | 28 Dec | One second MySQL server: first the restore target (17, 18), then the replica (20) | The database is not stored three times | A separate server for each |
 | 28 Dec | XtraBackup for backups | Supports MySQL 8.4 and restores much faster than `mysqldump`, by the T07 slides | `mysqldump` |
-| 29 Dec | Transaction ids (GTID) on the server, and one backup set kept | A restore can skip one transaction, and the replica finds its place; the disk has no room for more sets | Binary log positions only |
+| 29 Dec | Transaction ids (GTID) on the server, and one backup set kept (two since the schedule, below) | A restore can skip one transaction, and the replica finds its place; the disk has no room for more sets | Binary log positions only |
+| 29 Dec | A small bash service in Compose starts the backups: full on Friday 21:00, daily at 21:00 | It asks the backups themselves what is due, so a run missed while the PC slept or was off is reported and caught up. The image already has what it needs | cron: skips a missed run silently, and the image has none. Windows Task Scheduler: outside the project |
+| 29 Dec | Two backup sets kept, about 12.5 GB | A scheduled backup can now run between a mistake and its repair; the older set still allows the repair | One set: that backup would have removed the only good one |
+| 29 Dec | A backup is refused when the PC has too little free space, and never deletes a good set to make room | Docker's disk file does not shrink, so deleting a set would not give Windows any space | Deleting the older set first |
 | 29 Dec | Undo a mistake by restoring the second server to just before it, then copying only the ruined column back | The shop stays open and later orders and price edits stay | Rolling the shop back: loses later orders. Skipping the one transaction: later orders wrote the zero price again |
 | 29 Dec | Kibana's own rules raise the alerts and write them to an index that the board shows | The free licence includes this; email and Slack are paid | Our collector deciding the alerts |
 | 29 Dec | Kibana and the collector start only with the `monitoring` profile | Kibana needs about 1 GB, and the second MySQL server needs that memory | Always on |
@@ -228,7 +231,8 @@ deliverable. Source: [Codex best practices](https://learn.chatgpt.com/docs/learn
 ## Open points
 
 - **Contribution table:** how the work is split between the 3 members is still to do (step 23).
-- **Disk for step 17:** the backup and the restored server need room beside the live database. Check free space first.
+- **Disk:** the weekly full backup needs about 12.5 GB free on C:, a daily one 5.5 GB, or it is refused with a clear line.
+  Free space moved between 6.5 and 24 GB on the evening of 29 December. Check it before Friday, 1 January 2027, 21:00.
 - **Test data in `shopdb_full`:** 122 test orders, 118 in store 1 and 4 in store 3, counted after step 22 ([how](evidence/22-speed/README.md)).
   Every run of a checkout check adds more, so count again before quoting row totals in the video.
 - **Clean machine:** the README's data load, migrations and first start have not been run from a fresh clone. The clone
