@@ -19,7 +19,7 @@ passes 10 pages. It checks that the number exists in the source; whether the sen
 
 | What | What the report does |
 |---|---|
-| The brief asks to prove the backup schedule. The binary log copy runs by itself; the weekly and daily backups are started by hand | Says so in section 7 |
+| The daily backup ran by itself at its real time. The weekly one ran by itself only at a test time; its first real Friday is 1 January 2027 | Says so in section 7. Change it when `bash backup/backup.sh status` shows that run |
 | Step 13 after the index change: its README says 325 and 813 ms (dashboards) and 22 ms (orders); `speed-check.txt` says 275, 853 and 21 | Uses `speed-check.txt`, the raw output. The "before" of 1,102 ms exists only in the README |
 | Step 18: the restore is 460 s in one line of `pitr-demo.txt` and 461 s in its summary | Uses 461, which adds up to the 494 s total |
 | `evidence/13-merchant/workload-dated/workload.txt` prints "7,408,986 orders" | Not used: the program prints the highest id, not a count. The table was loaded with 6,000,000 |

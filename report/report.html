@@ -238,15 +238,26 @@ An order always comes after its checkout, so we gave the second lookup the same 
 <h2>7. T07: backup and recovery</h2>
 <h3>The schedule, and what it gives</h3>
 <table>
-<tr><th>What</th><th>How often</th><th>Measured</th><th>Runs by itself?</th></tr>
-<tr><td>Full backup (Percona XtraBackup), shop stays open</td><td>weekly</td><td>69 s, 6.1 GB compressed</td><td>No, one command</td></tr>
-<tr><td>Daily backup, only changed pages</td><td>daily</td><td>28 s, 2 MB with almost no changes</td><td>No, one command</td></tr>
-<tr><td>Copy of the binary log: every change as it happens</td><td>always</td><td>at most 271 ms behind</td><td>Yes, a service</td></tr>
+<tr><th>What</th><th>When</th><th>Measured</th><th>Started by</th></tr>
+<tr><td>Full backup (Percona XtraBackup), shop stays open</td><td>Friday 21:00</td><td>122 s, 6.1 GB compressed</td><td>the scheduler</td></tr>
+<tr><td>Daily backup, only changed pages</td><td>daily 21:00</td><td>25 s, 2 MB, almost no changes</td><td>the scheduler</td></tr>
+<tr><td>Copy of the binary log: every change as it happens</td><td>always</td><td>at most 271 ms behind</td><td>its own service</td></tr>
 </table>
-<p>We restored a full backup, a daily backup and the binary log on a second server in 298 s. <code>CHECKSUM TABLE</code> then gave the same number on both servers for all 13 tables <a class="e">[17]</a>.</p>
+<p>The scheduler is a service that starts with the rest of the system <a class="e">[17-schedule]</a>. The first daily backup on the real schedule started by itself at 21:00:12. The full one also started by itself, but at a test time;
+its first real Friday is 1 January 2027.</p>
+<pre>2026-12-29 20:36:47  MISSED  daily backup of 2026-12-29 20:36:00 +0200 did not start on time and is 47 s late
+2026-12-29 20:36:47  START  daily
+2026-12-29 20:37:16  DONE  daily backup 4 of set 2026-12-29T175915Z, in 29 s: 2 MB, checked</pre>
 <ul>
-<li><b>RPO</b> is how much data we may lose. Because the binary log is copied all the time, it is not "one day" but the delay of that copy, if the first server were lost and the copy survived: at most 271 ms, seen at 58 moments while orders were placed <a class="e">[18]</a>.</li>
-<li><b>RTO</b> is how long until things work again. Most of it is unpacking the full backup, so it grows with the size of the database, and with the amount of binary log since the last backup.</li>
+<li><b>Missed run:</b> when the scheduler is back it writes <code>MISSED</code> and takes one backup that covers what was missed, as above (shortened).</li>
+<li><b>Failed run:</b> it writes <code>FAILED</code> with the reason and tries again after 30 minutes. After three tries it writes <code>GAVE UP</code> and waits for the next time. In our test, with a limit of one second and two tries,
+the good backups stayed as they were. With too little free disk it refuses to start and deletes nothing.</li>
+<li><b>What is kept:</b> the two newest sets, a set being a full backup with its daily ones, and the binary log since the older set. So a mistake made just before a backup can still be undone. The oldest set goes only after a new full backup has passed its check.</li>
+<li><b>Does it restore?</b> We restored the scheduler's own set on a second server in 390 s. <code>CHECKSUM TABLE</code> then gave the same number on both servers for all 13 tables.</li>
+</ul>
+<ul>
+<li><b>RPO</b> is how much data we may lose. Because the binary log is copied all the time, it is not "one day" but the delay of that copy, if the first server were lost and the copy survived: at most 271 ms, seen at 58 moments while orders were placed <a class="e">[18]</a>. The schedule does not change it.</li>
+<li><b>RTO</b> is how long until things work again. Most of it is unpacking the full backup, so it grows with the size of the database, and with the amount of binary log since the last backup. The daily backup keeps that to about one day, plus any time the PC was off. Our restores took 298 to 591 s <a class="e">[17-schedule]</a>.</li>
 </ul>
 <h3>A real mistake, undone with point-in-time restore</h3>
 <p>On the full database we ran <code>UPDATE products SET price = 0</code> with the <code>WHERE</code> forgotten. The shop stayed open: a merchant corrected one price by hand and customers kept ordering. Then <a class="e">[18]</a>:</p>
@@ -263,7 +274,7 @@ PASS  all 60001 prices are the saved ones, except product 7, which keeps the mer
 PASS  all 65 orders the app confirmed are there with lines, payment and the same total</pre>
 <p>All 65 orders were still there: 12 from before the mistake and 53 from after it. Rolling the whole shop back would have lost those 53. Skipping only the bad transaction would also be wrong: the binary log
 stores whole rows, so a later order writes the zero price again.</p>
-<p class="limit"><b>Limits.</b> The weekly and daily backups are not started by a scheduler yet. The backups are on the <b>same disk</b> as the database, so they protect against mistakes and not against losing the PC.
+<p class="limit" style="break-inside:avoid"><b>Limits.</b> While the PC is off, nothing runs and nothing can warn. Nobody gets a message: problems are in the log and in <code>bash backup/backup.sh status</code>. We tested a missed run by stopping the scheduler and by freezing it, not with a real sleep of the PC. The backups are on the <b>same disk</b> as the database, so they protect against mistakes and not against losing the PC.
 Nobody had to notice the mistake here; in real life that time is added. 48 orders contain a product sold at price 0, and what to do with them is the owner's decision.</p>
 
 <h2>8. T08: replication (extra)</h2>
@@ -302,6 +313,7 @@ every 10 seconds. We caused each problem for real <a class="e">[19]</a>:</p>
 <tr><td>Tenant isolation, with failed attempts</td><td><code>bash backend/isolation-demo.sh</code></td></tr>
 <tr><td>320 customers, 100 pieces</td><td><code>bash backend/oversell-demo.sh</code></td></tr>
 <tr><td>Deadlock before and after</td><td><code>bash db/deadlocks/run.sh</code></td></tr>
+<tr><td>Backup schedule, missed and failed runs</td><td><code>bash backup/schedule-demo.sh</code></td></tr>
 <tr><td>Backup and restore; the price mistake</td><td><code>bash backup/restore-demo.sh</code>; <code>bash backup/pitr-demo.sh</code></td></tr>
 <tr><td>Long transaction alert</td><td><code>bash monitoring/long-transaction.sh</code></td></tr>
 <tr><td>Replica, GTIDs and lag</td><td><code>bash replication/demo.sh</code></td></tr>
@@ -321,7 +333,7 @@ every 10 seconds. We caused each problem for real <a class="e">[19]</a>:</p>
 <tr><td>Indexes: time and rows before and after, write and storage cost</td><td>4</td><td>Shown</td></tr>
 <tr><td>Transactions and their rules; concurrent workers; deadlock reproduced and removed</td><td>5</td><td>Shown</td></tr>
 <tr><td>Partition key justified, cross-partition queries, <code>EXPLAIN</code></td><td>6</td><td>Shown</td></tr>
-<tr><td>Backup schedule, RPO and RTO, point-in-time restore of a mistake</td><td>7</td><td>Shown, but the weekly and daily runs are started by hand</td></tr>
+<tr><td>Backup schedule, RPO and RTO, point-in-time restore of a mistake</td><td>7</td><td>Shown; the weekly run so far only at a test time</td></tr>
 <tr><td>Health dashboard and alerts</td><td>9</td><td>Shown</td></tr>
 <tr><td>Full DDL and ERD</td><td>2</td><td><code>db/migration/</code>, Figure 2</td></tr>
 <tr><td>Extras: replication, Elasticsearch, Kibana; sharding</td><td style="white-space:nowrap">8, 3, 9; 6</td><td>Three shown; sharding not built</td></tr>

@@ -107,9 +107,6 @@
 599	evidence/07-partitions/workload-dated/workload.txt	= 599 statements/s
 34	evidence/07-partitions/README.md	V18 took 34 minutes
 12	evidence/07-partitions/README.md	store 1 has 12% of the orders
-69	evidence/17-backup/restore-demo.txt	full backup in 69 s: 6083 MB
-6.1	evidence/17-backup/README.md	6.1 GB, from about 21 GB
-28 2	evidence/17-backup/restore-demo.txt	daily backup 1 in 28 s: 2 MB
 298	evidence/17-backup/restore-demo.txt	restored in 298 s
 271 58	evidence/18-pitr/pitr-demo.txt	at most 271 ms behind the server, over 58 moments
 60,001	evidence/18-pitr/pitr-demo.txt	60001 products now cost 0
@@ -145,3 +142,15 @@
 1.0 1.4	evidence/22-speed/README.md	on such a phone the slowest first openings take 1.0 to 1.4 s (Home, store, products)
 0.4 0.8	evidence/22-speed/README.md	Opened again, they take 0.4 to 0.8 s
 31	evidence/22-speed/README.md	**Result: both speed targets are met by every page and action, also right after a restart of all servers.
+122 6.1	evidence/17-schedule/demo.txt	DONE full backup, set 2026-12-29T175915Z, in 122 s: 6095 MB, checked
+25 2	evidence/17-schedule/real-schedule.txt	DONE daily backup 6 of set 2026-12-29T175915Z, in 25 s: 2 MB, checked
+21:00:12	evidence/17-schedule/real-schedule.txt	2026-12-29 21:00:12 +0200 START daily
+21:00 1 January 2027	evidence/17-schedule/real-schedule.txt	SCHEDULE full Fri 21:00, daily 21:00, last full 2026-12-29 19:59:15 +0200 (44 min ago), last backup 2026-12-29 20:39:46 +0200 (4 min ago), next full 2027-01-01 21:00:00 +0200
+2026-12-29 20:36:47 20:36:00 0200 47	evidence/17-schedule/demo-no-full.txt	2026-12-29 20:36:47 +0200 MISSED daily backup of 2026-12-29 20:36:00 +0200 did not start on time and is 47 s late
+20:37:16 4 2026-12-29T175915Z 29 2	evidence/17-schedule/demo-no-full.txt	2026-12-29 20:37:16 +0200 DONE daily backup 4 of set 2026-12-29T175915Z, in 29 s: 2 MB, checked
+30 3	backup/README.md	again after 30 minutes, three tries, then `GAVE UP` until the next time
+1 2	evidence/17-schedule/demo-no-full.txt	the backup may take only 1 second, is tried twice, then the scheduler gives up
+2	backup/README.md	the two newest sets (one or two weeks) and the binary log since the older one
+390	evidence/17-schedule/restore.txt	restored in 390 s
+13	evidence/17-schedule/restore.txt	PASS the transactions and all 13 tables are identical
+298 591	evidence/17-schedule/README.md	Restores on this PC took from 298 to 591 s
