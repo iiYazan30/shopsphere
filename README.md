@@ -10,12 +10,9 @@ order; merchants manage only their own stores; an admin can suspend a store.
 
 - Docker Desktop, Git, JDK 21 or newer, Maven 3.9 and Node.js 24.
 - 16 GB of RAM. About 45 GB of free disk for the full data; the small data needs far less.
-- A Bash terminal, opened in the repository folder. On Windows use Git Bash, and run this first in every new terminal.
-  It stops Git Bash from rewriting paths such as `/data/full`:
-
-```sh
-export MSYS_NO_PATHCONV=1
-```
+- A Bash terminal, opened in the repository folder. On Windows use Git Bash. Some commands below start with
+  `MSYS_NO_PATHCONV=1`: it stops Git Bash from rewriting paths such as `/data/full`, and changes nothing on other systems.
+  Never `export` it: the isolation and speed scripts fail when it stays on.
 
 On Windows, also cap Docker's memory in `%USERPROFILE%\.wslconfig`, then run `wsl --shutdown` and restart Docker Desktop:
 
@@ -45,12 +42,12 @@ bash search/setup.sh
 **3. Data.** Generate **one** of the two sizes, then load it. Both have the same 200 stores and use the same commands.
 
 ```sh
-docker compose run --rm tools python generate.py --scale 0.05 --out /data/full   # small: 300,000 orders, 2.2M events
-docker compose run --rm tools python generate.py --scale 1 --out /data/full      # full: 6M orders, 44M events, 6.5 GB of CSV
+MSYS_NO_PATHCONV=1 docker compose run --rm tools python generate.py --scale 0.05 --out /data/full   # small: 300,000 orders, 2.2M events
+MSYS_NO_PATHCONV=1 docker compose run --rm tools python generate.py --scale 1 --out /data/full      # full: 6M orders, 44M events, 6.5 GB
 ```
 
 ```sh
-docker compose exec mysql bash /db/load/load.sh
+MSYS_NO_PATHCONV=1 docker compose exec mysql bash /db/load/load.sh
 ```
 
 **4. Our schema.** Adds our tables, indexes, partitions and limited accounts, then starts the backup services:
@@ -58,8 +55,8 @@ docker compose exec mysql bash /db/load/load.sh
 ```sh
 bash db/migrate.sh
 docker compose up -d --wait
-docker compose exec mysql bash /db/verify.sh     # optional: row counts, dates and sizes
-rm -r data/full                                  # optional: the CSV files are no longer needed
+MSYS_NO_PATHCONV=1 docker compose exec mysql bash /db/verify.sh     # optional: row counts, dates and sizes
+rm -r data/full                                                     # optional: the CSV files are no longer needed
 ```
 
 On our PC the full data took 9 minutes to generate and 22 to load, and partitioning `events` took another 34. The

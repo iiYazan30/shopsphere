@@ -1,13 +1,14 @@
 # Loading the full dataset
 
-In Git Bash, run `export MSYS_NO_PATHCONV=1` first, or it rewrites the paths. `--scale 0.05` gives a small dataset.
+`MSYS_NO_PATHCONV=1` keeps Git Bash from rewriting the paths. Put it before single commands, never `export` it.
+`--scale 0.05` gives a small dataset.
 
 ```sh
-docker compose run --rm tools python generate.py --scale 1 --out /data/full   # 6.5 GB of CSV
-docker compose exec mysql bash /db/load/load.sh                              # creates and fills shopdb_full
-bash db/migrate.sh                                                           # adds our tables, columns, accounts
-docker compose exec mysql bash /db/verify.sh                                 # counts, dates, sizes
-rm -r data/full                                                              # the CSVs are no longer needed
+MSYS_NO_PATHCONV=1 docker compose run --rm tools python generate.py --scale 1 --out /data/full   # 6.5 GB of CSV
+MSYS_NO_PATHCONV=1 docker compose exec mysql bash /db/load/load.sh                              # creates and fills shopdb_full
+bash db/migrate.sh                                                                              # adds our tables, columns, accounts
+MSYS_NO_PATHCONV=1 docker compose exec mysql bash /db/verify.sh                                 # counts, dates, sizes
+rm -r data/full                                                                                 # the CSVs are no longer needed
 ```
 
 - The generator uses seed 42 and pinned package versions, so everyone gets the same rows.
@@ -44,4 +45,4 @@ Passwords are in `.env`. To change one, edit it, run `docker compose up -d --wai
 `SET @app_user_id = ?, @app_role = ?`, because pooled connections keep the previous user's values.
 
 `events` has one partition per month. Before a new month without a partition starts (they exist until June 2027), run
-`docker compose exec mysql bash /db/partitions/add-month.sh`. Always give a date range when querying `events`.
+`MSYS_NO_PATHCONV=1 docker compose exec mysql bash /db/partitions/add-month.sh`. Always give a date range when querying `events`.
