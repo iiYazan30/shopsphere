@@ -141,7 +141,8 @@ Seven were kept in step 6. Step 13 replaced one of them, so these seven exist no
 
 | Date | Decision | Why | Rejected |
 |---|---|---|---|
-| 28 Dec | Work on Yazan's PC | No shared team server was confirmed | Waiting for one |
+| 28 Dec | Work on Yazan's PC. Yazan confirmed on 29 Dec: all work stays there for now | No shared team server was confirmed | Waiting for one |
+| 29 Dec | The group is 3 students, confirmed by Yazan | The course brief says groups of 4 | — |
 | 28 Dec | One second MySQL server: first the restore target (17, 18), then the replica (20) | The database is not stored three times | A separate server for each |
 | 28 Dec | XtraBackup for backups | Supports MySQL 8.4 and restores much faster than `mysqldump`, by the T07 slides | `mysqldump` |
 | 29 Dec | Do not compact Docker's disk file | Its roughly 12 GB of free space is reused by new data; compacting only hands it back to Windows. Yazan frees space on C: | Compacting, which stops Docker and WSL |
@@ -202,9 +203,7 @@ deliverable. Source: [Codex best practices](https://learn.chatgpt.com/docs/learn
 
 ## Open points
 
-- **Team size:** the course brief says groups of 4; Yazan plans to split the work between 3 people. The split and the
-  contribution table are still to do.
-- **Shared server:** the brief mentions one database instance per team. Unconfirmed whether the team was given one.
+- **Contribution table:** how the work is split between the 3 members is still to do (step 23).
 - **Disk for step 17:** the backup and the restored server need room beside the live database. Check free space first.
 - **Kibana alerts:** the free version may be too limited. Check at the start of step 19; the fallback is that our own
   metrics collector records the alert.
