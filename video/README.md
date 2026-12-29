@@ -51,7 +51,7 @@ Scenes 1 to 5 are the brief's Part 1 (4:05, "about 5 min"). Scenes 6 to 15 are i
   today's database. Live, scene 7 shows today's ranking and scene 8 repeats two of the slow plans with the index hidden.
 - **All ten `EXPLAIN ANALYZE` plans** do not fit in the time. Scene 7 shows the saved file and names the causes.
 - **Two of the three alerts** (slow requests, server errors) are only mentioned. Only the long transaction has a script.
-- **Scene 11 needs the backup scheduler**, which another thread is still finishing. Check that it is committed first.
+- **A missed and a failed backup** are shown as lines in the history, from our test. Repeating them live takes about 8 minutes.
 - The admin page, registration, cancelling an order and the phone layout work, but there is no time for them.
 
 ## Three rules for the recording

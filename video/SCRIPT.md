@@ -129,7 +129,7 @@ fetch('/api/merchant/stores/2/products/2544/stock', {method: 'PATCH', headers: {
 **Expect:** every line starts with `ok`, the last line is `== all as expected`; the console prints `404`.
 Source: [isolation-demo.txt](../evidence/08-auth/isolation-demo.txt). The write is covered by the test `EveryEndpointIsolationTest`;
 this console line itself has not been run yet.
-**If it fails:** `WRONG` on every line: the backend is off, or `MSYS_NO_PATHCONV` is set in this terminal. 401 or 403 in the
+**If it fails:** `WRONG` on every line: the backend is off. 401 or 403 in the
 console: sign in as merchant 1 again.
 
 **ملاحظة:** أول مرة بتلصقوا بالـ console المتصفح بيطلب تكتبوا `allow pasting`. اعملوها قبل التسجيل.
@@ -302,30 +302,36 @@ Source: [oversell-demo.txt](../evidence/11-checkout/oversell-demo.txt), [experim
 
 ## Scene 11. T07: the backup schedule (Speaker 3, 0:50)
 
-**On screen:** the terminal. The scheduler must be running.
+**On screen:** the terminal. The scheduler must be running. The first command answers in seconds:
 
 ```sh
 bash backup/backup.sh status
 ```
 
 ```sh
-MSYS_NO_PATHCONV=1 docker compose exec -T backup-scheduler tail -15 /backups/schedule/history.log
+MSYS_NO_PATHCONV=1 docker compose exec -T backup-scheduler tail -15 /backups/schedule/history.log | cut -c1-170
 ```
 
 **Say:**
-> Our backups start by themselves. A full backup every Friday at nine in the evening, and a daily one with only the changed
-> pages. Here is the last backup, the next one, and the history. If the computer was off, the scheduler reports the missed
-> run and catches up.
+> Our backups start by themselves: a full backup every Friday at nine in the evening, and a daily one with only the changed
+> pages. Here are the last backup and the next one.
 >
-> A third service copies the binary log all the time. So the RPO, the data we can lose, is not one day. In our test the copy was at most
-> ⟨two hundred seventy-one⟩ milliseconds behind. The RTO is the time until the shop is right again. You will see it now.
+> This is the history. START and DONE are normal runs. The MISSED and FAILED lines are from our own test: we stopped the
+> scheduler, and we gave it too little time. It reports the problem and catches up.
+>
+> Another service copies the binary log all the time. So the RPO, the data we can lose, is not one day: in our test the copy was
+> at most ⟨two hundred seventy-one⟩ milliseconds behind. The RTO is the time to repair the shop. You will see it now.
 
-**Expect:** `last full ..., next full ..., next daily ...`, and lines with `START` and `DONE`.
-Source: [backup/README.md](../backup/README.md), [pitr-demo.txt](../evidence/18-pitr/pitr-demo.txt).
-**If it fails:** "The scheduler is NOT running": `docker compose up -d backup-scheduler`. If the scheduler was not committed in
-the end, do not record this scene: show `bash backup/backup.sh list` and say that the full and daily backups are started by hand.
+**Expect:** `last full ..., last backup ..., next full ..., next daily ...`, up to five problem lines, then the history. The first
+run on the real schedule started by itself at 21:00:12 on 29 December and took 25 s; a full one took 122 s.
+Source: [17-schedule](../evidence/17-schedule/README.md), [real-schedule.txt](../evidence/17-schedule/real-schedule.txt),
+[pitr-demo.txt](../evidence/18-pitr/pitr-demo.txt).
+**If it fails:** "The scheduler is NOT running": `docker compose up -d backup-scheduler`. If the last lines are a new `MISSED` or
+`FAILED` that is not from the test, read it and say what really happened.
+**Not in the video:** `bash backup/schedule-demo.sh --no-full` shows a missed and a failed run live, but takes about 8 minutes.
+Keep it for the live check.
 
-**ملاحظة:** هالمشهد معتمد على شغل الجدولة اللي لسا بيخلص. لا تسجلوه قبل ما تتأكدوا إنه انعمله commit.
+**ملاحظة:** سطور `MISSED` و`FAILED` بالسجل من تجربتنا يوم 29/12، احكوها بصراحة. وإذا الجدولة كانت موقوفة الساعة 9 المسا، رح يطلع سطر `MISSED` جديد وهاد طبيعي.
 
 ---
 
