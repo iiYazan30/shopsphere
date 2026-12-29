@@ -1,0 +1,21 @@
+== speed
+{"documents":57078,"waitingChanges":0,"oldestWaitingSeconds":0,"available":true}
+ok       one word                                             first   96   median   37   slowest   96 ms     5.6 KB
+ok       two words                                            first   40   median   40   slowest   45 ms     5.2 KB
+ok       a typo                                               first   53   median   41   slowest   53 ms     5.2 KB
+ok       the beginning of a word                              first   47   median   41   slowest   51 ms     6.1 KB
+ok       a word in thousands of products, 48 of them          first  106   median   46   slowest  106 ms    10.8 KB
+ok       category, currency, price range, in stock            first   46   median   42   slowest   63 ms     5.0 KB
+ok       cheapest first                                       first   53   median   33   slowest   53 ms     5.1 KB
+ok       page 6                                               first   43   median   41   slowest   45 ms     8.7 KB
+ok       nothing found                                        first   34   median   28   slowest   39 ms     0.1 KB
+== an edit reaches search
+PASS  'quillwort' found after 371 ms
+== Elasticsearch is down
+PASS  the merchant can still edit
+PASS  search answers 503
+PASS  the catalogue still answers
+changes waiting: 1
+PASS  'saxifrage' found after 337 ms
+{"documents":57078,"waitingChanges":0,"oldestWaitingSeconds":0,"available":true}
+== every request under 2000 ms

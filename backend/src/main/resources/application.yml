@@ -46,5 +46,18 @@ management:
         include: health,info
   endpoint:
     health:
+      probes:
+        enabled: true
       show-components: always
       show-details: never
+
+search:
+  url: "http://127.0.0.1:${ELASTIC_PORT:9200}"
+  username: shop
+  password: "${SEARCH_APP_PASSWORD:}"
+  index: products
+  sync-enabled: true
+  sync-delay: 1s
+  connect-timeout: 1s
+  read-timeout: 3s
+  bulk-timeout: 30s

@@ -25,7 +25,7 @@ grant)
   {
     echo "REVOKE ALL PRIVILEGES, GRANT OPTION FROM 'app'@'%', 'shop_report'@'%';"
     for db in "$@"; do cat <<SQL
--- The web application: rows only, never structure, and no DELETE at all (things are deactivated instead).
+-- The web application: rows only, never structure, and no DELETE except in the search queue (things are deactivated instead).
 GRANT SELECT, INSERT, UPDATE ON $db.tenants   TO 'app'@'%';
 GRANT SELECT, INSERT, UPDATE ON $db.users     TO 'app'@'%';
 GRANT SELECT, INSERT, UPDATE ON $db.stores    TO 'app'@'%';
@@ -34,6 +34,7 @@ GRANT SELECT, INSERT, UPDATE ON $db.customers TO 'app'@'%';
 GRANT SELECT, INSERT, UPDATE ON $db.orders    TO 'app'@'%';
 GRANT SELECT, INSERT, UPDATE ON $db.payments  TO 'app'@'%';
 GRANT SELECT, INSERT, UPDATE ON $db.checkout_requests TO 'app'@'%';
+GRANT SELECT, DELETE ON $db.search_changes TO 'app'@'%';
 GRANT SELECT, INSERT ON $db.order_items TO 'app'@'%';
 GRANT SELECT, INSERT ON $db.events      TO 'app'@'%';
 GRANT SELECT ON $db.audit_log TO 'app'@'%';

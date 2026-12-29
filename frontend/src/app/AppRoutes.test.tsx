@@ -84,7 +84,7 @@ it('shows the real home catalog and total', async () => {
   expect(screen.getByRole('link', { name: mug.title }).getAttribute('href')).toBe('/products/1')
   expect(fetchMock).toHaveBeenCalledWith('/api/products?sort=newest&limit=8', expect.anything())
   expect(fetchMock).toHaveBeenCalledWith('/api/stores?limit=8', expect.anything())
-  expect(screen.queryByRole('search')).toBeNull()
+  expect(screen.getByRole('searchbox', { name: 'Search products' })).toBeTruthy()
   expect(screen.getByRole('link', { name: 'Cart (0)' }).getAttribute('href')).toBe('/cart')
 })
 
@@ -101,10 +101,6 @@ it('shows the theme preview with no catalog requests and no theme link', async (
   expect(screen.getAllByRole('alert')).toHaveLength(2)
   expect(screen.queryByRole('link', { name: 'Theme' })).toBeNull()
 
-  fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'missing' } })
-  fireEvent.submit(screen.getByRole('search'))
-  await screen.findByText('There are no products to show.', { selector: 'section[aria-labelledby="products"] p' })
-  expect(screen.queryByRole('heading', { name: 'Ceramic Mug' })).toBeNull()
   await screen.findByRole('link', { name: 'Sign in' })
   expect(fetchMock.mock.calls.map(([path]) => path)).toEqual(['/api/auth/me'])
 })

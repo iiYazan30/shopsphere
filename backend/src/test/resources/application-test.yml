@@ -5,3 +5,7 @@ spring:
   data:
     redis:
       database: 1
+
+search:
+  index: test-products
+  sync-enabled: false

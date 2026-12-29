@@ -2,20 +2,20 @@ import { useEffect, useRef, useState } from 'react'
 import { apiFetch, type ApiPath } from './client'
 import type { ProductPage } from './types'
 
-type Page<T> = { items: T[]; nextCursor: string | null }
-type Result<T> = Page<T> & { path: ApiPath; loading: boolean; error?: unknown }
+type Page<T, M> = { items: T[]; nextCursor: string | null; meta?: M }
+type Result<T, M> = Page<T, M> & { path: ApiPath; loading: boolean; error?: unknown }
 
-export function useKeyset<T>(
+export function useKeyset<T, M = undefined>(
   path: ApiPath,
-  readPage: (path: ApiPath, signal: AbortSignal) => Promise<Page<T>>,
+  readPage: (path: ApiPath, signal: AbortSignal) => Promise<Page<T, M>>,
   cursorParam = 'cursor',
   { keepPrevious = false } = {},
 ) {
-  const [result, setResult] = useState<Result<T>>()
+  const [result, setResult] = useState<Result<T, M>>()
   const controller = useRef<AbortController | null>(null)
   const inFlight = useRef(false)
   const current = result?.path === path ? result : undefined
-  const sameList = (previous: Result<T> | undefined) =>
+  const sameList = (previous: Result<T, M> | undefined) =>
     keepPrevious && previous?.path.split('?')[0] === path.split('?')[0]
 
   useEffect(() => {
@@ -24,11 +24,11 @@ export function useKeyset<T>(
     inFlight.current = true
     setResult(previous => ({
       path, items: previous && sameList(previous) ? previous.items : [],
-      nextCursor: null, loading: true,
+      nextCursor: null, meta: sameList(previous) ? previous?.meta : undefined, loading: true,
     }))
     void readPage(path, request.signal).then(
       page => { if (!request.signal.aborted) setResult({ path, ...page, loading: false }) },
-      error => { if (!request.signal.aborted) setResult({ path, items: [], nextCursor: null, loading: false, error }) },
+      error => { if (!request.signal.aborted) setResult(previous => ({ ...previous, path, items: [], nextCursor: null, loading: false, error })) },
     ).finally(() => { if (!request.signal.aborted) inFlight.current = false })
     return () => request.abort()
   }, [path, readPage, keepPrevious])
@@ -45,7 +45,7 @@ export function useKeyset<T>(
     try {
       const page = await readPage(nextPath, request.signal)
       if (!request.signal.aborted) {
-        setResult(previous => ({ path, items: [...(previous?.items ?? []), ...page.items], nextCursor: page.nextCursor, loading: false }))
+        setResult(previous => ({ ...page, path, items: [...(previous?.items ?? []), ...page.items], loading: false }))
       }
     } catch (error) {
       if (!request.signal.aborted) setResult(previous => previous && { ...previous, loading: false, error })
@@ -62,6 +62,7 @@ export function useKeyset<T>(
 
   return {
     items: (current ?? (sameList(result) ? result : undefined))?.items ?? [],
+    meta: (current ?? (sameList(result) ? result : undefined))?.meta,
     error: current?.error,
     loading: current?.loading ?? true,
     hasMore: current?.nextCursor != null,

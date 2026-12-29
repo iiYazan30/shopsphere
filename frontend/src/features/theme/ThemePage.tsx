@@ -17,9 +17,8 @@ export function ThemePage() {
   const [sort, setSort] = useState('featured')
   const [retried, setRetried] = useState(false)
   const category = params.get('category')
-  const query = (params.get('q') ?? '').toLowerCase()
   const products = sampleProducts.filter(product =>
-    (!category || product.category === category) && product.title.toLowerCase().includes(query),
+    !category || product.category === category,
   )
 
   if (sort === 'price-asc') products.sort((a, b) => a.price - b.price)

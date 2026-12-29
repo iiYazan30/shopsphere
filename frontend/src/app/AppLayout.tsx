@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { Outlet, useLocation, useNavigate } from 'react-router'
+import { Outlet, useLocation } from 'react-router'
 import { SiteHeader } from '../components/SiteHeader'
 import { StoreBand } from '../components/StoreBand'
 import { sampleProducts, sampleStore } from '../sample/sample-data'
@@ -21,13 +21,7 @@ export function AppLayout() {
   const cartCount = !user || user.role === 'customer'
     ? availableItemCount(cart)
     : undefined
-  const navigate = useNavigate()
   const footerArt = useMemo(() => footerBand(), [])
-
-  function search(query: string) {
-    const params = new URLSearchParams(query ? { q: query } : {})
-    void navigate({ pathname: '/theme', search: params.toString() })
-  }
 
   async function logout() {
     setSigningOut(true)
@@ -46,7 +40,7 @@ export function AppLayout() {
       <StitchDefs />
       <a className="skip-link" href="#main">Skip to content</a>
       <SiteHeader user={user} loading={status === 'loading'} onSignOut={() => void logout()} signingOut={signingOut}
-        cartCount={cartCount} onSearch={theme ? search : undefined} showPrimary={!merchantPage} />
+        cartCount={cartCount} showPrimary={!merchantPage} />
       {signOutError && <p className="header-error" role="alert">{signOutError}</p>}
       <main id="main" tabIndex={-1} ref={main}>
         {theme && <StoreBand store={sampleStore} description={`${sampleProducts.length} products`} productsHref="#products" />}

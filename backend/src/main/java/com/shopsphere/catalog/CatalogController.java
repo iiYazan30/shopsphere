@@ -1,5 +1,9 @@
 package com.shopsphere.catalog;
 
+import static com.shopsphere.catalog.CatalogProducts.PRODUCT_COLUMNS;
+import static com.shopsphere.catalog.CatalogProducts.PUBLIC_PRODUCTS;
+
+import com.shopsphere.catalog.CatalogProducts.Product;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import java.math.BigDecimal;
@@ -17,20 +21,9 @@ import org.springframework.web.server.ResponseStatusException;
 @RequestMapping("/api")
 class CatalogController {
 
-    private static final String PRODUCT_COLUMNS = """
-            SELECT p.id, p.title, p.category, p.price, s.currency, p.stock_qty,
-                   s.id AS store_id, s.name AS store_name, s.slug AS store_slug
-            """;
-    private static final String PUBLIC_PRODUCTS = """
-            FROM products p JOIN stores s ON s.id = p.store_id
-            WHERE s.status = 'active' AND p.is_active = 1
-            """;
-
     record Category(String name, long products) {}
     record Store(long id, String name, String slug, String currency) {}
     record StoreDetail(long id, String name, String slug, String currency, long products) {}
-    record Product(long id, String title, String category, BigDecimal price, String currency, int stockQty,
-                   long storeId, String storeName, String storeSlug) {}
     record ProductDetail(long id, String title, String category, BigDecimal price, String currency, int stockQty,
                          long storeId, String storeName, String storeSlug, String sku) {}
     record Page(List<Product> items, String nextCursor) {}

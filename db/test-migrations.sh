@@ -49,6 +49,13 @@ SET @app_user_id=2, @app_role='customer'; UPDATE products SET stock_qty=stock_qt
 SELECT CONCAT('stock ',stock_qty,', log rows ',(SELECT COUNT(*) FROM audit_log)) FROM products")"
 check "merchant's stock change is recorded" "2" "$(as app "
 SET @app_user_id=1, @app_role='merchant'; UPDATE products SET stock_qty=9 WHERE id=1; SELECT COUNT(*) FROM audit_log")"
+check "search hears about: new product, new price; not about plain sales" "2" "$(as app "SELECT COUNT(*) FROM search_changes")"
+check "search hears about selling out and coming back" "4" "$(as app "
+UPDATE products SET stock_qty=0 WHERE id=1; UPDATE products SET stock_qty=7 WHERE id=1; UPDATE products SET stock_qty=6 WHERE id=1; SELECT COUNT(*) FROM search_changes")"
+check "search hears about a suspended store" "1	NULL" "$(as app "
+UPDATE stores SET status='suspended' WHERE id=1; SELECT store_id, product_id FROM search_changes ORDER BY id DESC LIMIT 1")"
+check "a change that is rolled back is not sent" "5" "$(as app "
+START TRANSACTION; UPDATE products SET price=1 WHERE id=1; ROLLBACK; SELECT COUNT(*) FROM search_changes")"
 check "order status change is recorded" "pending	paid" "$(as app "
 UPDATE orders SET status='paid' WHERE id=1; SELECT old_values->>'\$.status', new_values->>'\$.status' FROM audit_log WHERE table_name='orders'")"
 

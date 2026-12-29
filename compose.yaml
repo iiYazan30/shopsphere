@@ -57,6 +57,33 @@ services:
       retries: 10
     restart: unless-stopped
 
+  # Product search. Its data is a copy: search can always be rebuilt from MySQL.
+  elasticsearch:
+    image: elasticsearch:9.5.9
+    environment:
+      discovery.type: single-node
+      # Passwords are on; TLS is off because the port is open to this computer only.
+      xpack.security.enabled: "true"
+      xpack.security.http.ssl.enabled: "false"
+      xpack.ml.enabled: "false"
+      ingest.geoip.downloader.enabled: "false"
+      ES_JAVA_OPTS: "-Xms768m -Xmx768m"
+      ELASTIC_PASSWORD: ${ELASTIC_PASSWORD:?set it in .env}
+      SEARCH_APP_PASSWORD: ${SEARCH_APP_PASSWORD:?set it in .env}
+    ports:
+      - "127.0.0.1:${ELASTIC_PORT:-9200}:9200"
+    volumes:
+      - search-data:/usr/share/elasticsearch/data
+      - ./search:/search:ro
+    mem_limit: 1536m
+    healthcheck:
+      test: ["CMD-SHELL", "curl -s -u elastic:$$ELASTIC_PASSWORD 'http://127.0.0.1:9200/_cluster/health?wait_for_status=yellow&timeout=3s' | grep -q '\"timed_out\":false'"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 90s
+    restart: unless-stopped
+
   # Python tools (data generator, workload runner). Runs only on demand.
   tools:
     profiles: ["tools"]
@@ -88,3 +115,4 @@ services:
 volumes:
   mysql-data:
   redis-data:
+  search-data:

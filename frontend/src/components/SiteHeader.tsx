@@ -1,10 +1,9 @@
 import type { FormEvent } from 'react'
-import { Link, NavLink } from 'react-router'
+import { Link, NavLink, useLocation, useNavigate } from 'react-router'
 import type { User } from '../api/types'
 
 type SiteHeaderProps = {
   cartCount?: number
-  onSearch?: (query: string) => void
   user?: User | null
   loading?: boolean
   onSignOut?: () => void
@@ -12,11 +11,18 @@ type SiteHeaderProps = {
   showPrimary?: boolean
 }
 
-export function SiteHeader({ cartCount, onSearch, user, loading, onSignOut, signingOut, showPrimary = true }: SiteHeaderProps) {
+export function SiteHeader({ cartCount, user, loading, onSignOut, signingOut, showPrimary = true }: SiteHeaderProps) {
+  const navigate = useNavigate()
+  const { pathname, search } = useLocation()
+  const query = pathname === '/search' ? new URLSearchParams(search).get('q') ?? '' : ''
+
   function submitSearch(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    const query = new FormData(event.currentTarget).get('q')
-    if (typeof query === 'string') onSearch?.(query.trim())
+    const input = event.currentTarget.elements.namedItem('q') as HTMLInputElement
+    const text = input.value.trim()
+    input.value = text
+    const params = new URLSearchParams(text ? { q: text } : {})
+    void navigate({ pathname: '/search', search: params.toString() })
   }
 
   return (
@@ -26,9 +32,9 @@ export function SiteHeader({ cartCount, onSearch, user, loading, onSignOut, sign
         <NavLink to="/products">Products</NavLink>
         <NavLink to="/stores">Stores</NavLink>
       </nav>}
-      {onSearch && (
-        <form className="site-search" role="search" onSubmit={submitSearch}>
-          <input className="field" type="search" name="q" aria-label="Search products" placeholder="Search products" />
+      {user?.role !== 'merchant' && (
+        <form className="site-search" role="search" aria-label="Product search" onSubmit={submitSearch}>
+          <input className="field" type="search" name="q" maxLength={100} key={query} defaultValue={query} aria-label="Search products" placeholder="Search products" />
           <button className="button" type="submit">Search</button>
         </form>
       )}

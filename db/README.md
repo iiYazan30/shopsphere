@@ -32,7 +32,7 @@ schema. `shopdb_full` was loaded before migrations existed, so V1 is recorded th
 
 | Account | Used by | May do |
 |---|---|---|
-| `app` | the backend | read, insert, update rows. No `DELETE`, no structure changes, cannot write the audit log |
+| `app` | the backend | read, insert, update rows. `DELETE` only in `search_changes`, no structure changes, cannot write the audit log |
 | `shop_migrator` | `db/migrate.sh` only | everything inside this database |
 | `shop_report` | reports | read, without customer names, emails, phones or the `users` table |
 

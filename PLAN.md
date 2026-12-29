@@ -65,7 +65,7 @@ Each step adds one thing, passes its check, and gets its own commit before the n
 | | **Phase 3: backend** | | | |
 | 8 | Sign-in, roles, tenant isolation in one place | Another merchant's data gives 404, tested on every endpoint | Claude | Done, `3cd267a`, [evidence](evidence/08-auth/README.md) |
 | 9 | Browsing, my orders, cart in Redis | Every request under 1 s on the full data | Codex | Done, `196aa66`, [evidence](evidence/09-shopping/README.md) |
-| 10 | Search in Elasticsearch, kept in sync, and the search page | Search and filters under 2 s; an edit shows within seconds | Codex | **In progress**, uncommitted |
+| 10 | Search in Elasticsearch, kept in sync, and the search page | Search and filters under 2 s; an edit shows within seconds | Codex | Done, commit "Step 10", [evidence](evidence/10-search/README.md) |
 | 11 | Checkout as one transaction | 320 attempts on 100 pieces give 100 orders and 0 stock | Claude | Done, `0c00c9a`, [evidence](evidence/11-checkout/README.md) |
 | 12 | Deadlock shown, then removed | 8 workers: deadlocks before, zero after | Claude | Done, `687518c`, [evidence](evidence/12-deadlocks/README.md) |
 | 13 | Merchant API, store suspension by the admin | Dashboard of the biggest store under 2 s | Codex | Done, `c795ba5`, [evidence](evidence/13-merchant/README.md) |
@@ -76,7 +76,7 @@ Each step adds one thing, passes its check, and gets its own commit before the n
 | | **Phase 5: operations** | | | |
 | 17 | Weekly full and daily backup, binary log copied continuously, restore trial | `CHECKSUM TABLE` equal on the second server; time measured | Claude | **In progress**, uncommitted |
 | 18 | Point-in-time restore after setting all prices to zero by mistake | Prices back, later orders kept, RPO and RTO in numbers | Claude | Next, after 17 |
-| 19 | Kibana health board and three alerts | A long transaction really raises an alert | Codex | Next, after 10 |
+| 19 | Kibana health board and three alerts | A long transaction really raises an alert | Codex | Next |
 | 20 | Second server becomes a replica (bonus) | Threads running, checksums equal, lag drawn under load | Claude | Next, after 17 and 18 |
 | 21 | Sharding on smaller data, two servers (bonus, optional) | One store's query goes to one server, a platform report to both | Claude | Not started. First to drop if time is short, then 20 |
 | | **Phase 6: delivery** | | | |
@@ -136,6 +136,9 @@ Seven were kept in step 6. Step 13 replaced one of them, so these seven exist no
 | 29 Dec | Checkout is one transaction, with an idempotency key | Stock, order, lines and payment are saved together or not at all; pressing twice gives one order | — |
 | 29 Dec | Lock products in ascending id, and retry on deadlock | Deadlocks went from 762 to 0; the retry covers unknown cases | Retry alone: still lost 31 of 1,200 orders |
 | 29 Dec | Sort by price only inside one store | The market has ten currencies | Sorting the whole market by price |
+| 29 Dec | Triggers put product changes in a queue table; a worker sends them to Elasticsearch | A change that commits is never forgotten, even while search is down | Writing to both from the application |
+| 29 Dec | Search returns ids, and MySQL gives the price, stock and visibility | A price in search is never old | Showing Elasticsearch's copy |
+| 29 Dec | `app` may `DELETE` in `search_changes` only | The queue is emptied as it is sent | — |
 
 ### Operations and work
 
@@ -165,6 +168,8 @@ Measured on Yazan's PC. "Store 1" is the biggest store, with 12% of all orders.
 | Store 1's newest orders, one page (median) | 1,102 ms | 22 ms | [13](evidence/13-merchant/README.md) |
 | Store 1's 90-day dashboard, slowest of ten | | 1,265 ms | [13](evidence/13-merchant/speed-check.txt) |
 | Slowest shopping request, all under the 1 s target | | 437 ms | [11](evidence/11-checkout/speed-check.txt) |
+| Slowest search on the full data | | 106 ms | [10](evidence/10-search/search-check.txt) |
+| A merchant's edit appears in search | | 0.4 s | [10](evidence/10-search/search-check.txt) |
 | 320 customers, last 100 pieces | | 100 orders, 0 left | [11](evidence/11-checkout/oversell-demo.txt) |
 | Orders lost to deadlocks, of 1,200 | 762 | 0 | [12](evidence/12-deadlocks/experiment.txt) |
 

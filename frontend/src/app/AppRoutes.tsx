@@ -11,6 +11,7 @@ import { MerchantProductPage, MerchantProducts } from '../features/merchant/Merc
 import { OrdersPage, OrderDetailPage } from '../features/orders/OrdersPage'
 import { ProductPage } from '../features/products/ProductPage'
 import { ProductsPage } from '../features/products/ProductsPage'
+import { SearchPage } from '../features/search/SearchPage'
 import { StorePage } from '../features/stores/StorePage'
 import { StoresPage } from '../features/stores/StoresPage'
 import { ThemePage } from '../features/theme/ThemePage'
@@ -27,6 +28,7 @@ export function AppRoutes() {
         <Routes>
           <Route element={<AppLayout />}>
             <Route index element={<HomePage />} />
+            <Route path="search" element={<SearchPage />} />
             <Route path="products" element={<ProductsPage />} />
             <Route path="products/:productId" element={<ProductPage />} />
             <Route path="stores" element={<StoresPage />} />

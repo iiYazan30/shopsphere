@@ -11,18 +11,20 @@ The database is the course capstone dataset at full scale: 6M orders and 44M cli
 | `evidence/` | Measurements, with the commands that produced them |
 | `backend/` | Spring Boot API |
 | `frontend/` | React application |
+| `search/` | Sets up the search account in Elasticsearch |
 
 ## Start
 
 Needs Docker Desktop, about 45 GB of free disk while loading, and 16 GB of RAM.
 
 ```sh
-cp .env.example .env        # then set the five passwords
+cp .env.example .env        # then set the seven passwords
 docker compose up -d --wait
+bash search/setup.sh        # once: the account the backend searches with
 ```
 
-MySQL listens on `127.0.0.1:3307` and Redis on `127.0.0.1:6380`, so they do not clash with a
-MySQL or Redis already installed. On Windows, cap WSL memory in `%USERPROFILE%\.wslconfig`,
+MySQL listens on `127.0.0.1:3307`, Redis on `127.0.0.1:6380` and Elasticsearch on `127.0.0.1:9200`, so MySQL and Redis
+do not clash with ones already installed. On Windows, cap WSL memory in `%USERPROFILE%\.wslconfig`,
 then run `wsl --shutdown` and restart Docker Desktop:
 
 ```ini

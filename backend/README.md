@@ -1,7 +1,7 @@
 # ShopSphere backend
 
 Spring Boot 4.2 on Java 21, with plain SQL through `JdbcClient`. Needs MySQL and Redis from `docker compose up -d`
-and the passwords in `../.env`.
+and the passwords in `../.env`. Product search uses Elasticsearch 9.5.
 
 ```sh
 cd backend && mvn spring-boot:run -Dspring-boot.run.profiles=demo   # http://localhost:8081
@@ -16,6 +16,8 @@ The `demo` profile creates four accounts once: `admin@demo.test`, `merchant1@dem
 `merchant2@demo.test` (stores 2 and 182) and `customer@demo.test`. Their password is `DEMO_PASSWORD` in `.env`.
 
 The tests run on `shopdb_test`, which `test.sh` builds from the migrations and drops, and on Redis database 1.
+Search tests use a fresh `test-products-*` index prefix and remove their indexes afterwards. The test profile turns
+off scheduled sync so tests can call the worker directly.
 
 ## Where things are
 
@@ -27,6 +29,7 @@ The tests run on `shopdb_test`, which `test.sh` builds from the migrations and d
 | `catalog`, `orders`, `cart` | Browsing, "my orders", and the cart in Redis |
 | `checkout` | The order transaction (`OrderWriter`) and repeated requests |
 | `merchant`, `admin` | Endpoints of each role |
+| `search` | Product search, change queue processing, and admin status and rebuilds |
 | `error` | Every error as `application/problem+json` |
 
 ## Rules for a new endpoint
@@ -41,6 +44,9 @@ The tests run on `shopdb_test`, which `test.sh` builds from the migrations and d
 6. **Locking several rows:** lock products in ascending id, and add `@RetryOnDeadlock` above `@Transactional`.
 7. `EveryEndpointIsolationTest` finds new endpoints by itself. Give it a value for a new path variable in `fill()`,
    and a valid body in `BODIES` when the endpoint takes one.
+8. **Search writes:** change products and stores in MySQL. Triggers append to `search_changes` in the same transaction.
+   The worker reads committed product data after locking the queue rows and acknowledges them after successful bulk
+   indexing. Keep Elasticsearch calls out of merchant and checkout transactions.
 
 ## Endpoints
 
@@ -51,6 +57,8 @@ The tests run on `shopdb_test`, which `test.sh` builds from the migrations and d
 | Merchant | `GET`, `POST /api/merchant/stores`; `GET /api/merchant/stores/{storeId}` |
 | Merchant, under that store | `GET`, `POST /products`; `GET`, `PUT /products/{productId}`; `PATCH /products/{productId}/stock`; `GET /orders`, `/orders/{orderId}`; `PATCH /orders/{orderId}/status`; `GET /dashboard?days=` |
 | Admin | `GET /api/admin/stores?after=&limit=&status=&q=`; `PATCH /api/admin/stores/{storeId}/status` |
+| Admin | `GET /api/admin/search`; `POST /api/admin/search/rebuild` |
+| Anyone | `GET /api/search?q=&category=&storeId=&currency=&minPrice=&maxPrice=&inStock=&sort=&cursor=&limit=` |
 | Anyone | `GET /api/categories`, `/api/stores?after=&limit=`, `/api/stores/{slug}`, `/api/stores/{slug}/products?category=&sort=&cursor=&limit=`, `/api/products?category=&sort=&cursor=&limit=`, `/api/products/{productId}` |
 | Customer | `GET /api/my/orders?cursor=&limit=`, `/api/my/orders/{orderId}` |
 | Customer | `GET`, `DELETE /api/cart`; `PUT /api/cart/items/{productId}?replace=true`; `DELETE /api/cart/items/{productId}` |
@@ -60,3 +68,19 @@ A `POST`, `PUT`, `PATCH` or `DELETE` must repeat the `XSRF-TOKEN` cookie in the 
 
 `SERVER_PORT`, `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `APP_DB_PASSWORD`, `DB_POOL_SIZE`, `REDIS_HOST`,
 `REDIS_PORT` and `REDIS_DATABASE` override the defaults in `application.yml`.
+
+## Product search
+
+The worker uses the `products` alias and builds it from MySQL if missing. It swaps the alias after a rebuild, removes
+older indexes, and replays changes queued during the build. Elasticsearch defaults to `127.0.0.1:9200` as
+`shop`. Set `ELASTIC_PORT` and `SEARCH_APP_PASSWORD` in `../.env`. Search outages return 503 on `/api/search`.
+The catalogue and `/actuator/health/readiness` stay available independently of search.
+
+Search requires a trimmed query of 1 to 100 characters and accepts a limit of 1 to 48 (default 24). Sorting defaults to
+`relevance`. Price filters need a currency, and `price_asc` and `price_desc` need a currency or store. Reuse the returned
+`nextCursor` with the same search and filters. Totals and facets reflect the index. Product rows come from MySQL and
+reflect current visibility, prices, and stock. Category and currency counts are computed without their own filters.
+Price bounds also come off for currency counts.
+
+Admin status reports `documents`, `waitingChanges`, `oldestWaitingSeconds`, and `available`. A rebuild returns 202
+while it runs in the background. Another rebuild request during that time returns 409.

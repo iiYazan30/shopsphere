@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
-import { MemoryRouter } from 'react-router'
+import { MemoryRouter, useLocation } from 'react-router'
 import { afterEach, expect, it, vi } from 'vitest'
 import { sampleProducts, sampleStore } from '../sample/sample-data'
 import { DataTable } from './DataTable'
@@ -11,10 +11,11 @@ import { EmptyState, ErrorState, LoadingState } from './States'
 afterEach(cleanup)
 
 it('shows the site links and supplied cart count, and submits the search', () => {
-  const search = vi.fn()
+  function Location() { return <output>{useLocation().pathname + useLocation().search}</output> }
   render(
     <MemoryRouter>
-      <SiteHeader cartCount={3} onSearch={search} />
+      <SiteHeader cartCount={3} />
+      <Location />
     </MemoryRouter>,
   )
 
@@ -24,7 +25,7 @@ it('shows the site links and supplied cart count, and submits the search', () =>
   expect(screen.getByText('Cart (3)')).toBeTruthy()
   fireEvent.change(screen.getByRole('searchbox'), { target: { value: '  mug  ' } })
   fireEvent.submit(screen.getByRole('search'))
-  expect(search).toHaveBeenCalledWith('mug')
+  expect(screen.getByText('/search?q=mug')).toBeTruthy()
 })
 
 it('renders the product and uses the supplied store currency', () => {
