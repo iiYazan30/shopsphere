@@ -33,7 +33,7 @@ class MerchantRepository {
     record Payment(String provider, String status, BigDecimal amount, LocalDateTime createdAt) {}
     record Restock(long productId, long quantity) {}
     record DailyStatus(LocalDate date, String status, long orders, long sales, BigDecimal revenue) {}
-    record TopProduct(long productId, String title, long quantity, BigDecimal revenue) {}
+    record TopProduct(long productId, String title, String category, long quantity, BigDecimal revenue) {}
 
     private final JdbcClient jdbc;
 
@@ -166,7 +166,7 @@ class MerchantRepository {
 
     List<TopProduct> topProducts(MerchantStore store, LocalDateTime start, LocalDateTime end) {
         return jdbc.sql("""
-                SELECT sales.product_id, p.title, sales.quantity, sales.revenue
+                SELECT sales.product_id, p.title, p.category, sales.quantity, sales.revenue
                 FROM (
                     SELECT i.product_id, SUM(i.quantity) AS quantity, SUM(i.line_total) AS revenue
                     FROM orders o FORCE INDEX (idx_orders_store_created)

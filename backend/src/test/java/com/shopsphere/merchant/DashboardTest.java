@@ -54,6 +54,7 @@ class DashboardTest extends ApiTest {
                 .andExpect(jsonPath("$.topProducts.length()").value(2))
                 .andExpect(jsonPath("$.topProducts[0].productId").value(second))
                 .andExpect(jsonPath("$.topProducts[0].title").value("Notebook"))
+                .andExpect(jsonPath("$.topProducts[0].category").value("Books"))
                 .andExpect(jsonPath("$.topProducts[0].quantity").value(7))
                 .andExpect(jsonPath("$.topProducts[0].revenue").value(160))
                 .andExpect(jsonPath("$.topProducts[1].productId").value(shop.productId()))

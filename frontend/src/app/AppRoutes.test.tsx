@@ -167,6 +167,36 @@ it('shows merchant registration field errors and focuses the first invalid field
   expect(JSON.parse(String(registration?.body))).toMatchObject({ countryCode: 'PS', businessName: 'Olive Market' })
 })
 
+it('requests categories and products while the store is still loading', async () => {
+  let finishStore!: (response: Response) => void
+  const pending = new Promise<Response>(resolve => { finishStore = resolve })
+  const fetchMock = mockApi(url => url.pathname === `/api${storePath}` ? pending : undefined)
+  renderRoute(storePath)
+
+  expect(fetchMock).toHaveBeenCalledWith(`/api${storePath}`, expect.anything())
+  expect(fetchMock).toHaveBeenCalledWith('/api/categories', expect.anything())
+  expect(fetchMock).toHaveBeenCalledWith(`/api${storePath}/products?sort=newest&limit=24`, expect.anything())
+  expect(screen.getByText('Loading store').closest('.loading-state')?.getAttribute('role')).toBe('status')
+  expect(screen.queryByRole('heading', { name: 'Products' })).toBeNull()
+
+  finishStore(Response.json({ ...sampleStore, products: 1 }))
+  expect(await screen.findByRole('heading', { name: sampleStore.name })).toBeTruthy()
+  expect(await screen.findByRole('link', { name: mug.title })).toBeTruthy()
+})
+
+it('retries the store and catalog together after a failure', async () => {
+  let failed = true
+  mockApi(url => failed && url.pathname.startsWith(`/api${storePath}`) ? problem(503, 'Busy') : undefined)
+  renderRoute(storePath)
+  expect((await screen.findByRole('alert')).textContent).toBe('We could not load this store.')
+  expect(screen.queryByText('We could not load products.')).toBeNull()
+  failed = false
+  fireEvent.click(screen.getByRole('button', { name: 'Try again' }))
+  expect(await screen.findByRole('heading', { name: sampleStore.name })).toBeTruthy()
+  expect(await screen.findByRole('link', { name: mug.title })).toBeTruthy()
+  expect(screen.queryByRole('alert')).toBeNull()
+})
+
 it('reads category and sort from the URL and keeps focus on query-only changes', async () => {
   const fetchMock = mockApi()
   const scrollTo = renderRoute(`${storePath}?category=Home&sort=price_asc`)
@@ -258,10 +288,13 @@ it('shows a sold-out product with links and excludes it from the other products'
   expect(within(related).queryByRole('link', { name: planter.title })).toBeNull()
 })
 
-it.each(['/products/999', '/unknown'])('shows page not found for %s', async path => {
-  mockApi(url => url.pathname === '/api/products/999' ? problem(404, 'Missing') : undefined)
+it.each(['/products/999', '/stores/missing', '/unknown'])('shows page not found for %s', async path => {
+  mockApi(url => url.pathname === '/api/products/999' || url.pathname.startsWith('/api/stores/missing')
+    ? problem(404, 'Missing') : undefined)
   renderRoute(path)
   expect(await screen.findByRole('heading', { name: 'Page not found' })).toBeTruthy()
+  expect(screen.getAllByRole('heading')).toHaveLength(1)
+  expect(screen.queryByRole('alert')).toBeNull()
   expect(screen.getByRole('link', { name: 'Browse products' }).getAttribute('href')).toBe('/products')
 })
 

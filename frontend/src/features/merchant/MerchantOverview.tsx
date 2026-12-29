@@ -50,7 +50,7 @@ export function MerchantOverview() {
     {dashboard.loading && <LoadingState label="Loading overview" />}
     {!!dashboard.error && <LoadError error={dashboard.error} detail="We could not load the overview." onRetry={dashboard.reload} />}
     <div className="dashboard-columns">
-      <section>
+      {!dashboard.error && <section>
         <h2>Orders by status</h2>
         {data && (statuses.length ? <ul className="dashboard-list">
           {statuses.map(row => <li key={row.status} className="dashboard-status">
@@ -61,19 +61,19 @@ export function MerchantOverview() {
             <span className="number">{row.orders.toLocaleString('en')}</span>
           </li>)}
         </ul> : <p>No orders in the last 30 days.</p>)}
-      </section>
-      <section>
+      </section>}
+      {!dashboard.error && <section>
         <h2>Best sellers</h2>
         {data && (data.topProducts.length ? <ul className="dashboard-list">
           {data.topProducts.map(product => <li key={product.productId}>
             <div className="order-line-product">
-              <ProductThumb id={product.productId} title={product.title} />
+              <ProductThumb id={product.productId} title={product.title} category={product.category} />
               <Link to={`${base}/products/${product.productId}`}>{product.title}</Link>
             </div>
             <span className="number">{money(product.revenue, data.currency)}</span>
           </li>)}
         </ul> : <p>No best sellers in the last 30 days.</p>)}
-      </section>
+      </section>}
       <section>
         <h2>Running low</h2>
         {data && <p>{data.lowStock} {data.lowStock === 1 ? 'product' : 'products'} running low.</p>}

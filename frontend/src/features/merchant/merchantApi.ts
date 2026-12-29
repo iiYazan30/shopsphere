@@ -39,7 +39,7 @@ export interface Dashboard {
   previousRevenue: number
   days: { date: string; orders: number; revenue: number }[]
   statuses: { status: string; orders: number }[]
-  topProducts: { productId: number; title: string; quantity: number; revenue: number }[]
+  topProducts: { productId: number; title: string; category: string; quantity: number; revenue: number }[]
   lowStock: number
 }
 

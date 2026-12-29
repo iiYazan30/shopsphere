@@ -1,0 +1,9 @@
+Slowed phone (390 px, CPU 4x slower): the build before step 22 (old) and after it (new), in turn, 4 rounds of 3 runs. ms.
+Home cold new                n 12 median 995 max 1412 800 831 900 935 944 968 995 1046 1151 1280 1356 1412
+Home cold old                n 12 median 955 max 1228 779 793 887 888 900 940 955 1000 1078 1172 1188 1228
+Home warm new                n 12 median 422 max 702 343 363 397 398 417 417 422 441 451 453 463 702
+Home warm old                n 12 median 403 max 542 335 337 377 383 386 399 403 419 424 447 447 542
+Store 1 cold new             n 12 median 890 max 1146 799 807 824 838 861 868 890 905 951 958 1125 1146
+Store 1 cold old             n 12 median 973 max 1135 905 908 931 961 966 971 973 1028 1039 1054 1133 1135
+Store 1 warm new             n 12 median 422 max 537 351 370 392 397 419 419 422 447 461 480 485 537
+Store 1 warm old             n 12 median 458 max 637 379 410 413 430 432 435 458 481 490 507 528 637

@@ -1,0 +1,161 @@
+ok   1280 home normal  
+ok   1280 home loading 3 blocks 
+ok   1280 home error 3 alerts, 3 retry  
+ok   1280 home try again 
+ok   1280 home empty "e are no new products to show. Browse products Stores View all stores There are no stores to show. Check again" 
+ok   1280 stores normal  
+ok   1280 stores loading 1 blocks 
+ok   1280 stores error 1 alerts, 1 retry  
+ok   1280 stores try again 
+ok   1280 stores empty "Stores There are no stores to show. Check again" 
+ok   1280 store normal  
+ok   1280 store loading 3 blocks 
+ok   1280 store error 1 alerts, 1 retry  
+ok   1280 store try again 
+ok   1280 store empty "s All Products Sort by Newest Price, low to high Price, high to low There are no products to show. Check again" 
+ok   1280 products normal  
+ok   1280 products loading 2 blocks 
+ok   1280 products error 2 alerts, 2 retry  
+ok   1280 products try again 
+ok   1280 products empty "All All products There are no products to show. Check again" 
+ok   1280 product normal  
+ok   1280 product loading 1 blocks 
+ok   1280 product error 1 alerts, 1 retry  
+ok   1280 product try again 
+ok   1280 search normal  
+ok   1280 search loading 1 blocks 
+ok   1280 search error 1 alerts, 1 retry  
+ok   1280 search try again 
+ok   1280 search empty "by Relevance Clear filters Choose a currency to compare prices. No products match your search. Browse products" 
+ok   1280 sign in normal  
+ok   1280 register normal  
+ok   1280 cart normal  
+ok   1280 cart loading 1 blocks 
+ok   1280 cart error 1 alerts, 1 retry  
+ok   1280 cart try again 
+ok   1280 cart empty "Cart Your cart is empty. Browse products" 
+ok   1280 checkout normal  
+ok   1280 checkout loading 1 blocks 
+ok   1280 checkout error 1 alerts, 1 retry  
+ok   1280 checkout try again 
+ok   1280 checkout empty "Cart Your cart is empty. Browse products" 
+ok   1280 my orders normal  
+ok   1280 my orders loading 1 blocks 
+ok   1280 my orders error 1 alerts, 1 retry  
+ok   1280 my orders try again 
+ok   1280 my orders empty "My orders You have no orders yet. Browse products" 
+ok   1280 my order normal  
+ok   1280 my order loading 1 blocks 
+ok   1280 my order error 1 alerts, 1 retry  
+ok   1280 my order try again 
+ok   1280 overview normal  
+ok   1280 overview loading 1 blocks 
+ok   1280 overview error 3 alerts, 3 retry  
+ok   1280 overview try again 
+ok   1280 overview empty "days. Running low 0 products running low. View low stock products Latest orders No orders yet. View all orders" 
+ok   1280 merchant orders normal  
+ok   1280 merchant orders loading 1 blocks 
+ok   1280 merchant orders error 1 alerts, 1 retry  
+ok   1280 merchant orders try again 
+ok   1280 merchant orders empty "n another store Orders Status All Pending Paid Fulfilled Shipped Delivered Cancelled Refunded No orders found." 
+ok   1280 merchant order normal  
+ok   1280 merchant order loading 1 blocks 
+ok   1280 merchant order error 1 alerts, 1 retry  
+ok   1280 merchant order try again 
+ok   1280 merchant products normal  
+ok   1280 merchant products loading 1 blocks 
+ok   1280 merchant products error 1 alerts, 1 retry  
+ok   1280 merchant products try again 
+ok   1280 merchant products empty "Garden Grocery Home Jewelry Sports Toys Status All Active Hidden Low stock only Add product No products found." 
+ok   1280 merchant product normal  
+ok   1280 merchant product loading 1 blocks 
+ok   1280 merchant product error 1 alerts, 1 retry  
+ok   1280 merchant product try again 
+ok   1280 new product normal  
+ok   1280 new store normal  
+ok   1280 admin normal  
+ok   1280 admin loading 1 blocks 
+ok   1280 admin error 1 alerts, 1 retry  
+ok   1280 admin try again 
+ok   1280 admin empty "Stores Search by name Search Status All Active Suspended No stores found." 
+ok   390 home normal  
+ok   390 home loading 3 blocks 
+ok   390 home error 3 alerts, 3 retry  
+ok   390 home try again 
+ok   390 home empty "e are no new products to show. Browse products Stores View all stores There are no stores to show. Check again" 
+ok   390 stores normal  
+ok   390 stores loading 1 blocks 
+ok   390 stores error 1 alerts, 1 retry  
+ok   390 stores try again 
+ok   390 stores empty "Stores There are no stores to show. Check again" 
+ok   390 store normal  
+ok   390 store loading 3 blocks 
+ok   390 store error 1 alerts, 1 retry  
+ok   390 store try again 
+ok   390 store empty "s All Products Sort by Newest Price, low to high Price, high to low There are no products to show. Check again" 
+ok   390 products normal  
+ok   390 products loading 2 blocks 
+ok   390 products error 2 alerts, 2 retry  
+ok   390 products try again 
+ok   390 products empty "All All products There are no products to show. Check again" 
+ok   390 product normal  
+ok   390 product loading 1 blocks 
+ok   390 product error 1 alerts, 1 retry  
+ok   390 product try again 
+ok   390 search normal  
+ok   390 search loading 1 blocks 
+ok   390 search error 1 alerts, 1 retry  
+ok   390 search try again 
+ok   390 search empty "by Relevance Clear filters Choose a currency to compare prices. No products match your search. Browse products" 
+ok   390 sign in normal  
+ok   390 register normal  
+ok   390 cart normal  
+ok   390 cart loading 1 blocks 
+ok   390 cart error 1 alerts, 1 retry  
+ok   390 cart try again 
+ok   390 cart empty "Cart Your cart is empty. Browse products" 
+ok   390 checkout normal  
+ok   390 checkout loading 1 blocks 
+ok   390 checkout error 1 alerts, 1 retry  
+ok   390 checkout try again 
+ok   390 checkout empty "Cart Your cart is empty. Browse products" 
+ok   390 my orders normal  
+ok   390 my orders loading 1 blocks 
+ok   390 my orders error 1 alerts, 1 retry  
+ok   390 my orders try again 
+ok   390 my orders empty "My orders You have no orders yet. Browse products" 
+ok   390 my order normal  
+ok   390 my order loading 1 blocks 
+ok   390 my order error 1 alerts, 1 retry  
+ok   390 my order try again 
+ok   390 overview normal  
+ok   390 overview loading 1 blocks 
+ok   390 overview error 3 alerts, 3 retry  
+ok   390 overview try again 
+ok   390 overview empty "days. Running low 0 products running low. View low stock products Latest orders No orders yet. View all orders" 
+ok   390 merchant orders normal  
+ok   390 merchant orders loading 1 blocks 
+ok   390 merchant orders error 1 alerts, 1 retry  
+ok   390 merchant orders try again 
+ok   390 merchant orders empty "n another store Orders Status All Pending Paid Fulfilled Shipped Delivered Cancelled Refunded No orders found." 
+ok   390 merchant order normal  
+ok   390 merchant order loading 1 blocks 
+ok   390 merchant order error 1 alerts, 1 retry  
+ok   390 merchant order try again 
+ok   390 merchant products normal  
+ok   390 merchant products loading 1 blocks 
+ok   390 merchant products error 1 alerts, 1 retry  
+ok   390 merchant products try again 
+ok   390 merchant products empty "Garden Grocery Home Jewelry Sports Toys Status All Active Hidden Low stock only Add product No products found." 
+ok   390 merchant product normal  
+ok   390 merchant product loading 1 blocks 
+ok   390 merchant product error 1 alerts, 1 retry  
+ok   390 merchant product try again 
+ok   390 new product normal  
+ok   390 new store normal  
+ok   390 admin normal  
+ok   390 admin loading 1 blocks 
+ok   390 admin error 1 alerts, 1 retry  
+ok   390 admin try again 
+ok   390 admin empty "Stores Search by name Search Status All Active Suspended No stores found." 
+== every page is fine

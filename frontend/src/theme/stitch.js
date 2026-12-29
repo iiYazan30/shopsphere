@@ -27,7 +27,8 @@ const BORDERS = [
 ];
 const CATEGORY_FALLBACK = {
   Apparel: 'T-Shirt', Footwear: 'Sneakers', Electronics: 'Speaker', Home: 'Mug', Beauty: 'Perfume',
-  Grocery: 'Olive Oil', Toys: 'Kite', Garden: 'Planter',
+  Grocery: 'Olive Oil', Toys: 'Kite', Garden: 'Planter', Baby: 'Stroller', Books: 'Notebook', Jewelry: 'Ring',
+  Sports: 'Football',
 };
 const NOUNS = Object.keys(sprites).sort((a, b) => b.length - a.length);
 

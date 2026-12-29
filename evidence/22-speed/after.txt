@@ -1,0 +1,33 @@
+Page                           Target  Cold med / max  Warm med / max  APIs  Slowest API (ms)                                                       Cold KB  Verdict
+Home                           1000    261.8 / 300.4   127.5 / 156.0   4     GET /api/categories 102.0                                              176.7    ok
+Stores                         1000    280.4 / 294.3   114.4 / 137.4   2     GET /api/auth/me 36.0                                                  175.2    ok
+Store 1                        1000    292.0 / 303.9   271.9 / 442.3   4     GET /api/categories 308.4                                              179.7    ok
+Store 1 category cheapest      1000    289.6 / 312.3   173.4 / 187.3   4     GET /api/categories 117.9                                              179.7    ok
+All products                   1000    255.0 / 369.0   142.1 / 189.9   3     GET /api/categories 135.4                                              179.0    ok
+Store 1 product                1000    214.0 / 245.2   105.6 / 124.7   3     GET /api/stores/rodriguez-figueroa-and-sanchez-market-1/products 36.0  174.7    ok
+Search one word                2000    248.1 / 339.9   125.2 / 152.0   2     GET /api/search 67.9                                                   178.7    ok
+Search two words with filters  2000    231.9 / 257.6   105.5 / 107.8   2     GET /api/search 53.6                                                   173.8    ok
+Sign in                        1000    178.9 / 211.2   75.0 / 92.5     1     GET /api/auth/me 21.0                                                  172.6    ok
+Cart                           1000    194.3 / 195.6   92.6 / 109.2    2     GET /api/auth/me 20.1                                                  173.8    ok
+Checkout                       1000    201.5 / 204.6   92.5 / 102.6    2     GET /api/auth/me 16.3                                                  173.8    ok
+My orders                      1000    253.0 / 281.2   124.6 / 140.6   3     GET /api/my/orders 53.8                                                201.0    ok
+My order                       1000    183.0 / 252.9   122.7 / 164.6   3     GET /api/my/orders/7409100 40.1                                        174.7    ok
+Merchant overview              2000    576.9 / 619.3   391.9 / 434.2   5     GET /api/merchant/stores/1/dashboard 400.2                             201.6    ok
+Merchant orders                2000    257.2 / 296.8   139.5 / 174.8   3     GET /api/merchant/stores/1/orders 24.7                                 204.7    ok
+Merchant refunded orders       2000    272.7 / 290.2   158.2 / 191.4   3     GET /api/merchant/stores/1/orders 51.9                                 204.6    ok
+Merchant order                 2000    231.7 / 263.1   108.6 / 125.0   3     GET /api/merchant/stores/1/orders/7409100 24.9                         174.5    ok
+Merchant products              2000    262.4 / 318.8   175.4 / 300.5   3     GET /api/merchant/stores/1/products 81.6                               202.4    ok
+Merchant low stock             2000    296.0 / 364.0   159.6 / 175.9   3     GET /api/merchant/stores/1/products 66.7                               202.3    ok
+Merchant product               2000    214.5 / 251.9   123.8 / 124.2   3     GET /api/merchant/stores/1/products/2543 28.4                          174.0    ok
+Admin                          2000    247.2 / 257.3   124.6 / 140.1   2     GET /api/admin/stores 23.3                                             203.2    ok
+Header search                  2000    -               93.5 / 137.5    1     GET /api/search 69.4                                                   -        ok
+Category filter                2000    -               92.1 / 106.5    1     GET /api/search 50.3                                                   -        ok
+Open store product             1000    -               106.2 / 107.1   2     GET /api/stores/rodriguez-figueroa-and-sanchez-market-1/products 45.7  -        ok
+Add to cart                    1000    -               54.9 / 57.7     1     PUT /api/cart/items/2543 24.0                                          -        ok
+Increase quantity              1000    -               40.0 / 41.0     1     PUT /api/cart/items/2542 21.0                                          -        ok
+Go to checkout                 1000    -               39.7 / 42.0     0     -                                                                      -        ok
+Place order                    1000    -               141.4 / 141.8   3     POST /api/checkout 74.7                                                -        ok
+Show more                      1000    -               51.2 / 69.5     1     GET /api/stores/rodriguez-figueroa-and-sanchez-market-1/products 17.6  -        ok
+Merchant switch store          2000    -               71.3 / 83.0     3     GET /api/merchant/stores/181/dashboard 40.6                            -        ok
+Merchant open Orders           2000    -               87.6 / 106.9    1     GET /api/merchant/stores/1/orders 47.8                                 -        ok
+Times in ms. API count and cold KB are maxima per run.

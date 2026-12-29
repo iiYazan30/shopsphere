@@ -1,6 +1,6 @@
 # ShopSphere: plan and decisions
 
-The shared reference for Yazan, Claude and Codex. Last updated 29 December 2026, after step 20.
+The shared reference for Yazan, Claude and Codex. Last updated 29 December 2026, after step 22.
 
 - **When sources disagree, the repo wins:** git log and [evidence/](evidence/) first, then this file, then the
   original [plan document](https://claude.ai/artifact/S1nG5omtafxhS9cW1MAowL) (in Arabic).
@@ -80,7 +80,7 @@ Each step adds one thing, passes its check, and gets its own commit before the n
 | 20 | Second server becomes a replica (bonus) | Threads running, checksums equal, lag drawn under load | Claude, Codex | Done, commit "Step 20", [evidence](evidence/20-replication/README.md) |
 | 21 | Sharding on smaller data, two servers (bonus, optional) | One store's query goes to one server, a platform report to both | Claude | Not started. First to drop if time is short, then 20 |
 | | **Phase 6: delivery** | | | |
-| 22 | Speed and clean-up round on the full data | Both speed targets met in the browser's Network panel | Both | Not started |
+| 22 | Speed and clean-up round on the full data | Both speed targets met in the browser's Network panel | Claude, Codex | Done, commit "Step 22", [evidence](evidence/22-speed/README.md) |
 | 23 | README, report, contribution table, video script | Runs on a clean machine from the README; everything in the video repeats live | Both | Not started |
 
 Codex writes and Claude reviews, corrects and tests every Codex step.
@@ -176,6 +176,9 @@ Measured on Yazan's PC. "Store 1" is the biggest store, with 12% of all orders.
 | Store 1's 90-day dashboard, slowest of ten | | 1,265 ms | [13](evidence/13-merchant/speed-check.txt) |
 | Slowest shopping request, all under the 1 s target | | 437 ms | [11](evidence/11-checkout/speed-check.txt) |
 | Slowest search on the full data | | 106 ms | [10](evidence/10-search/search-check.txt) |
+| In the browser: slowest store, product, cart or checkout page (target 1 s) | | 442 ms | [22](evidence/22-speed/README.md) |
+| In the browser: slowest search (target 2 s) | | 340 ms | [22](evidence/22-speed/README.md) |
+| In the browser: slowest merchant or admin page (target 2 s) | | 684 ms | [22](evidence/22-speed/README.md) |
 | A merchant's edit appears in search | | 0.4 s | [10](evidence/10-search/search-check.txt) |
 | Full backup, 6.1 GB compressed | | 69 s | [17](evidence/17-backup/restore-demo.txt) |
 | Restore on the second server, all 13 tables equal | | 298 s | [17](evidence/17-backup/restore-demo.txt) |
@@ -226,8 +229,8 @@ deliverable. Source: [Codex best practices](https://learn.chatgpt.com/docs/learn
 
 - **Contribution table:** how the work is split between the 3 members is still to do (step 23).
 - **Disk for step 17:** the backup and the restored server need room beside the live database. Check free space first.
-- **Test data in `shopdb_full`:** our browser and speed checks left nine test orders, by the project notes, and step 18 left
-  105 (each run adds about 65) with about 240,000 audit rows. Count them before quoting row totals in the video.
+- **Test data in `shopdb_full`:** 122 test orders, 118 in store 1 and 4 in store 3, counted after step 22 ([how](evidence/22-speed/README.md)).
+  Every run of a checkout check adds more, so count again before quoting row totals in the video.
 - **Root README:** it still says "five passwords". The uncommitted work of steps 10 and 17 adds more, so it needs an
   update with those commits.
 - **Partitions** exist until June 2027. Add the next month before then ([how](db/README.md)).

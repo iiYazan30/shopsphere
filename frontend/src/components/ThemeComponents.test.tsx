@@ -3,12 +3,20 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter, useLocation } from 'react-router'
 import { afterEach, expect, it, vi } from 'vitest'
 import { sampleProducts, sampleStore } from '../sample/sample-data'
+import { productThumb } from '../theme/stitch.js'
 import { DataTable } from './DataTable'
 import { ProductCard } from './ProductCard'
 import { SiteHeader } from './SiteHeader'
 import { EmptyState, ErrorState, LoadingState } from './States'
 
 afterEach(cleanup)
+
+it('draws a picture for a product of an unknown type in every category', () => {
+  for (const category of ['Apparel', 'Baby', 'Beauty', 'Books', 'Electronics', 'Footwear', 'Garden', 'Grocery', 'Home',
+    'Jewelry', 'Sports', 'Toys']) {
+    expect(productThumb({ id: 1, title: 'Something new', category }).paths, category).not.toHaveLength(0)
+  }
+})
 
 it('shows the site links and supplied cart count, and submits the search', () => {
   function Location() { return <output>{useLocation().pathname + useLocation().search}</output> }
