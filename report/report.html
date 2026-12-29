@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ShopSphere: final report, Group 08</title>
+<style>
+@font-face{font-family:Work;src:url(fonts/work-sans-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:Work;src:url(fonts/work-sans-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:Jersey;src:url(fonts/jersey-10-latin-400-normal.woff2)}
+@page{size:A4;margin:14mm 17mm 15mm;@bottom-left{content:"ShopSphere · Group 08 · DB-102 final report";font:8pt Work,'Segoe UI',sans-serif;color:#625b62}@bottom-right{content:counter(page) " / " counter(pages);font:8pt Work,'Segoe UI',sans-serif;color:#625b62}}
+*{box-sizing:border-box}
+body{margin:0;color:#18131a;font:400 9.3pt/1.42 Work,'Segoe UI',sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+h1{font:400 46pt/.9 Jersey,sans-serif;margin:0}
+h2{font:400 21pt/1 Jersey,sans-serif;margin:15pt 0 5pt;break-after:avoid}
+h3{font-size:9.8pt;font-weight:600;margin:8pt 0 2pt;break-after:avoid}
+p{margin:0 0 5pt}ul,ol{margin:0 0 5pt;padding-left:13pt}li{margin:0 0 2pt}
+b,th{font-weight:600}
+.band{background:#18131a;color:#fff;padding:14pt 14pt 12pt;margin-bottom:9pt}
+.band p{margin:6pt 0 0;color:#e6e1e5}
+table{border-collapse:collapse;width:100%;font-size:8.3pt;line-height:1.32;margin:3pt 0 7pt;break-inside:avoid}
+th{text-align:left;border-bottom:1.2pt solid #18131a;padding:2.5pt 5pt 2.5pt 0;vertical-align:bottom}
+td{border-bottom:.5pt solid #d5d0d4;padding:2.4pt 5pt 2.4pt 0;vertical-align:top}
+.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+code,pre{font-family:Consolas,'DejaVu Sans Mono',monospace;font-size:.9em}
+pre{background:#f3f0f2;padding:5pt 7pt;margin:3pt 0 7pt;font-size:7.4pt;line-height:1.4;white-space:pre-wrap;break-inside:avoid}
+figure{margin:5pt 0 8pt;break-inside:avoid}figure svg,figure img{display:block;width:100%}
+figcaption{font-size:8.1pt;color:#625b62;margin-top:3pt}
+svg text{font-family:Work,'Segoe UI',sans-serif}
+.e{color:#b5122b;font-size:7.6pt;white-space:nowrap}
+.todo{background:#ffe28a;color:#18131a;padding:0 3pt;font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10pt}
+.shot{overflow:hidden;border:.6pt solid #d5d0d4}
+.limit{border-left:2.5pt solid #b5122b;padding-left:7pt;margin:5pt 0 7pt}
+</style>
+</head>
+<body>
+
+<div class="band"><h1>ShopSphere</h1>
+<p>A multi-tenant marketplace on MySQL 8.4 · Final project report · Group 08<br>
+Advanced Database Systems (10636415), Fall 2026 · <span class="todo">TO FILL: names and student numbers</span></p></div>
+
+<p>ShopSphere is one website where 200 independent stores sell side by side. All of them share one MySQL database of
+71,932,236 rows: 6 million orders, 44 million visitor events and the tables around them <a class="e">[02]</a>. A shopper can browse,
+search, fill a cart, pay and follow an order. A merchant manages products, stock and orders and sees sales, for their own stores only. An
+administrator can suspend a store.</p>
+<p>This report shows how we met each course objective. The rule we followed is the one in the brief: every claim comes with its evidence.
+A red number such as <a class="e">[06]</a> means the folder in our repository whose name starts with it, here <code>evidence/06-indexes/</code>.
+It holds the measured output and the command that repeats it.</p>
+
+<table>
+<tr><th>Objective</th><th>Main result</th><th class="n">Before</th><th class="n">After</th><th>Proof</th></tr>
+<tr><td>T01, T02 Queries and indexes</td><td>The course workload, statements per second</td><td class="n">5</td><td class="n">576</td><td><a class="e">[03] [06]</a></td></tr>
+<tr><td>T04 Transactions</td><td>320 customers buy the last 100 pieces at once</td><td class="n"></td><td class="n">100 orders, stock 0</td><td><a class="e">[11]</a></td></tr>
+<tr><td>T05 Concurrency</td><td>Orders lost to deadlocks, of 1,200</td><td class="n">762</td><td class="n">0</td><td><a class="e">[12]</a></td></tr>
+<tr><td>T06 Partitioning</td><td>Partitions read by a store's 7-day report, of 32</td><td class="n"></td><td class="n">1</td><td><a class="e">[07]</a></td></tr>
+<tr><td>T07 Backup and recovery</td><td>All 60,001 prices set to zero by mistake, then repaired</td><td class="n"></td><td class="n">494 s, 0 orders lost</td><td><a class="e">[18]</a></td></tr>
+<tr><td>T08 Replication (extra)</td><td>Longest delay of the replica under a write load</td><td class="n"></td><td class="n">12.2 s</td><td><a class="e">[20]</a></td></tr>
+<tr><td>T09 Operations</td><td>Alerts that fired on a real problem and then cleared</td><td class="n"></td><td class="n">3 of 3</td><td><a class="e">[19]</a></td></tr>
+</table>
+
+<h2>1. The system</h2>
+<figure>{{architecture}}
+<figcaption>Figure 1. MySQL is the only source of truth. If Redis or Elasticsearch loses its data, no order, price or stock is lost.</figcaption></figure>
+<p>The backend is Java 21 with Spring Boot 4.2 and writes its SQL by hand, so we can read, measure and explain every statement it sends. The pages are
+React. Everything runs in Docker on <b>one PC with 16 GB of RAM</b>, and MySQL has a 3 GB buffer pool. All times here come from that PC,
+so they leave out a real network.</p>
+<p>We used the course generator at full scale with its fixed seed. While loading we moved every date forward by 105 days, exactly 15 weeks, because the
+original data ends in September and a "last 30 days" report would have been empty. Store sizes are unequal on purpose: store 1 alone has 719,310 orders, 11.99% of
+all <a class="e">[02]</a>. We therefore test with store 1, the worst case, and with a small store.</p>
+
+<h2>2. Schema and ERD</h2>
+<p>We kept the eight course tables and added four, plus Flyway's own history table. The schema changes only through 22 numbered SQL files in <code>db/migration/</code>, which are also
+the full DDL. A test builds the first 19 on an empty database and finds the same columns, indexes, constraints and triggers as in the full database <a class="e">[05]</a>.</p>
+<table>
+<tr><th>What we added</th><th>Why</th></tr>
+<tr><td><code>users</code>, <code>customers.user_id</code></td><td>The course schema has no passwords or roles, and ties a customer to one store. One person can now sign in once and buy in many stores.</td></tr>
+<tr><td><code>stores.status</code></td><td>Lets the administrator suspend a store.</td></tr>
+<tr><td><code>order_items.store_id</code></td><td>Keeps the store next to its rows. Filled for 14,395,922 rows in small batches, then made required <a class="e">[05]</a>.</td></tr>
+<tr><td><code>audit_log</code></td><td>Triggers record who changed a price, stock, status or account, with the old and new value.</td></tr>
+<tr><td><code>checkout_requests</code></td><td>Remembers each checkout's key, so pressing the button twice gives one order.</td></tr>
+<tr><td><code>search_changes</code></td><td>The queue of products that Elasticsearch still has to hear about.</td></tr>
+</table>
+<p>The application signs in with a limited MySQL account. MySQL itself refuses it <code>DROP TABLE</code>, <code>ALTER TABLE</code>, deleting an order and
+rewriting the audit log <a class="e">[05]</a>. Checks in the tables refuse a stock or a price below zero, whatever the code does.</p>
+
+<figure>{{erd}}
+<figcaption>Figure 2. The 12 tables. Red lines are foreign keys that MySQL enforces: the three-pointed end is the "many" side, and a circle means the link may be empty.
+Blue arrows are references without a foreign key. <code>tenant_id</code> is a copy that keeps each merchant's rows marked, and <code>events</code> is a log without foreign keys,
+which MySQL does not allow on a partitioned table. A question mark means the column may be empty.</figcaption></figure>
+
+<h2>3. The marketplace</h2>
+<div class="two">
+<figure><div class="shot"><img src="../evidence/10-search/results.png" style="aspect-ratio:2560/1650;object-fit:cover;object-position:top" alt="Search results"></div>
+<figcaption>Figure 3. Search. Each product and store has its own drawing. The motifs are our own, inspired by the stitch technique of Palestinian embroidery. <a class="e">[10]</a></figcaption></figure>
+<figure><div class="shot"><img src="../evidence/16-merchant-admin/overview.png" style="aspect-ratio:2560/1650;object-fit:cover;object-position:top" alt="Merchant dashboard"></div>
+<figcaption>Figure 4. The dashboard of the biggest store: 30,023 orders in 30 days, on the full data. <a class="e">[16]</a></figcaption></figure>
+</div>
+<p><b>Shopper.</b> A script drove a real browser through the whole path, on a wide screen and a phone width: open a product, sign in, fill the cart, pay, find the order in "My orders".
+In one run we threw away the server's answer on purpose. Pressing the button again gave one order, not two <a class="e">[15]</a>.
+<b>Merchant.</b> The same was done for editing a product, cancelling an order and reading the dashboard, and for an administrator suspending a store <a class="e">[16]</a>. Payment is simulated.</p>
+
+<h3>Tenant isolation, with failed attempts</h3>
+<p>Every merchant address contains a store number. Before any of them runs, one piece of code asks MySQL whether that store belongs to the signed-in merchant's
+<code>tenant_id</code>, which comes from the session and never from the request. Every query after that also filters by the store.
+Someone else's data answers 404, the same as data that does not exist, so nobody can learn that it is there.</p>
+<table>
+<tr><th>Signed in as</th><th>Tries to open</th><th class="n">Answer</th></tr>
+<tr><td>Merchant 1</td><td>their own order, <code>/stores/1/orders/5999983</code></td><td class="n">200</td></tr>
+<tr><td>Merchant 1</td><td>merchant 2's order in merchant 2's store, <code>/stores/2/orders/5999991</code></td><td class="n">404</td></tr>
+<tr><td>Merchant 1</td><td>the same order through their own store, <code>/stores/1/orders/5999991</code></td><td class="n">404</td></tr>
+<tr><td>Merchant 2</td><td>that order, as its owner</td><td class="n">200</td></tr>
+<tr><td>Customer</td><td>the merchant pages</td><td class="n">403</td></tr>
+</table>
+<p>An automated test finds every merchant endpoint by itself, including those that change data, and attacks it as the wrong merchant. To check the test, we removed four protections one at a time, and it
+caught all four <a class="e">[08]</a>.</p>
+
+<h3>Speed on the full data</h3>
+<table>
+<tr><th>Request, ten times each</th><th class="n">Median</th><th class="n">Slowest</th><th class="n">Target</th><th class="n">In the browser</th></tr>
+<tr><td>Store 1, its newest products <a class="e">[11]</a></td><td class="n">34 ms</td><td class="n">51 ms</td><td class="n">1 s</td><td class="n"><span class="todo">STEP 22</span></td></tr>
+<tr><td>"My orders" of a customer with 3,892 orders <a class="e">[11]</a></td><td class="n">26 ms</td><td class="n">437 ms</td><td class="n">1 s</td><td class="n"><span class="todo">STEP 22</span></td></tr>
+<tr><td>Checkout with two products (five real orders) <a class="e">[11]</a></td><td class="n">48 ms</td><td class="n">145 ms</td><td class="n">1 s</td><td class="n"><span class="todo">STEP 22</span></td></tr>
+<tr><td>Search, slowest of nine kinds <a class="e">[10]</a></td><td class="n">46 ms</td><td class="n">106 ms</td><td class="n">2 s</td><td class="n"><span class="todo">STEP 22</span></td></tr>
+<tr><td>Dashboard of store 1, 30 days <a class="e">[13]</a></td><td class="n">275 ms</td><td class="n">393 ms</td><td class="n">2 s</td><td class="n"><span class="todo">STEP 22</span></td></tr>
+<tr><td>Dashboard of store 1, 90 days <a class="e">[13]</a></td><td class="n">853 ms</td><td class="n">1,265 ms</td><td class="n">2 s</td><td class="n"><span class="todo">STEP 22</span></td></tr>
+</table>
+<p>These are the times of the API. A long list continues from the last row seen instead of using <code>OFFSET</code>, so page 21 of the customer's orders (24 ms) costs the same as
+page 1. <b>Search</b> uses Elasticsearch to find products and MySQL to give their price and stock, so a price is never old. Triggers write each change into a queue in the
+same transaction, and a worker sends it on. A renamed product was found after 371 ms. With Elasticsearch stopped, the shop kept working and the
+change was sent when it came back <a class="e">[10]</a>.</p>
+
+<h2>4. T01 and T02: slow queries and indexes</h2>
+<p>We ran the course workload for five minutes with 8 threads <b>before adding any index</b>, and ranked the queries by total time in <code>performance_schema</code>.
+Then we read <code>EXPLAIN ANALYZE</code> for each one, on store 1 where a store is needed <a class="e">[03]</a>.</p>
+<table>
+<tr><th>#</th><th>Query</th><th class="n">Total</th><th class="n">Rows read per run</th><th class="n">Alone</th><th>Root cause in the plan</th></tr>
+<tr><td>1</td><td><code>events_for_session</code></td><td class="n">879.9 s</td><td class="n">44M</td><td class="n">17.9 s</td><td>No index on the session: reads the whole table for 5 rows</td></tr>
+<tr><td>2</td><td><code>order_by_number</code></td><td class="n">357.8 s</td><td class="n">6.0M</td><td class="n">3.9 s</td><td>No index on the order number: reads all orders for one row</td></tr>
+<tr><td>3</td><td><code>events_by_type_store</code></td><td class="n">300.0 s</td><td class="n">44M</td><td class="n">16.9 s</td><td>No index on store and date</td></tr>
+<tr><td>4</td><td><code>product_view_funnel</code></td><td class="n">300.0 s</td><td class="n">44M</td><td class="n">16.8 s</td><td>No index on the product</td></tr>
+<tr><td>5</td><td><code>recent_orders_store</code></td><td class="n">114.0 s</td><td class="n">146K</td><td class="n">1.3 s</td><td>Store index has no date: reads and sorts 719,310 orders to show 20</td></tr>
+<tr><td>6</td><td><code>refunds_report</code></td><td class="n">104.7 s</td><td class="n">6.0M</td><td class="n">2.5 s</td><td>No index on payment status or date</td></tr>
+<tr><td>7</td><td><code>abandoned_checkouts</code></td><td class="n">100.0 s</td><td class="n">88M</td><td class="n">268 s</td><td>Reads <code>events</code> twice and builds a large temporary table</td></tr>
+<tr><td>8</td><td><code>store_orders_by_status</code></td><td class="n">83.5 s</td><td class="n">171K</td><td class="n">1.0 s</td><td>Finds the store, then checks status and date row by row</td></tr>
+<tr><td>9</td><td><code>store_dashboard_kpis</code></td><td class="n">81.3 s</td><td class="n">155K</td><td class="n">1.0 s</td><td>Reads all the store's orders for a 30-day total</td></tr>
+<tr><td>10</td><td><code>top_products_store</code></td><td class="n">55.3 s</td><td class="n">186K</td><td class="n">1.5 s</td><td>The same, then joins items and products</td></tr>
+</table>
+<p>"Rows read" is the average over many stores where the query is about one store, and the full count where the run was stopped early. "Alone" is one run with no limit and no other load. The four <code>events</code> queries were stopped by the workload's 20-second limit in 78 of 79 runs, so their real cost is higher than the total shows.
+Three causes explain all ten: <code>events</code> had no index but its primary key, two filters on <code>orders</code> and <code>payments</code> had none, and the store index did not hold the date.</p>
+<figure>{{slowest}}
+<figcaption>Figure 5. Average time of each query in the same workload, before and after the indexes. Each step to the right is ten times slower. <a class="e">[03] [06]</a></figcaption></figure>
+<p>The plan of query 2 shows the change best. Before, MySQL reads 6 million rows to return one. After, it finds the row through the unique index while planning:</p>
+<pre>before  -> Filter: (orders.order_number = 'S001-00500000')  (actual time=2315..3912 rows=1 loops=1)
+            -> Table scan on orders  (actual time=2.07..3418 rows=6e+6 loops=1)
+after   -> Rows fetched before execution  (actual time=0.0412..0.0413 rows=1 loops=1)</pre>
+
+<h3>The indexes we kept, and what each one costs</h3>
+<p>We built each index invisible, measured it alone, and only then made the good ones visible. We tried ten and kept seven <a class="e">[06]</a>. Times are for store 1, the last of three runs. "Before" on <code>events</code> is a single run, because each takes so long. The 74 s is a slow one: the same query took 16.9 s in the table above.</p>
+<table>
+<tr><th>Index</th><th>Query it fixes</th><th class="n">Before</th><th class="n">After</th><th class="n">Rows examined</th><th class="n">Size</th></tr>
+<tr><td><code>orders (order_number)</code>, unique</td><td>order by number</td><td class="n">1,221 ms</td><td class="n">0.4 ms</td><td class="n">6M → 1</td><td class="n">183 MB</td></tr>
+<tr><td><code>orders (store_id, created_at, total)</code></td><td>newest orders of a store</td><td class="n">959 ms</td><td class="n">0.8 ms</td><td class="n">719,330 → 20</td><td class="n">189 MB</td></tr>
+<tr><td><code>orders (created_at, status, total)</code></td><td>platform revenue per day</td><td class="n">1,285 ms</td><td class="n">213 ms</td><td class="n">6M → 315,196</td><td class="n">169 MB</td></tr>
+<tr><td><code>payments (status, created_at, order_id, amount)</code></td><td>refunds</td><td class="n">1,252 ms</td><td class="n">63 ms</td><td class="n">6M → 53,804</td><td class="n">221 MB</td></tr>
+<tr><td><code>events (session_id)</code></td><td>one visitor's session</td><td class="n">25,044 ms</td><td class="n">0.7 ms</td><td class="n">44M → 11</td><td class="n">2,260 MB</td></tr>
+<tr><td><code>events (store_id, occurred_at, event_type)</code></td><td>a store's traffic</td><td class="n">74,040 ms</td><td class="n">42 ms</td><td class="n">44M → 64,674</td><td class="n">1,237 MB</td></tr>
+<tr><td><code>events (product_id, event_type, session_id)</code></td><td>views of a product</td><td class="n">51,717 ms</td><td class="n">143 ms</td><td class="n">44M → 84,937</td><td class="n">2,567 MB</td></tr>
+</table>
+<ul>
+<li><b>Storage:</b> the seven add 6.8 GB, and 6.1 GB of it is on <code>events</code>, a table of 4.2 GB.</li>
+<li><b>Writes:</b> <code>orders</code> barely notices: the unique index took it from 38,649 to 23,002 rows per second. <code>events</code> fell from 156,237 to 5,934 with the first index and to 261 with all three,
+because these indexes do not fit in memory and each new row lands on random pages. The test is harsh on purpose, and runs vary a lot. Section 6 shows how partitioning brought most of this back.</li>
+<li><b>Rejected:</b> an index with the order status, because it is rewritten at every status change and the query was already fast; one on customer names, already 3 ms; and a narrower product index that still took 48 s from disk.</li>
+<li><b>Changed later:</b> merchant pages sort by date and then id. The second index did not hold the id, so we replaced it with <code>(store_id, created_at, id, status, total)</code>. The newest orders of store 1 went from 1,102 ms to 21 ms <a class="e">[13]</a>.</li>
+</ul>
+
+<h2>5. T04 and T05: transactions and concurrency</h2>
+<h3>What runs as one transaction</h3>
+<p>Checkout is one transaction. It either saves everything below or nothing:</p>
+<ol>
+<li>Write the request's key. A second press of the button carries the same key and gets the same order back.</li>
+<li>Lock the store row as shared, so the store cannot be suspended half way.</li>
+<li>Take the stock, product by product in ascending id. Checking and subtracting are one statement, so nobody can slip in between:
+<code>UPDATE products SET stock_qty = stock_qty - 2 WHERE id = 7 AND stock_qty&nbsp;>=&nbsp;2</code>. If no row changed, it is sold out and everything is rolled back.</li>
+<li>Read the locked prices and compare the total with the one the customer saw.</li>
+<li>Write the order, its lines and the payment, then commit.</li>
+</ol>
+<p>Cancelling an order is also one transaction: it locks the order, returns the stock and changes the payment, so two clicks return the stock once. Each audit row and each search queue row
+belongs to the transaction that caused it. We set <code>innodb_flush_log_at_trx_commit</code> to 1, so a confirmed order is on disk.</p>
+<h3>Test with concurrent workers</h3>
+<p><b>320 customers check out the last 100 pieces at the same moment</b>, over HTTP. Exactly 100 get an order, 220 are told it is sold out, the stock is 0, and no order is half written. All answers arrived within 4.8 s <a class="e">[11]</a>.</p>
+<h3>A deadlock, reproduced and then removed</h3>
+<p>Eight workers buy the same five products, 1,200 orders in all. Half of them take the products in reverse order. One worker then holds product 3 and wants 4, while another holds 4 and wants 3. MySQL
+has to cancel one of them. If everyone locks in the same order, the second worker waits at the first product and holds nothing the other needs <a class="e">[12]</a>.</p>
+<table>
+<tr><th>How the products are locked</th><th class="n">Orders placed, of 1,200</th><th class="n">Deadlocks</th><th class="n">Lost orders</th></tr>
+<tr><td>In cart order</td><td class="n">438</td><td class="n">762</td><td class="n">762</td></tr>
+<tr><td>In cart order, and retry after a deadlock</td><td class="n">1,169</td><td class="n">1,536</td><td class="n">31</td></tr>
+<tr><td><b>In ascending product id, with retry (what ShopSphere does)</b></td><td class="n"><b>1,200</b></td><td class="n"><b>0</b></td><td class="n"><b>0</b></td></tr>
+</table>
+<p style="break-after:avoid">This is MySQL's own report of one such pair, shortened. Each side holds the row the other one waits for:</p>
+<pre>(1) UPDATE products SET stock_qty = stock_qty - 1 WHERE id = 4 ...   HOLDS THE LOCK(S), WAITING FOR THIS LOCK
+(2) UPDATE products SET stock_qty = stock_qty - 1 WHERE id = 3 ...   HOLDS THE LOCK(S), WAITING FOR THIS LOCK
+*** WE ROLL BACK TRANSACTION (2)</pre>
+<p>MySQL's own deadlock counter went up by 2,298, exactly the 762 and 1,536 that the workers saw. Retry alone is not enough. Lock order removes the deadlocks we know about, and retry is there for any we do not.</p>
+<p class="limit"><b>Limit.</b> Customers of the same product wait for each other, so one very popular product sells about 25 to 30 orders a second on this PC. Different products do not wait.</p>
+
+<h2>6. T06: partitioning</h2>
+<p>We split <code>events</code> by month into 32 partitions, on <code>occurred_at</code> <a class="e">[07]</a>. <b>Why the date:</b> the table only grows, reports ask about recent days, and an old month can be dropped whole.
+<b>Why not the store:</b> store 1 would fill one partition with about 12% of the data, and it would not help with deleting. <code>orders</code> stays whole because MySQL does not allow foreign keys on a partitioned table.
+MySQL also wants the partitioning column in every unique key, so the primary key is now <code>(id, occurred_at)</code>.</p>
+<table>
+<tr><th>Question, checked with <code>EXPLAIN</code></th><th>Partitions opened</th></tr>
+<tr><td>Last 7 days of one store</td><td><b>1 of 32</b>: <code>p2026_12</code></td></tr>
+<tr><td>Last 7 days of the whole platform</td><td>1</td></tr>
+<tr><td>One session, with its day</td><td>1</td></tr>
+<tr><td>One session, without a date <b>(crosses partitions)</b></td><td>all 32</td></tr>
+<tr><td>One event by its id only <b>(crosses partitions)</b></td><td>all 32</td></tr>
+</table>
+<pre>| id | table  | partitions | type  | key                        | rows   | Extra                                     |
+|  1 | events | p2026_12   | range | idx_events_store_time_type | 131036 | Using where; Using index; Using temporary |</pre>
+<p>This is the <code>EXPLAIN</code> of the first question, with some columns left out. MySQL calls it partition pruning: it skips 31 partitions before reading anything.</p>
+<ul>
+<li><b>What got better:</b> inserts, from 265 to 13,725 rows per second with the same indexes (runs from 5,808 to 28,770). A new row now touches only this month's small part of each index.</li>
+<li><b>What did not:</b> reads that already had a good index stayed about the same.</li>
+<li><b>What got worse, and the fix:</b> <code>abandoned_checkouts</code> looks up each session again without a date, so every lookup opened all 32 partitions and the workload fell from 576 to 434 statements per second.
+An order always comes after its checkout, so we gave the second lookup the same date limit. The answer is the same and the workload runs at 599. Our rule since then: every query on <code>events</code> gives a date range.</li>
+<li><b>What it cost:</b> the change blocked writes to <code>events</code> for 34 minutes. On a live shop we would fill a new table in the background and swap the names.</li>
+</ul>
+<p>We did not build sharding, which the brief lists as an extra.</p>
+
+<h2>7. T07: backup and recovery</h2>
+<h3>The schedule, and what it gives</h3>
+<table>
+<tr><th>What</th><th>How often</th><th>Measured</th><th>Runs by itself?</th></tr>
+<tr><td>Full backup (Percona XtraBackup), shop stays open</td><td>weekly</td><td>69 s, 6.1 GB compressed</td><td>No, one command</td></tr>
+<tr><td>Daily backup, only changed pages</td><td>daily</td><td>28 s, 2 MB with almost no changes</td><td>No, one command</td></tr>
+<tr><td>Copy of the binary log: every change as it happens</td><td>always</td><td>at most 271 ms behind</td><td>Yes, a service</td></tr>
+</table>
+<p>We restored a full backup, a daily backup and the binary log on a second server in 298 s. <code>CHECKSUM TABLE</code> then gave the same number on both servers for all 13 tables <a class="e">[17]</a>.</p>
+<ul>
+<li><b>RPO</b> is how much data we may lose. Because the binary log is copied all the time, it is not "one day" but the delay of that copy, if the first server were lost and the copy survived: at most 271 ms, seen at 58 moments while orders were placed <a class="e">[18]</a>.</li>
+<li><b>RTO</b> is how long until things work again. Most of it is unpacking the full backup, so it grows with the size of the database, and with the amount of binary log since the last backup.</li>
+</ul>
+<h3>A real mistake, undone with point-in-time restore</h3>
+<p>On the full database we ran <code>UPDATE products SET price = 0</code> with the <code>WHERE</code> forgotten. The shop stayed open: a merchant corrected one price by hand and customers kept ordering. Then <a class="e">[18]</a>:</p>
+<table>
+<tr><th>Step</th><th class="n">Time</th><th>What happened</th></tr>
+<tr><td>Find the mistake</td><td class="n">22 s</td><td>Searched the copied binary log: one transaction had set 60,001 prices to zero</td></tr>
+<tr><td>Restore the second server</td><td class="n">461 s</td><td>Full and daily backup, then the binary log up to the transaction <b>just before</b> the mistake</td></tr>
+<tr><td>Repair the shop</td><td class="n">11 s</td><td>Copied only the prices back, and only where the price was still zero</td></tr>
+<tr><td><b>Total (RTO)</b></td><td class="n"><b>494 s</b></td><td>Every price correct, and the merchant's own correction kept</td></tr>
+</table>
+<pre>now at 5ac63c5e-02ff-11f2-8625-3a153a48c44b:1-2003
+it holds every transaction before 5ac63c5e-02ff-11f2-8625-3a153a48c44b:2004, and nothing else
+PASS  all 60001 prices are the saved ones, except product 7, which keeps the merchant's later 45.61
+PASS  all 65 orders the app confirmed are there with lines, payment and the same total</pre>
+<p>All 65 orders were still there: 12 from before the mistake and 53 from after it. Rolling the whole shop back would have lost those 53. Skipping only the bad transaction would also be wrong: the binary log
+stores whole rows, so a later order writes the zero price again.</p>
+<p class="limit"><b>Limits.</b> The weekly and daily backups are not started by a scheduler yet. The backups are on the <b>same disk</b> as the database, so they protect against mistakes and not against losing the PC.
+Nobody had to notice the mistake here; in real life that time is added. 48 orders contain a product sold at price 0, and what to do with them is the owner's decision.</p>
+
+<h2>8. T08: replication (extra)</h2>
+<p>The second server can also follow the first one as a live replica. It uses GTIDs: every transaction has its own number, so the replica knows exactly which ones it is missing. It continued from the state that the restore had left, fetched
+1,823 missing transactions in 42 s, and then all 13 tables had equal checksums <a class="e">[20]</a>. It refuses every write, even from root.</p>
+<pre>mysql2 starts from        5ac63c5e-02ff-11f2-8625-3a153a48c44b:1-2003
+the first server is at    5ac63c5e-02ff-11f2-8625-3a153a48c44b:1-3826
+caught up with            5ac63c5e-02ff-11f2-8625-3a153a48c44b:1-3826 after 42 s
+write on the replica      ERROR 1290 (HY000) ... running with the --super-read-only option</pre>
+<figure>{{lag}}
+<figcaption>Figure 6. How far the replica was behind, by seconds since the first sample, while four customers ordered without a pause (2,645 orders in 40 s) and one transaction changed 100,000 prices. Peak 12.2 s, median 2.4 s, and caught up 10.7 s after the last write. <a class="e">[20]</a></figcaption></figure>
+<p>The big transaction makes the peak: the replica receives it only after the commit and has to do the same work again, while the orders behind it wait.
+<b>This is why the shop still reads only from the first server.</b> With reads from the replica, a customer could place an order and not find it for up to 12 s.</p>
+<p class="limit"><b>Limits.</b> Nothing takes over by itself if the first server fails. Replication is asynchronous, so the last seconds could be missing. Both servers are on one PC and one disk.</p>
+
+<h2>9. T09: health dashboard and alerts</h2>
+<p>A small program reads MySQL's statistics and the backend's numbers every 5 seconds and stores them in Elasticsearch. Kibana draws traffic, response time, errors and locks, and checks three rules
+every 10 seconds. We caused each problem for real <a class="e">[19]</a>:</p>
+<table>
+<tr><th>Alert</th><th>How we caused it</th><th>Fired</th><th>Cleared</th></tr>
+<tr><td>A transaction open for 30 s or more</td><td>Opened one and left it, then ended it with <code>KILL</code></td><td>45 and 50 s after opening (two runs)</td><td>20 and 18 s after the <code>KILL</code></td></tr>
+<tr><td>The slowest 5% of requests take over 1 s (p95)</td><td>Locked <code>products</code> again and again for 35 s</td><td>about 20 s after the first lock</td><td>56 s after the last one</td></tr>
+<tr><td>More than 1% server errors</td><td>Stopped Redis for 24 s</td><td>about 16 s after stopping</td><td>69 s after Redis was back</td></tr>
+</table>
+<figure><div class="shot"><img src="../evidence/19-monitoring/board.png" style="object-view-box:inset(8% 0 82.3% 0)" alt="Kibana alerts list"></div>
+<div class="shot" style="border-top:0"><img src="../evidence/19-monitoring/board.png" style="object-view-box:inset(35.1% 0 53.4% 0)" alt="Kibana response time charts"></div>
+<figcaption>Figure 7. Parts of the Kibana board during the test: the alerts as they fired and cleared, and the response time crossing the red 1-second line. <a class="e">[19]</a></figcaption></figure>
+<p>Watching costs MySQL a median of 3.8 ms of work every 5 seconds. The alerts appear on the board only, because email needs a paid Kibana licence. If the program stops, the alerts clear, because there is no data.</p>
+
+<h2>10. Limits, how to repeat, and contribution</h2>
+<p><b>In general:</b> one PC, one disk, a simulated payment, and one measured run for most tests. Times change from run to run, so read them as sizes. Our tests added orders to the full database, so its row counts today are slightly higher than the loaded ones above.</p>
+<h3>Commands that repeat the results</h3>
+<table>
+<tr><th>Result</th><th>Command, from the repository root</th></tr>
+<tr><td>Workload and the ten slowest queries</td><td><code>bash db/baseline/measure.sh &lt;output folder&gt;</code></td></tr>
+<tr><td>Tenant isolation, with failed attempts</td><td><code>bash backend/isolation-demo.sh</code></td></tr>
+<tr><td>320 customers, 100 pieces</td><td><code>bash backend/oversell-demo.sh</code></td></tr>
+<tr><td>Deadlock before and after</td><td><code>bash db/deadlocks/run.sh</code></td></tr>
+<tr><td>Backup and restore; the price mistake</td><td><code>bash backup/restore-demo.sh</code>; <code>bash backup/pitr-demo.sh</code></td></tr>
+<tr><td>Long transaction alert</td><td><code>bash monitoring/long-transaction.sh</code></td></tr>
+<tr><td>Replica, GTIDs and lag</td><td><code>bash replication/demo.sh</code></td></tr>
+</table>
+<p><b>Use of AI:</b> we used AI assistants (Claude and Codex) for planning, code, tests and the draft of this report. <span class="todo">TO CONFIRM by the group: how each member reviewed the work and can explain it</span></p>
+<table>
+<tr><th>Member</th><th>Role</th><th>Contribution</th><th>Part in the video</th></tr>
+<tr><td><span class="todo">TO FILL: member 1</span></td><td><span class="todo">TO FILL</span></td><td><span class="todo">TO FILL</span></td><td><span class="todo">TO FILL</span></td></tr>
+<tr><td><span class="todo">TO FILL: member 2</span></td><td><span class="todo">TO FILL</span></td><td><span class="todo">TO FILL</span></td><td><span class="todo">TO FILL</span></td></tr>
+<tr><td><span class="todo">TO FILL: member 3</span></td><td><span class="todo">TO FILL</span></td><td><span class="todo">TO FILL</span></td><td><span class="todo">TO FILL</span></td></tr>
+</table>
+<table>
+<tr><th>The brief asks for</th><th>Section</th><th>State</th></tr>
+<tr><td>Shopper and merchant flows; tenant isolation with a failed attempt</td><td>3</td><td>Shown</td></tr>
+<tr><td>Store pages and checkout under 1 s, search and dashboards under 2 s</td><td>3</td><td>Shown for the API; browser times <span class="todo">STEP 22</span></td></tr>
+<tr><td>Ten slowest queries from <code>performance_schema</code>, <code>EXPLAIN ANALYZE</code>, root causes</td><td>4</td><td>Shown</td></tr>
+<tr><td>Indexes: time and rows before and after, write and storage cost</td><td>4</td><td>Shown</td></tr>
+<tr><td>Transactions and their rules; concurrent workers; deadlock reproduced and removed</td><td>5</td><td>Shown</td></tr>
+<tr><td>Partition key justified, cross-partition queries, <code>EXPLAIN</code></td><td>6</td><td>Shown</td></tr>
+<tr><td>Backup schedule, RPO and RTO, point-in-time restore of a mistake</td><td>7</td><td>Shown, but the weekly and daily runs are started by hand</td></tr>
+<tr><td>Health dashboard and alerts</td><td>9</td><td>Shown</td></tr>
+<tr><td>Full DDL and ERD</td><td>2</td><td><code>db/migration/</code>, Figure 2</td></tr>
+<tr><td>Extras: replication, Elasticsearch, Kibana; sharding</td><td style="white-space:nowrap">8, 3, 9; 6</td><td>Three shown; sharding not built</td></tr>
+</table>
+</body>
+</html>

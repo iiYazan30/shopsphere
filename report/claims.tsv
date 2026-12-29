@@ -1,0 +1,137 @@
+# Every number in report.html, and where it comes from. build.mjs fails if a number has no line here,
+# or if the third column is not in the file. shown <TAB> file <TAB> exact text in that file
+# '-' instead of a file: not a measurement; the third column says what it is.
+10636415 2026 102 08	-	course number, year, course code and group
+02 03 05 06 07 08 10 11 12 13 15 16 17 18 19 20	-	evidence folder numbers
+21 4.2 8.4 01 04 09	-	versions and objective names (T01 to T09)
+200	evidence/02-load/verify.txt	| stores | 200 |
+71,932,236 71932236	PLAN.md	71,932,236
+60,001	evidence/02-load/verify.txt	| products | 60001 |
+14,395,922	evidence/02-load/verify.txt	| order_items | 14395922 |
+44	evidence/02-load/verify.txt	| events | 43999992 |
+719,310 11.99	evidence/02-load/verify.txt	| 1 | 719310 | 11.99 |
+105 15	db/README.md	105 days is exactly 15 weeks
+16	README.md	16 GB of RAM
+3	evidence/02-load/verify.txt	| 8.4.13 | 3072 |
+22	db/migration/V22__search_changes.sql	CREATE TABLE search_changes
+19	evidence/05-schema/test-migrations.txt	Successfully applied 19 migrations
+13	evidence/17-backup/restore-demo.txt	the transactions and all 13 tables are identical
+5	evidence/03-before/workload.txt	1442 statements in 320s = 5 statements/s
+576	evidence/06-indexes/workload/workload.txt	= 576 statements/s
+320 100	evidence/11-checkout/oversell-demo.txt	320 customers with one piece each in the cart, 100 pieces in stock
+100 0	evidence/11-checkout/oversell-demo.txt	| 0 | 100 | 100 | 100 | 0 |
+220	evidence/11-checkout/oversell-demo.txt	409: 220 customers
+4.8	evidence/11-checkout/oversell-demo.txt	finished in 4.8 s
+1,200 438 762	evidence/12-deadlocks/experiment.txt	cart order 1200 438 762 762
+1,169 1,536 31	evidence/12-deadlocks/experiment.txt	cart order + retry 1200 1169 1536 31
+1,200 0	evidence/12-deadlocks/experiment.txt	sorted + retry 1200 1200 0 0
+2,298	evidence/12-deadlocks/experiment.txt	went up by 2298
+25 30	evidence/11-checkout/README.md	about 25 to 30 orders a second
+32	evidence/07-partitions/README.md	one partition out of 32
+2026_12 2026 12	evidence/07-partitions/explain.txt	p2026_12
+494	evidence/18-pitr/pitr-demo.txt	RTO, start to repaired 494 s
+12.2	evidence/20-replication/lag.txt	Peak lag: 12.249 s
+2.4	evidence/20-replication/lag.txt	median 2.411 s
+10.7	evidence/20-replication/lag.txt	Recovery after writes stop: 10.692 s
+2,645 40	evidence/20-replication/demo.txt	orders: 2645 in 40 s
+100,000	evidence/20-replication/demo.txt	price change: 100000 products in one transaction
+1,823 42	evidence/20-replication/README.md	1,823 transactions, among them the price mistake and its repair, fetched in 42 s
+42	evidence/20-replication/catch-up.txt	1-3826 after 42 s
+30,023	evidence/16-merchant-admin/README.md	30,023 orders in 30 days
+200 5999983	evidence/08-auth/isolation-demo.txt	/api/merchant/stores/1/orders/5999983 200
+404 5999991	evidence/08-auth/isolation-demo.txt	/api/merchant/stores/2/orders/5999991 404
+404 5999991	evidence/08-auth/isolation-demo.txt	/api/merchant/stores/1/orders/5999991 404
+200	evidence/08-auth/isolation-demo.txt	/api/merchant/stores/2/orders/5999991 200
+403	evidence/08-auth/isolation-demo.txt	/api/merchant/stores 403
+4	evidence/08-auth/broken-on-purpose.txt	admin rule deleted: caught
+34 51	evidence/11-checkout/speed-check.txt	its products, newest first 51 median 34 slowest 51 ms
+3,892 26 437	evidence/11-checkout/speed-check.txt	my orders (3,892 of them), first page first 437 median 26 slowest 437 ms
+21 24	evidence/11-checkout/speed-check.txt	my orders, page 21 of 100 first 26 median 24
+145	evidence/11-checkout/speed-check.txt	checkout with 2 products: 201 0.145262 s
+48	evidence/11-checkout/speed-check.txt	checkout with 2 products: 201 0.048478 s
+46 106	evidence/10-search/search-check.txt	median 46 slowest 106 ms
+371	evidence/10-search/search-check.txt	found after 371 ms
+275 393	evidence/13-merchant/speed-check.txt	dashboard, 30 days first 378 median 275 slowest 393 ms
+853 1,265	evidence/13-merchant/speed-check.txt	dashboard, 90 days first 1265 median 853 slowest 1265 ms
+21	evidence/13-merchant/speed-check.txt	orders, newest first 50 median 21
+1,102	evidence/13-merchant/README.md	1,102 ms
+879.9 44 17.9	evidence/03-before/README.md	879.9 | stopped at 20 s (43 of 44) | 17.9 s | same | 44M
+357.8 3.9 6.0	evidence/03-before/README.md	357.8 | 4,970 ms | 3,912 ms | same | 6.0M
+300.0 16.9 44	evidence/03-before/README.md	300.0 | stopped at 20 s (all) | 16.9 s | 16.0 s | 44M
+300.0 16.8 44	evidence/03-before/README.md	300.0 | stopped at 20 s (all) | 16.8 s | same | 44M
+114.0 1.3 146	evidence/03-before/README.md	114.0 | 1,086 ms | 1,337 ms | 31 ms | 146K
+104.7 2.5 6.0	evidence/03-before/README.md	104.7 | 6,543 ms | 2,507 ms | same | 6.0M
+100.0 268 88	evidence/03-before/README.md	100.0 | stopped at 20 s (all) | 268 s | 341 s | 88M
+83.5 1.0 171	evidence/03-before/README.md	83.5 | 1,326 ms | 1,007 ms | 26 ms | 171K
+81.3 1.0 155	evidence/03-before/README.md	81.3 | 1,213 ms | 982 ms | 25 ms | 155K
+55.3 1.5 186	evidence/03-before/README.md	55.3 | 2,047 ms | 1,489 ms | 39 ms | 186K
+20 78 79	evidence/03-before/README.md	78 of their 79 runs were stopped by the workload's 20-second limit
+001 00500000 2315 3912	evidence/03-before/explain.txt	(actual time=2315..3912 rows=1 loops=1)
+2.07 3418 6	evidence/03-before/explain.txt	(actual time=2.07..3418 rows=6e+6 loops=1)
+0.0412 0.0413	evidence/06-indexes/plans.txt	(actual time=0.0412..0.0413 rows=1 loops=1)
+1,221	evidence/06-indexes/reads.tsv	order_by_number - before 3 1220.76 6000000
+0.4	evidence/06-indexes/reads.tsv	order_by_number - after 3 0.38 1
+183	evidence/06-indexes/build.tsv	uq_orders_number orders 21 183
+959 719,330	evidence/06-indexes/reads.tsv	recent_orders_store 1 before 3 958.88 719330
+0.8 20	evidence/06-indexes/reads.tsv	recent_orders_store 1 after 3 0.75 20
+189	evidence/06-indexes/build.tsv	idx_orders_store_created_total orders 21 189
+1,285	evidence/06-indexes/reads.tsv	daily_revenue_platform - before 3 1284.65 6000030
+213 315,196	evidence/06-indexes/reads.tsv	daily_revenue_platform - after 3 212.52 315196
+169	evidence/06-indexes/build.tsv	x_orders_created_status_total orders 18 169
+1,252	evidence/06-indexes/reads.tsv	refunds_report - before 3 1251.68 6002852
+63 53,804	evidence/06-indexes/reads.tsv	refunds_report - after 3 63.33 53804
+221	evidence/06-indexes/build.tsv	idx_payments_status_created payments 25 221
+25,044	evidence/06-indexes/reads.tsv	events_for_session - before 1 25043.57 43999998
+0.7 11	evidence/06-indexes/reads.tsv	idx_events_session events_for_session - after 3 0.68 11
+2,260	evidence/06-indexes/build.tsv	idx_events_session events 312 2260
+74,040	evidence/06-indexes/reads.tsv	events_by_type_store 1 before 1 74039.8 43999992
+42 64,674	evidence/06-indexes/reads.tsv	events_by_type_store 1 after 3 42.37 64674
+1,237	evidence/06-indexes/build.tsv	idx_events_store_time_type events 268 1237
+51,717	evidence/06-indexes/reads.tsv	x_events_product_type_session product_view_funnel - before 1 51717.03
+143 84,937	evidence/06-indexes/reads.tsv	x_events_product_type_session product_view_funnel - after 3 142.6 84937
+2,567	evidence/06-indexes/build.tsv	x_events_product_type_session events 386 2567
+6.8 6.1 4.2	evidence/06-indexes/README.md	The seven add 6.8 GB, of which 6.1 GB are on `events`, a 4.2 GB table
+38,649	evidence/06-indexes/inserts.tsv	uq_orders_number orders before 4 517 20000 38649
+23,002	evidence/06-indexes/inserts.tsv	uq_orders_number orders after 3 869 20000 23002
+156,237	evidence/06-indexes/inserts.tsv	idx_events_session events before 5 128 20000 156237
+5,934	evidence/06-indexes/inserts.tsv	idx_events_session events after 4 3370 20000 5934
+261	evidence/06-indexes/inserts.tsv	x_events_product_type_session events after 3 76637 20000 261
+3	evidence/06-indexes/README.md	3 ms to 0.6 ms
+48	evidence/06-indexes/reads.tsv	idx_events_product_type product_view_funnel - after 1 48306.28
+265	evidence/07-partitions/inserts.tsv	events events before 5 75341 20000 265
+13,725	evidence/07-partitions/inserts.tsv	events events settled 5 1457 20000 13725
+5,808	evidence/07-partitions/inserts.tsv	events events settled 1 3444 20000 5808
+28,770	evidence/07-partitions/inserts.tsv	events events settled 2 695 20000 28770
+434	evidence/07-partitions/workload/workload.txt	= 434 statements/s
+599	evidence/07-partitions/workload-dated/workload.txt	= 599 statements/s
+34	evidence/07-partitions/README.md	V18 took 34 minutes
+12	evidence/07-partitions/README.md	store 1 has 12% of the orders
+69	evidence/17-backup/restore-demo.txt	full backup in 69 s: 6083 MB
+6.1	evidence/17-backup/README.md	6.1 GB, from about 21 GB
+28 2	evidence/17-backup/restore-demo.txt	daily backup 1 in 28 s: 2 MB
+298	evidence/17-backup/restore-demo.txt	restored in 298 s
+271 58	evidence/18-pitr/pitr-demo.txt	at most 271 ms behind the server, over 58 moments
+60,001	evidence/18-pitr/pitr-demo.txt	60001 products now cost 0
+22	evidence/18-pitr/pitr-demo.txt	finding the transaction 22 s
+461	evidence/18-pitr/pitr-demo.txt	second server restored 461 s
+11	evidence/18-pitr/pitr-demo.txt	prices back in the shop 11 s
+65	evidence/18-pitr/pitr-demo.txt	all 65 orders the app confirmed are there
+12 53	evidence/18-pitr/pitr-demo.txt	12 before the mistake, 53 after it
+48	evidence/18-pitr/pitr-demo.txt	48 of them have a product at price 0
+45 50 20 18 30	evidence/19-monitoring/README.md	45 and 50 s after opening, in two runs | 20 and 18 s after the `KILL`
+35 20 56	evidence/19-monitoring/README.md	for 35 s | about 20 s after the first lock | 56 s after the last one
+24 16 69	evidence/19-monitoring/README.md	Stopped Redis for 24 s
+16 69	evidence/19-monitoring/README.md	about 16 s after stopping | 69 s after Redis was back
+95	evidence/19-monitoring/README.md	HTTP p95 above 1 s
+3.8	evidence/19-monitoring/README.md	median 3.8 ms of MySQL time per 5 s
+90	-	the 90-day dashboard
+131036	evidence/07-partitions/explain.txt	idx_events_store_time_type | 11 | NULL | 131036 | 100.00 | Using where; Using index; Using temporary
+31	-	32 partitions minus the one that is read
+5 63 5 02 11 2 8625 3 153 48 44 2004 02 ff	evidence/18-pitr/pitr-demo.txt	it holds every transaction before 5ac63c5e-02ff-11f2-8625-3a153a48c44b:2004, and nothing else
+2003	evidence/18-pitr/pitr-demo.txt	now at 5ac63c5e-02ff-11f2-8625-3a153a48c44b:1-2003
+45.61 60001 7	evidence/18-pitr/pitr-demo.txt	all 60001 prices are the saved ones, except product 7, which keeps the merchant's later 45.61
+2003	evidence/20-replication/catch-up.txt	mysql2 starts from 5ac63c5e-02ff-11f2-8625-3a153a48c44b:1-2003
+3826 42	evidence/20-replication/catch-up.txt	caught up with 5ac63c5e-02ff-11f2-8625-3a153a48c44b:1-3826 after 42 s
+1290	evidence/20-replication/README.md	`ERROR 1290 (HY000) ... running with the --super-read-only option so it cannot execute this statement`
+4 3 2	evidence/12-deadlocks/experiment.txt	*** WE ROLL BACK TRANSACTION (2)
+74	evidence/06-indexes/README.md	74 s for `events_by_type_store` is a slow single run (step 3 measured 16.9 s for the same query)
