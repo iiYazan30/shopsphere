@@ -5,7 +5,7 @@ spring:
     # The same .env that Docker Compose reads, so the passwords live in one place.
     import: "optional:file:../.env[.properties],optional:file:.env[.properties]"
   datasource:
-    url: "jdbc:mysql://${DB_HOST:127.0.0.1}:${DB_PORT:3307}/${DB_NAME:shopdb_full}"
+    url: "jdbc:mysql://${DB_HOST:127.0.0.1}:${DB_PORT:3307}/${DB_NAME:shopdb_full}?sessionVariables=innodb_lock_wait_timeout=5"
     username: "${DB_USER:app}"
     password: "${APP_DB_PASSWORD:}"
     hikari:

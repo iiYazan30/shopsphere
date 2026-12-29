@@ -1,0 +1,24 @@
+8 workers, 150 orders each, the same 5 products, half of the carts reversed
+
+                      wanted  placed  deadlocks  lost orders  orders/s     p95 ms
+cart order              1200     438        762          762        63         70
+cart order + retry      1200    1169       1536           31        54        396
+sorted + retry          1200    1200          0            0        67        173
+
+stock left 97193, expected 97193: correct
+MySQL's own counter of deadlocks went up by 2298
+
+The last one, from SHOW ENGINE INNODB STATUS:
+*** (1) TRANSACTION:
+UPDATE products SET stock_qty = stock_qty - 1 WHERE id = 4 AND store_id = 1 AND is_active = 1 AND stock_qty >= 1
+*** (1) HOLDS THE LOCK(S):
+RECORD LOCKS space id 1193 page no 4 n bits 72 index PRIMARY of table `shopdb_test`.`products` trx id 112632 lock_mode X locks rec but not gap
+*** (1) WAITING FOR THIS LOCK TO BE GRANTED:
+RECORD LOCKS space id 1193 page no 4 n bits 72 index PRIMARY of table `shopdb_test`.`products` trx id 112632 lock_mode X locks rec but not gap waiting
+*** (2) TRANSACTION:
+UPDATE products SET stock_qty = stock_qty - 1 WHERE id = 3 AND store_id = 1 AND is_active = 1 AND stock_qty >= 1
+*** (2) HOLDS THE LOCK(S):
+RECORD LOCKS space id 1193 page no 4 n bits 72 index PRIMARY of table `shopdb_test`.`products` trx id 112634 lock_mode X locks rec but not gap
+*** (2) WAITING FOR THIS LOCK TO BE GRANTED:
+RECORD LOCKS space id 1193 page no 4 n bits 72 index PRIMARY of table `shopdb_test`.`products` trx id 112634 lock_mode X locks rec but not gap waiting
+*** WE ROLL BACK TRANSACTION (2)

@@ -17,11 +17,17 @@ import java.util.concurrent.Callable;
 import java.util.concurrent.Executors;
 import java.util.stream.IntStream;
 import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.ResultActions;
+import org.springframework.transaction.PlatformTransactionManager;
+import org.springframework.transaction.support.TransactionTemplate;
 
 /** A business() sells one product at 40 with 10 in stock. Shipping is 4.99. */
 class CheckoutTest extends ApiTest {
+
+    @Autowired
+    private PlatformTransactionManager transactions;
 
     private void addToCart(AppUser user, long product, int quantity) throws Exception {
         mvc.perform(put("/api/cart/items/" + product).with(csrf()).with(as(user))
@@ -159,6 +165,50 @@ class CheckoutTest extends ApiTest {
         addToCart(customer, shop.productId(), 1);
         checkout(customer, key(), "44.99", "card").andExpect(status().isCreated());
         assertThat(count("SELECT COUNT(*) FROM customers WHERE id = ? AND user_id IS NULL", shop.customerId())).isEqualTo(1);
+    }
+
+    /**
+     * Makes a deadlock on purpose: this test holds the second product and asks for the first, while the checkout holds
+     * the first and waits for the second. MySQL cancels the one that changed fewer rows, which is the checkout.
+     */
+    @Test
+    void aCheckoutCancelledByADeadlockIsTriedAgain() throws Exception {
+        Business shop = business();
+        AppUser customer = user(Role.CUSTOMER, null);
+        long second = insert("""
+                INSERT INTO products (tenant_id, store_id, sku, title, category, price, stock_qty, created_at)
+                VALUES (?, ?, 'SKU-2', 'Olive Oil', 'Grocery', 10, 5, NOW())""", shop.tenantId(), shop.storeId());
+        addToCart(customer, shop.productId(), 1);
+        addToCart(customer, second, 1);
+        try (var pool = Executors.newSingleThreadExecutor()) {
+            var answer = new TransactionTemplate(transactions).execute(tx -> {
+                for (int i = 0; i < 50; i++) {
+                    insert("INSERT INTO tenants (name, country_code, created_at) VALUES ('Heavy', 'PS', NOW())");
+                }
+                setStock(second, 4);
+                var checkout = pool.submit(() -> checkout(customer, key(), "54.99", "card").andReturn().getResponse().getStatus());
+                sleep(500); // the checkout now holds the first product and waits for the second
+                setStock(shop.productId(), 8);
+                assertThat(checkout.isDone()).isFalse();
+                return checkout;
+            });
+            assertThat(answer.get()).isEqualTo(201);
+        }
+        assertThat(stock(shop.productId())).isEqualTo(7);
+        assertThat(stock(second)).isEqualTo(3);
+        assertThat(orders(shop)).isEqualTo(1);
+    }
+
+    private void setStock(long product, int stock) {
+        jdbc.sql("UPDATE products SET stock_qty = ? WHERE id = ?").params(stock, product).update();
+    }
+
+    private static void sleep(long milliseconds) {
+        try {
+            Thread.sleep(milliseconds);
+        } catch (InterruptedException e) {
+            throw new IllegalStateException(e);
+        }
     }
 
     @Test

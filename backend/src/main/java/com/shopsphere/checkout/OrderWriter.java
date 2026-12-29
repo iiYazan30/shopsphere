@@ -3,6 +3,7 @@ package com.shopsphere.checkout;
 import com.shopsphere.auth.AppUser;
 import com.shopsphere.cart.CartController;
 import com.shopsphere.cart.CartStorage;
+import com.shopsphere.retry.RetryOnDeadlock;
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.Map;
@@ -43,6 +44,7 @@ class OrderWriter {
      * The stock check and the subtraction are one UPDATE, so there is no moment between them in which another
      * customer can take the same piece. Its row lock is kept until the commit.
      */
+    @RetryOnDeadlock
     @Transactional
     public PlacedOrder place(AppUser user, String key, long customerId, CartStorage.Contents cart,
                              CheckoutController.Details details) {
@@ -142,6 +144,7 @@ class OrderWriter {
     }
 
     /** The user's customer record in this store, made at their first order there. Its own short transaction. */
+    @RetryOnDeadlock
     @Transactional
     public long customerOf(AppUser user, long storeId, String country, String city) {
         Optional<Long> known = customer(user, storeId);
