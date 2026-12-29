@@ -116,15 +116,20 @@ caught all four <a class="e">[08]</a>.</p>
 
 <h3>Speed on the full data</h3>
 <table>
-<tr><th>Request, ten times each</th><th class="n">Median</th><th class="n">Slowest</th><th class="n">Target</th><th class="n">In the browser</th></tr>
-<tr><td>Store 1, its newest products <a class="e">[11]</a></td><td class="n">34 ms</td><td class="n">51 ms</td><td class="n">1 s</td><td class="n"><span class="todo">STEP 22</span></td></tr>
-<tr><td>"My orders" of a customer with 3,892 orders <a class="e">[11]</a></td><td class="n">26 ms</td><td class="n">437 ms</td><td class="n">1 s</td><td class="n"><span class="todo">STEP 22</span></td></tr>
-<tr><td>Checkout with two products (five real orders) <a class="e">[11]</a></td><td class="n">48 ms</td><td class="n">145 ms</td><td class="n">1 s</td><td class="n"><span class="todo">STEP 22</span></td></tr>
-<tr><td>Search, slowest of nine kinds <a class="e">[10]</a></td><td class="n">46 ms</td><td class="n">106 ms</td><td class="n">2 s</td><td class="n"><span class="todo">STEP 22</span></td></tr>
-<tr><td>Dashboard of store 1, 30 days <a class="e">[13]</a></td><td class="n">275 ms</td><td class="n">393 ms</td><td class="n">2 s</td><td class="n"><span class="todo">STEP 22</span></td></tr>
-<tr><td>Dashboard of store 1, 90 days <a class="e">[13]</a></td><td class="n">853 ms</td><td class="n">1,265 ms</td><td class="n">2 s</td><td class="n"><span class="todo">STEP 22</span></td></tr>
+<tr><th>Request, ten times each</th><th class="n">API median</th><th class="n">API slowest</th><th class="n">Target</th><th class="n">Browser slowest <a class="e">[22]</a></th></tr>
+<tr><td>Store 1, its newest products <a class="e">[11]</a></td><td class="n">34 ms</td><td class="n">51 ms</td><td class="n">1 s</td><td class="n">442 ms</td></tr>
+<tr><td>"My orders" of a customer with 3,892 orders <a class="e">[11]</a></td><td class="n">26 ms</td><td class="n">437 ms</td><td class="n">1 s</td><td class="n">281 ms</td></tr>
+<tr><td>Checkout with two products (five real orders) <a class="e">[11]</a></td><td class="n">48 ms</td><td class="n">145 ms</td><td class="n">1 s</td><td class="n">176 ms</td></tr>
+<tr><td>Search, slowest of nine kinds <a class="e">[10]</a></td><td class="n">46 ms</td><td class="n">106 ms</td><td class="n">2 s</td><td class="n">340 ms</td></tr>
+<tr><td>Dashboard of store 1, 30 days <a class="e">[13]</a></td><td class="n">275 ms</td><td class="n">393 ms</td><td class="n">2 s</td><td class="n">684 ms</td></tr>
+<tr><td>Dashboard of store 1, 90 days <a class="e">[13]</a></td><td class="n">853 ms</td><td class="n">1,265 ms</td><td class="n">2 s</td><td class="n">not measured</td></tr>
 </table>
-<p>These are the times of the API. A long list continues from the last row seen instead of using <code>OFFSET</code>, so page 21 of the customer's orders (24 ms) costs the same as
+<p>The API columns time the server alone. The browser column is what a user waits for: from the click or the address until the page is complete, with its picture. It is the slowest of five
+openings with an empty cache, five warm ones, and the first after restarting all servers; for checkout it is pressing "Place order", three times and once after the restart.
+All 31 pages and actions we timed met their target. The browser and the servers share one PC.</p>
+<p><b>An extra check, beyond the plan's targets:</b> a phone width with the processor slowed four times. There the slowest first openings (home, store, products) take 1.0 to 1.4 s, so over 1 s,
+mostly because the browser is starting the application. Opened again, they take 0.4 to 0.8 s <a class="e">[22]</a>.</p>
+<p>A long list continues from the last row seen instead of using <code>OFFSET</code>, so page 21 of the customer's orders (24 ms) costs the same as
 page 1. <b>Search</b> uses Elasticsearch to find products and MySQL to give their price and stock, so a price is never old. Triggers write each change into a queue in the
 same transaction, and a worker sends it on. A renamed product was found after 371 ms. With Elasticsearch stopped, the shop kept working and the
 change was sent when it came back <a class="e">[10]</a>.</p>
@@ -268,7 +273,7 @@ the first server is at    5ac63c5e-02ff-11f2-8625-3a153a48c44b:1-3826
 caught up with            5ac63c5e-02ff-11f2-8625-3a153a48c44b:1-3826 after 42 s
 write on the replica      ERROR 1290 (HY000) ... running with the --super-read-only option</pre>
 <figure>{{lag}}
-<figcaption>Figure 6. How far the replica was behind, by seconds since the first sample, while four customers ordered without a pause (2,645 orders in 40 s) and one transaction changed 100,000 prices. Peak 12.2 s, median 2.4 s, and caught up 10.7 s after the last write. <a class="e">[20]</a></figcaption></figure>
+<figcaption>Figure 6. How far the replica was behind, by seconds since the first sample, while four customers ordered without a pause (2,645 orders in 40 s, in a throwaway copy of the schema) and one transaction changed 100,000 prices. Peak 12.2 s, median 2.4 s, and caught up 10.7 s after the last write. <a class="e">[20]</a></figcaption></figure>
 <p>The big transaction makes the peak: the replica receives it only after the commit and has to do the same work again, while the orders behind it wait.
 <b>This is why the shop still reads only from the first server.</b> With reads from the replica, a customer could place an order and not find it for up to 12 s.</p>
 <p class="limit"><b>Limits.</b> Nothing takes over by itself if the first server fails. Replication is asynchronous, so the last seconds could be missing. Both servers are on one PC and one disk.</p>
@@ -288,7 +293,7 @@ every 10 seconds. We caused each problem for real <a class="e">[19]</a>:</p>
 <p>Watching costs MySQL a median of 3.8 ms of work every 5 seconds. The alerts appear on the board only, because email needs a paid Kibana licence. If the program stops, the alerts clear, because there is no data.</p>
 
 <h2>10. Limits, how to repeat, and contribution</h2>
-<p><b>In general:</b> one PC, one disk, a simulated payment, and one measured run for most tests. Times change from run to run, so read them as sizes. Our tests added orders to the full database, so its row counts today are slightly higher than the loaded ones above.</p>
+<p><b>In general:</b> one PC, one disk, a simulated payment, and one measured run for most tests. Times change from run to run, so read them as sizes. Our tests added 122 orders to the full database, 118 of them in store 1 and 4 in store 3 <a class="e">[22]</a>. The totals above are the loaded ones; counts taken in later steps can include some test orders.</p>
 <h3>Commands that repeat the results</h3>
 <table>
 <tr><th>Result</th><th>Command, from the repository root</th></tr>
@@ -310,7 +315,7 @@ every 10 seconds. We caused each problem for real <a class="e">[19]</a>:</p>
 <table>
 <tr><th>The brief asks for</th><th>Section</th><th>State</th></tr>
 <tr><td>Shopper and merchant flows; tenant isolation with a failed attempt</td><td>3</td><td>Shown</td></tr>
-<tr><td>Store pages and checkout under 1 s, search and dashboards under 2 s</td><td>3</td><td>Shown for the API; browser times <span class="todo">STEP 22</span></td></tr>
+<tr><td>Store pages and checkout under 1 s, search and dashboards under 2 s</td><td>3</td><td>Shown, for the API and in the browser</td></tr>
 <tr><td>Ten slowest queries from <code>performance_schema</code>, <code>EXPLAIN ANALYZE</code>, root causes</td><td>4</td><td>Shown</td></tr>
 <tr><td>Indexes: time and rows before and after, write and storage cost</td><td>4</td><td>Shown</td></tr>
 <tr><td>Transactions and their rules; concurrent workers; deadlock reproduced and removed</td><td>5</td><td>Shown</td></tr>

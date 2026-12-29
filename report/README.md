@@ -14,7 +14,6 @@ passes 10 pages. It checks that the number exists in the source; whether the sen
 ## Still to fill (yellow in the PDF)
 
 - Names and student numbers; the contribution table; the sentence on how the group used AI.
-- Six browser times from step 22, in section 3, and the matching row of the last table.
 
 ## Where the evidence is missing or disagrees
 
@@ -27,4 +26,5 @@ passes 10 pages. It checks that the number exists in the source; whether the sen
 | `evidence/13-merchant/workload-dated/workload.txt` prints "7,408,986 orders" | Not used: the program prints the highest id, not a count. The table was loaded with 6,000,000 |
 | `test-migrations.txt` covers V1 to V19; V20 to V22 came later | Says "the first 19" |
 | The size of the database now (about 22 GB) and the alert times of the two tests done by hand have no raw output | The size is left out; the times come from the step 19 README |
+| Step 22 timed the dashboard in the browser for 30 days only | The 90-day row says "not measured"; its API time is given |
 | Sharding is not built; the replica has no automatic failover | Both are stated |

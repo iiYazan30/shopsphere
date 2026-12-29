@@ -2,7 +2,7 @@
 # or if the third column is not in the file. shown <TAB> file <TAB> exact text in that file
 # '-' instead of a file: not a measurement; the third column says what it is.
 10636415 2026 102 08	-	course number, year, course code and group
-02 03 05 06 07 08 10 11 12 13 15 16 17 18 19 20	-	evidence folder numbers
+02 03 05 06 07 08 10 11 12 13 15 16 17 18 19 20 22	-	evidence folder numbers
 21 4.2 8.4 01 04 09	-	versions and objective names (T01 to T09)
 200	evidence/02-load/verify.txt	| stores | 200 |
 71,932,236 71932236	PLAN.md	71,932,236
@@ -135,3 +135,12 @@
 1290	evidence/20-replication/README.md	`ERROR 1290 (HY000) ... running with the --super-read-only option so it cannot execute this statement`
 4 3 2	evidence/12-deadlocks/experiment.txt	*** WE ROLL BACK TRANSACTION (2)
 74	evidence/06-indexes/README.md	74 s for `events_by_type_store` is a slow single run (step 3 measured 16.9 s for the same query)
+442	evidence/22-speed/README.md	| Store 1 | 1000 | 206 | 304 | 240 | 442 | 303 | met |
+281	evidence/22-speed/README.md	| My orders | 1000 | 217 | 281 | 174 | 141 | 279 | met |
+176	evidence/22-speed/README.md	| Place order | 1000 | – | – | 211 | 142 | 176 | met |
+340	evidence/22-speed/README.md	| Search one word | 2000 | 224 | 340 | 140 | 152 | 258 | met |
+684	evidence/22-speed/README.md	| Merchant overview | 2000 | 511 | 619 | 620 | 434 | 684 | met |
+122 118 4	evidence/22-speed/README.md	**122**, worth 7,922.23 in the stores' currencies: 118 in store 1 and 4 in store 3
+1.0 1.4	evidence/22-speed/README.md	on such a phone the slowest first openings take 1.0 to 1.4 s (Home, store, products)
+0.4 0.8	evidence/22-speed/README.md	Opened again, they take 0.4 to 0.8 s
+31	evidence/22-speed/README.md	**Result: both speed targets are met by every page and action, also right after a restart of all servers.
