@@ -81,7 +81,7 @@ Each step adds one thing, passes its check, and gets its own commit before the n
 | 21 | Sharding on smaller data, two servers (bonus, optional) | One store's query goes to one server, a platform report to both | Claude | Not started. First to drop if time is short, then 20 |
 | | **Phase 6: delivery** | | | |
 | 22 | Speed and clean-up round on the full data | Both speed targets met in the browser's Network panel | Claude, Codex | Done, commit "Step 22", [evidence](evidence/22-speed/README.md) |
-| 23 | README, report, contribution table, video script | Runs on a clean machine from the README; everything in the video repeats live | Both | Report drafted and README written. Open: contribution table, video, and a run on a clean machine |
+| 23 | README, report, contribution table, video script | Runs on a clean machine from the README; everything in the video repeats live | Both | Report drafted and README written. README run from a fresh clone, [evidence](evidence/23-clean-start/README.md). Open: contribution table, video |
 
 Codex writes and Claude reviews, corrects and tests every Codex step.
 
@@ -235,8 +235,8 @@ deliverable. Source: [Codex best practices](https://learn.chatgpt.com/docs/learn
   Free space moved between 6.5 and 24 GB on the evening of 29 December. Check it before Friday, 1 January 2027, 21:00.
 - **Test data in `shopdb_full`:** 122 test orders, 118 in store 1 and 4 in store 3, counted after step 22 ([how](evidence/22-speed/README.md)).
   Every run of a checkout check adds more, so count again before quoting row totals in the video.
-- **Clean machine:** the README's data load, migrations and first start have not been run from a fresh clone. The clone
-  itself, the password step, `npm install`, the frontend tests and both builds have.
+- **Clean start:** the README was followed from a fresh clone with 1% of the data, up to an order in the browser
+  ([evidence](evidence/23-clean-start/README.md)). It has not been tried on another computer.
 - **Partitions** exist until June 2027. Add the next month before then ([how](db/README.md)).
-- **No Git remote** yet, and the submission needs a repository. On 29 December the tracked files and the whole history
-  of `main` held no password, token or file above 1.8 MB. Commits carry the author's email address.
+- **Git remote:** `main` is on the private repository [iiYazan30/shopsphere](https://github.com/iiYazan30/shopsphere). Scan
+  new commits for secrets before each push. Commits carry the author's email address, so keep it private.

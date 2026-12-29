@@ -1,0 +1,52 @@
+== every migration, on an empty database
+Successfully validated 22 migrations (execution time 00:00.078s)
+Migrating schema `shopdb_test` to version "1 - course tables"
+Migrating schema `shopdb_test` to version "2 - users"
+Migrating schema `shopdb_test` to version "3 - link customers to users"
+Migrating schema `shopdb_test` to version "4 - store status"
+Migrating schema `shopdb_test` to version "5 - product checks"
+Migrating schema `shopdb_test` to version "6 - audit log"
+Migrating schema `shopdb_test` to version "7 - order items store id"
+Migrating schema `shopdb_test` to version "8 - order items store id required"
+Migrating schema `shopdb_test` to version "9 - index orders number"
+Migrating schema `shopdb_test` to version "10 - index orders store created"
+Migrating schema `shopdb_test` to version "11 - index payments status created"
+Migrating schema `shopdb_test` to version "12 - index events session"
+Migrating schema `shopdb_test` to version "13 - index events store time"
+Migrating schema `shopdb_test` to version "14 - index events product type"
+Migrating schema `shopdb_test` to version "15 - index orders created"
+Migrating schema `shopdb_test` to version "16 - use the new indexes"
+Migrating schema `shopdb_test` to version "17 - cover product views"
+Migrating schema `shopdb_test` to version "18 - partition events by month"
+Migrating schema `shopdb_test` to version "19 - compact event indexes"
+Migrating schema `shopdb_test` to version "20 - checkout requests"
+Migrating schema `shopdb_test` to version "21 - orders index for merchant pages"
+Migrating schema `shopdb_test` to version "22 - search changes"
+Successfully applied 22 migrations to schema `shopdb_test`, now at version v22 (execution time 00:08.578s)
+== same schema as shopdb_full
+PASS  205 columns, indexes, constraints and triggers are identical
+PASS  next month can be added to events  ->  added p2027_07 (up to 2027-08-01)
+== the application account does its job
+PASS  price change is recorded with who did it  ->  1	merchant	products	100.00	120.00
+PASS  checkout's stock change is not repeated in the log  ->  stock 4, log rows 1
+PASS  merchant's stock change is recorded  ->  2
+PASS  search hears about: new product, new price; not about plain sales  ->  2
+PASS  search hears about selling out and coming back  ->  4
+PASS  search hears about a suspended store  ->  1	NULL
+PASS  a change that is rolled back is not sent  ->  5
+PASS  order status change is recorded  ->  pending	paid
+== and nothing more
+PASS  app: stock below zero  ->  ERROR 3819 (HY000) at line 1: Check constraint 'ck_products_stock_not_negative' is violated.
+PASS  app: merchant without a business  ->  ERROR 3819 (HY000) at line 1: Check constraint 'ck_users_merchant_has_tenant' is violated.
+PASS  app: order item without its store  ->  ERROR 1364 (HY000) at line 1: Field 'store_id' doesn't have a default value
+PASS  app: DROP TABLE  ->  ERROR 1142 (42000) at line 1: DROP command denied to user 'app'@'127.0.0.1' for table 'products'
+PASS  app: ALTER TABLE  ->  ERROR 1142 (42000) at line 1: ALTER command denied to user 'app'@'127.0.0.1' for table 'products'
+PASS  app: DELETE  ->  ERROR 1142 (42000) at line 1: DELETE command denied to user 'app'@'127.0.0.1' for table 'orders'
+PASS  app: rewriting the audit log  ->  ERROR 1142 (42000) at line 1: UPDATE command denied to user 'app'@'127.0.0.1' for table 'audit_log'
+PASS  app: CREATE USER  ->  ERROR 1227 (42000) at line 1: Access denied; you need (at least one of) the CREATE USER privilege(s) for this 
+PASS  app: DROP TABLE in shopdb_full  ->  ERROR 1142 (42000) at line 1: DROP command denied to user 'app'@'127.0.0.1' for table 'no_such_table'
+PASS  report: reads orders  ->  1
+PASS  report: customer emails  ->  ERROR 1143 (42000) at line 1: SELECT command denied to user 'shop_report'@'127.0.0.1' for column 'email' in ta
+PASS  report: users  ->  ERROR 1142 (42000) at line 1: SELECT command denied to user 'shop_report'@'127.0.0.1' for table 'users'
+PASS  report: UPDATE  ->  ERROR 1142 (42000) at line 1: UPDATE command denied to user 'shop_report'@'127.0.0.1' for table 'orders'
+== all passed
