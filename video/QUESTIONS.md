@@ -18,6 +18,9 @@ first, then read the other two.
 5. **Did partitioning make anything worse?** Yes. A lookup without a date opens all 32 partitions, and the workload fell from 576 to 434
    statements a second. We added a date to that one query and got 599. ([07-partitions](../evidence/07-partitions/README.md))
 
+6. **Why do you connect DBeaver as root?** The slowest queries come from `performance_schema`, and no other account here may read that table. The session is read-only, and MySQL
+   refuses every change in it. The website never uses root: its account `app` cannot drop a table or delete an order.
+
 ## Speaker 2: application and transactions
 
 1. **How do you make sure a merchant sees only their store?** One class, `StoreAccess`, runs before every merchant address and

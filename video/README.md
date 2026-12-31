@@ -1,6 +1,6 @@
 # Video script
 
-Group 08, ShopSphere. **14:25 planned, 15:00 allowed.** Written from the final brief and the files in `evidence/`.
+Group 08, ShopSphere. **14:35 planned, 15:00 allowed.** Written from the final brief and the files in `evidence/`.
 Updated on 31 December 2026 for the shop wall design. Not recorded or fully rehearsed yet; what was tried is [below](#what-was-tried).
 
 | File | Use |
@@ -8,7 +8,7 @@ Updated on 31 December 2026 for the shop wall design. Not recorded or fully rehe
 | [SCRIPT.md](SCRIPT.md) | The 15 scenes: what to do, what to say, what must appear |
 | [CHECKLIST.md](CHECKLIST.md) | What to start, stop and reset. Keep it open while recording |
 | [QUESTIONS.md](QUESTIONS.md) | Likely questions for each speaker, with answers |
-| `counts.sql`, `before-after.sql` | Used in scenes 1 and 8. They only read |
+| [dbeaver/](dbeaver/README.md) | Setup guide in Arabic, and the SQL files of each speaker for DBeaver |
 
 ## Who speaks when
 
@@ -16,11 +16,11 @@ The speakers are numbered because the parts are not assigned yet. The brief says
 
 | Speaker | Subject | Scenes | Time |
 |---|---|---|--:|
-| 1 | Database design and speed | 1, 5, 6, 7, 8, 9 | 5:00 |
-| 2 | Application and transactions | 2, 3, 4, 10 | 4:50 |
-| 3 | Operations | 11, 12, 13, 14, 15 | 4:35 |
+| 1 | Database design and speed | 1, 6, 7, 8, 9 | 4:40 |
+| 2 | Application and transactions | 2, 3, 4, 5, 10 | 5:10 |
+| 3 | Operations | 11, 12, 13, 14, 15 | 4:45 |
 
-Scenes 1 to 5 are the brief's Part 1 (4:35, "about 5 min"). Scenes 6 to 15 are its Part 2 (9:50, "about 10 min").
+Scenes 1 to 5 are the brief's Part 1 (4:35, "about 5 min"). Scenes 6 to 15 are its Part 2 (10:00, "about 10 min").
 
 ## What the brief grades, and where it is
 
@@ -30,10 +30,10 @@ Scenes 1 to 5 are the brief's Part 1 (4:35, "about 5 min"). Scenes 6 to 15 are i
 | Flows: browse, search, cart, checkout, order history | 15 | 2 |
 | Flows: merchant sign-in, products and stock, dashboard | (same 15) | 3 |
 | Tenant isolation with a failed attempt | (same 15) | 4 |
-| Polish and speed on the full data | 15 | 1 (row counts), 2 and 3 (Network panel), 5 |
+| Polish and speed on the full data | 15 | 1 (row counts), 2 and 3 (Network panel) |
 | T01 ten slowest queries, plans, root causes | 10 | 7 |
 | T02 before, after, rows examined, write and storage cost | (same 10) | 8 |
-| T04 transactions and their rules | 10 | 10 |
+| T04 transactions and their rules | 10 | 5, 10 |
 | T05 concurrent workers; deadlock reproduced and removed | (same 10) | 10 |
 | T06 partition key, `EXPLAIN`, cross-partition queries | 6 | 9 |
 | T07 schedule, RPO and RTO, point-in-time restore | 8 | 11, 12 |
@@ -52,6 +52,8 @@ Scenes 1 to 5 are the brief's Part 1 (4:35, "about 5 min"). Scenes 6 to 15 are i
 - **All ten `EXPLAIN ANALYZE` plans** do not fit in the time. Scene 7 shows the saved file and names the causes.
 - **Two of the three alerts** (slow requests, server errors) are only mentioned. Only the long transaction has a script.
 - **A missed and a failed backup** are shown as lines in the history, from our test. Repeating them live takes about 8 minutes.
+- **`backend/speed-check.sh`**, which times every shopping request, made room for scene 5. Keep it for the live check: 20 seconds.
+- **A deadlock by hand** in two DBeaver windows is ready for the live check, but not in the video.
 - The admin page, registration, cancelling an order and the phone layout work, but there is no time for them.
 
 ## What was tried
@@ -60,12 +62,19 @@ Scenes 1 to 5 are the brief's Part 1 (4:35, "about 5 min"). Scenes 6 to 15 are i
 
 | Scene | Tried | Not tried |
 |---|---|---|
-| 1 | The row count | |
+| 1, 6, 8, 9 | Every statement of `1-database.sql` | |
 | 2 | Every click, and one real order (7409107) | |
 | 3 | Signing in, the overview, opening the product | Saving the title and stock, and the search after it: they change data |
 | 4 | The console line: 404 | `isolation-demo.sh` since the new design; it does not use the pages |
-| 8 | All four plans | |
-| 5 to 7, 9 to 15 | Nothing new: the design did not change them | Rehearse them all |
+| 5 | Both statements, on that order and on older edits | Seeing your own edits of scene 3 |
+| 7 | The ranking, with one query in it | With the one-minute workload: it adds events and removes them |
+| 10 | `oversell-keep.sh` (45 s), its result, and the deadlock by hand | `db/deadlocks/run.sh` again |
+| 12 | The statement now: 0 free products | During the mistake. 60000 follows from the saved run |
+| 13 | Every statement, on the caught-up replica | `replication/demo.sh` again |
+| 11, 14, 15 | | Rehearse them |
+
+**DBeaver itself is not tried:** it is not installed on this PC. The SQL ran through the `mysql` client on the same servers. The menus in the
+[guide](dbeaver/README.md) come from DBeaver's documentation.
 
 After the header changed to "All products" and "All stores", the clicks of scene 2 up to the filters, My orders, and the merchant's
 sign-in and product page were tried again on the running site, without an order.
