@@ -68,7 +68,7 @@ function AddControl({ product, withQuantity }: { product: Product; withQuantity:
           value={quantity} disabled={sending} onChange={event => setQuantity(event.target.value)} />
       </div>}
       <button ref={button} className="button" type="submit" aria-label={`Add to cart: ${product.title}`}
-        disabled={sending || status === 'loading'}>Add to cart</button>
+        disabled={sending || status === 'loading'}>{withQuantity ? 'Add to cart' : <span className="add-plus" aria-hidden="true" />}</button>
       <p className="add-feedback" aria-live="polite">{message}{error && <span className="problem">{error}</span>}</p>
     </form>
   )

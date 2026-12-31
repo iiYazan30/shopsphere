@@ -67,7 +67,7 @@ export function MerchantOverview() {
         {data && (data.topProducts.length ? <ul className="dashboard-list">
           {data.topProducts.map(product => <li key={product.productId}>
             <div className="order-line-product">
-              <ProductThumb id={product.productId} title={product.title} category={product.category} />
+              <ProductThumb id={product.productId} title={product.title} />
               <Link to={`${base}/products/${product.productId}`}>{product.title}</Link>
             </div>
             <span className="number">{money(product.revenue, data.currency)}</span>
@@ -82,7 +82,7 @@ export function MerchantOverview() {
         {!!low.data?.items.length && <ul className="dashboard-list">
           {low.data.items.slice(0, 5).map(product => <li key={product.id}>
             <div className="order-line-product">
-              <ProductThumb id={product.id} title={product.title} category={product.category} />
+              <ProductThumb id={product.id} title={product.title} />
               <Link to={`${base}/products/${product.id}`}>{product.title}</Link>
             </div>
             <span className="number">{product.stockQty} left</span>

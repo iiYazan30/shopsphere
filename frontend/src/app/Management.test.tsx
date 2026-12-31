@@ -3,7 +3,6 @@ import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testi
 import { MemoryRouter, useLocation, useNavigationType } from 'react-router'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { AppRoutes } from './AppRoutes'
-import { salesUnit } from '../features/merchant/SalesChart'
 
 const storesApi = '/api/merchant/stores'
 const storeApi = `${storesApi}/1`
@@ -101,8 +100,8 @@ it('replaces the merchant index with the first store overview and uses the defau
   const location = screen.getByLabelText('Location')
   expect(location.textContent).toBe('/merchant/1')
   expect(location.dataset.navigation).toBe('REPLACE')
-  expect(fetchMock).toHaveBeenCalledWith('/api/merchant/stores/1/dashboard', expect.anything())
-  expect(fetchMock).toHaveBeenCalledWith('/api/merchant/stores/1/products?lowStock=true&limit=5', expect.anything())
+  await waitFor(() => expect(fetchMock).toHaveBeenCalledWith('/api/merchant/stores/1/dashboard', expect.anything()))
+  await waitFor(() => expect(fetchMock).toHaveBeenCalledWith('/api/merchant/stores/1/products?lowStock=true&limit=5', expect.anything()))
   expect(screen.getByRole('link', { name: 'View low stock products' }).getAttribute('href')).toBe('/merchant/1/products?lowStock=true')
   expect(screen.getByRole('link', { name: 'Open another store' }).getAttribute('href')).toBe('/merchant/new')
 })
@@ -135,8 +134,7 @@ it.each(['/merchant', '/merchant/new'])('opens a store from %s and navigates to 
   }))
 })
 
-it('chooses the smallest round unit that fits and labels chart days for pointer and keyboard use', async () => {
-  expect([600, 601, 1020, 1600, 3100, 0.6].map(peak => salesUnit([peak]))).toEqual([20, 20, 50, 100, 200, 0.02])
+it('draws the tallest bar at full height and labels chart days for pointer and keyboard use', async () => {
   mockApi()
   open('/merchant/1')
   const chart = await screen.findByRole('group', { name: 'Daily sales' })
@@ -144,8 +142,8 @@ it('chooses the smallest round unit that fits and labels chart days for pointer 
   expect([...chart.querySelectorAll('[tabindex="0"]')]).toEqual([thursday])
   expect(friday.getAttribute('aria-label')).toMatch(/Dec 4, 2026:.*1,020\.000/)
   expect(saturday.getAttribute('aria-label')).toMatch(/Dec 5, 2026:.*51\.250/)
-  expect(friday.querySelector('path')?.getAttribute('fill')).toBe('url(#st-rose)')
-  expect(thursday.querySelector('path')?.getAttribute('fill')).toBe('url(#st-linen)')
+  expect(friday.querySelector('.sales-bar.is-weekend')?.getAttribute('height')).toBe('31')
+  expect(thursday.querySelector('.sales-bar.is-weekend')).toBeNull()
   act(() => (thursday as unknown as SVGGElement).focus())
   fireEvent.keyDown(thursday, { key: 'ArrowRight' })
   expect(document.activeElement).toBe(friday)
@@ -155,7 +153,7 @@ it('chooses the smallest round unit that fits and labels chart days for pointer 
   expect(document.activeElement).toBe(thursday)
   fireEvent.mouseEnter(saturday)
   expect(screen.getByText(/Dec 5, 2026:.*51\.250/)).toBeTruthy()
-  expect(screen.getByText(/Each stitch is .*50$/)).toBeTruthy()
+  expect(screen.getByText(/Tallest bar: .*1,020\.000$/)).toBeTruthy()
   expect(screen.getByText('Days are in UTC.')).toBeTruthy()
 })
 

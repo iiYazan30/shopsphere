@@ -7,7 +7,10 @@ import com.shopsphere.catalog.CatalogProducts.Product;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import org.springframework.http.HttpStatus;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -23,6 +26,8 @@ class CatalogController {
 
     record Category(String name, long products) {}
     record Store(long id, String name, String slug, String currency) {}
+    record NewProduct(long id, String title, String category) {}
+    record StoreCard(long id, String name, String slug, String currency, List<NewProduct> newest) {}
     record StoreDetail(long id, String name, String slug, String currency, long products) {}
     record ProductDetail(long id, String title, String category, BigDecimal price, String currency, int stockQty,
                          long storeId, String storeName, String storeSlug, String sku) {}
@@ -78,13 +83,36 @@ class CatalogController {
     }
 
     @GetMapping("/stores")
-    List<Store> stores(@RequestParam(defaultValue = "0") @Min(0) long after,
-                       @RequestParam(defaultValue = "24") @Min(1) @Max(100) int limit) {
-        return jdbc.sql("""
+    List<StoreCard> stores(@RequestParam(defaultValue = "0") @Min(0) long after,
+                           @RequestParam(defaultValue = "24") @Min(1) @Max(100) int limit) {
+        List<Store> stores = jdbc.sql("""
                         SELECT id, name, slug, currency FROM stores
                         WHERE status = 'active' AND id > :after ORDER BY id LIMIT :limit
                         """)
                 .param("after", after).param("limit", limit).query(Store.class).list();
+        Map<Long, List<NewProduct>> newest = newestByStore(stores.stream().map(Store::id).toList());
+        return stores.stream().map(store -> new StoreCard(store.id(), store.name(), store.slug(), store.currency(),
+                newest.getOrDefault(store.id(), List.of()))).toList();
+    }
+
+    /** The three newest products of each store, for its shelf in the store list. */
+    private Map<Long, List<NewProduct>> newestByStore(List<Long> storeIds) {
+        Map<Long, List<NewProduct>> newest = new HashMap<>();
+        if (!storeIds.isEmpty()) {
+            jdbc.sql("""
+                            SELECT s.id AS store_id, p.id, p.title, p.category
+                            FROM stores s JOIN LATERAL (
+                                SELECT id, title, category FROM products
+                                WHERE store_id = s.id AND is_active = 1 ORDER BY id DESC LIMIT 3) p
+                            WHERE s.id IN (:ids) ORDER BY s.id, p.id DESC
+                            """)
+                    .param("ids", storeIds)
+                    .query(row -> {
+                        newest.computeIfAbsent(row.getLong("store_id"), id -> new ArrayList<>())
+                                .add(new NewProduct(row.getLong("id"), row.getString("title"), row.getString("category")));
+                    });
+        }
+        return newest;
     }
 
     @GetMapping("/stores/{slug}")

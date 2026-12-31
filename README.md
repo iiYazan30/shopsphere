@@ -117,6 +117,23 @@ Run one at a time: the first two create and drop the same database, `shopdb_test
 **Full DDL:** [`db/migration/`](db/migration), in order from V1 (the course's tables) to the newest.
 **Plan and decisions, with reasons:** [PLAN.md](PLAN.md).
 
+## Pictures
+
+**Product photos** come from the [Amazon Berkeley Objects (ABO) dataset](https://amazon-berkeley-objects.s3.amazonaws.com/index.html),
+licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+- Credit for the data, including all images: Amazon.com.
+- Credit for building the dataset: Matthieu Guillaumin, Thomas Dideriksen, Kenan Deng, Himanshu Arora, Arnab Dhua,
+  Xi (Brian) Zhang, Tomas Yago-Vicente (Amazon.com), Jasmine Collins, Shubham Goel, Jitendra Malik (UC Berkeley).
+- Changes made: photos were cropped, centred on white, resized and converted to WebP. On some, a small brand mark was
+  painted out or the picture was cropped to one object. [`manifest.json`](frontend/src/photos/manifest.json) lists the
+  changes and the source item of each photo.
+- Amazon.com and UC Berkeley do not endorse this project. A photo shows the type of product, not the exact item.
+- Paper: Collins et al., "ABO: Dataset and Benchmarks for Real-World 3D Object Understanding", CVPR 2022.
+
+**Computer-generated:** the shop wall, and 83 of the 346 product pictures, marked `"generated": true` in the same file
+([which types, and how](frontend/src/photos/README.md)).
+
 ## When something is in the way
 
 - **Ports:** MySQL 3307, Redis 6380, Elasticsearch 9200, Kibana 5601, second MySQL 3308, API 8081, pages 5173. All but

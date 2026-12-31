@@ -20,6 +20,11 @@ export interface Store {
   currency: string
 }
 
+export interface StoreCard extends Store {
+  /** Missing when the backend is older than the pages. */
+  newest?: { id: number; title: string; category: string }[]
+}
+
 export interface StoreDetail extends Store {
   products: number
 }

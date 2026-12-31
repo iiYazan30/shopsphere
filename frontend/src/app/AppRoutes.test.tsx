@@ -91,7 +91,7 @@ it('shows twelve shelf links without loading the catalog', async () => {
   expect(screen.getByRole('link', { name: 'All products' }).getAttribute('href')).toBe('/products')
   expect(screen.getByRole('searchbox', { name: 'Search products' })).toBeTruthy()
   expect(screen.getByRole('link', { name: 'Cart (0)' }).getAttribute('href')).toBe('/cart')
-  expect(document.querySelectorAll('svg > defs')).toHaveLength(1)
+  expect(screen.getByRole('link', { name: 'CC BY 4.0' })).toBeTruthy()
 })
 
 it('matches categories first, then item prefixes and individual words', () => {
@@ -293,14 +293,13 @@ it('shows merchant registration field errors and focuses the first invalid field
   expect(JSON.parse(String(registration?.body))).toMatchObject({ countryCode: 'PS', businessName: 'Olive Market' })
 })
 
-it('requests categories and products while the store is still loading', async () => {
+it('requests the products while the store is still loading', async () => {
   let finishStore!: (response: Response) => void
   const pending = new Promise<Response>(resolve => { finishStore = resolve })
   const fetchMock = mockApi(url => url.pathname === `/api${storePath}` ? pending : undefined)
   renderRoute(storePath)
 
   expect(fetchMock).toHaveBeenCalledWith(`/api${storePath}`, expect.anything())
-  expect(fetchMock).toHaveBeenCalledWith('/api/categories', expect.anything())
   expect(fetchMock).toHaveBeenCalledWith(`/api${storePath}/products?sort=newest&limit=24`, expect.anything())
   expect(screen.getByText('Loading store').closest('.loading-state')?.getAttribute('role')).toBe('status')
   expect(screen.queryByRole('heading', { name: 'Products' })).toBeNull()
@@ -359,6 +358,21 @@ it('appends products using the cursor and retries a failed next page', async () 
   expect(fetchMock.mock.calls.filter(([path]) => path === `/api${storePath}/products?sort=price_asc&limit=24&cursor=48.00_1`)).toHaveLength(2)
 })
 
+it('leads from a category to its types and shows its count', async () => {
+  mockApi()
+  renderRoute('/products?category=Home')
+  const types = screen.getByRole('navigation', { name: 'Types in Home' })
+  expect(within(types).getAllByRole('link')).toHaveLength(7)
+  expect(within(types).getByRole('link', { name: 'Mug' }).getAttribute('href')).toBe('/search?q=Mug&category=Home')
+  expect(await screen.findByText('57,000 products, newest first')).toBeTruthy()
+})
+
+it('shows the categories when the address names none that exists', async () => {
+  mockApi()
+  renderRoute('/products?category=constructor')
+  expect(await screen.findByRole('heading', { name: 'constructor' })).toBeTruthy()
+})
+
 it('does not sort by price across stores with different currencies', async () => {
   const fetchMock = mockApi()
   renderRoute('/products?sort=price_asc')
@@ -388,11 +402,12 @@ it('ignores a late answer from the previous category', async () => {
 it('uses the last store id for the next page', async () => {
   const stores = Array.from({ length: 24 }, (_, index) => ({ ...sampleStore, id: index + 10, slug: `store-${index}`, name: `Store ${index}` }))
   const fetchMock = mockApi(url => url.pathname === '/api/stores'
-    ? Response.json(url.searchParams.has('after') ? [sampleStore] : stores)
+    ? Response.json(url.searchParams.has('after') ? [{ ...sampleStore, newest: [mug, scarf] }] : stores)
     : undefined)
   renderRoute('/stores')
   fireEvent.click(await screen.findByRole('button', { name: 'Show more' }))
-  expect(await screen.findByRole('link', { name: sampleStore.name })).toBeTruthy()
+  const link = await screen.findByRole('link', { name: sampleStore.name })
+  expect([...link.querySelectorAll('img')].map(image => image.src.match(/card\/([a-z]+)/)?.[1])).toEqual(['mug', 'scarf'])
   expect(screen.getByRole('link', { name: 'Store 0' })).toBeTruthy()
   expect(screen.queryByRole('button', { name: 'Show more' })).toBeNull()
   expect(fetchMock).toHaveBeenCalledWith('/api/stores?limit=24&after=33', expect.anything())

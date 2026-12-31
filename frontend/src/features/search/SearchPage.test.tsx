@@ -111,7 +111,7 @@ it('shows an empty result with filters and a link back to products', async () =>
 it('shows the search hint and category links when there is no query', async () => {
   const calls = open('/search')
   expect(screen.getByText(/in the search box above/)).toBeTruthy()
-  expect((await screen.findByRole('link', { name: 'Home (3)' })).getAttribute('href')).toBe('/products?category=Home')
+  expect((await screen.findByRole('link', { name: /^Home/ })).getAttribute('href')).toBe('/products?category=Home')
   expect(calls).toHaveLength(0)
 })
 

@@ -1,0 +1,4342 @@
+{
+ "version": 1,
+ "sizes": {
+  "card": "440x440 webp",
+  "large": "900x900 webp"
+ },
+ "credit": {
+  "text": "Product photos: Amazon Berkeley Objects (ABO) dataset, © Amazon.com, licensed under CC BY 4.0. Cropped, resized and in places retouched.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/index.html"
+ },
+ "note": "Photo for a product = photos[product_id % count] of its type. Never reorder; adding a photo changes the picks for that type. Each photo shows the product type, not the exact item. \"generated\": true marks a computer-generated picture.",
+ "types": [
+  {
+   "type": "Jacket",
+   "category": "Apparel",
+   "photos": [
+    {
+     "card": "card/jacket-1.webp",
+     "large": "large/jacket-1.webp",
+     "item_id": "B07FFW7QG2",
+     "image_id": "515z+eqgbNL",
+     "source_title": "Eono Essentials Junior Softshell Jacket with Fixed Hood (Black, 164)|Windbreaker|Breathable",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/91/91e96626.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP",
+      "brand mark painted out"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/jacket-2.webp",
+     "large": "large/jacket-2.webp",
+     "item_id": "B07FJX61ML",
+     "image_id": "715RYEPtKgL",
+     "source_title": "Eono Essentials Men's Waterproof Jacket with Fixed Hood, Victoria Blue, 2XL",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/b3/b3e79485.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/jacket-3.webp",
+     "large": "large/jacket-3.webp",
+     "item_id": "B07FK29YMS",
+     "image_id": "31ZJYELZ4QL",
+     "source_title": "Eono Essentials Veste souple pour homme avec capuche fixe (Taille XL, Noir),veste homme hiver,veste softshell homme",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/2f/2fb5f097.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP",
+      "brand mark painted out"
+     ],
+     "low_resolution": true
+    },
+    {
+     "card": "card/jacket-4.webp",
+     "large": "large/jacket-4.webp",
+     "item_id": "B07FFW7QG2",
+     "image_id": "51984xCXwoL",
+     "source_title": "Eono Essentials Junior Softshell Jacket with Fixed Hood (Black, 164)|Windbreaker|Breathable",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/a9/a931a43b.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP",
+      "brand mark painted out"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/jacket-5.webp",
+     "large": "large/jacket-5.webp",
+     "item_id": "B07FJX61ML",
+     "image_id": "71F2zRLJUZL",
+     "source_title": "Eono Essentials Men's Waterproof Jacket with Fixed Hood, Victoria Blue, 2XL",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/a9/a959ef53.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    }
+   ],
+   "count": 5
+  },
+  {
+   "type": "Scarf",
+   "category": "Apparel",
+   "photos": [
+    {
+     "card": "card/scarf-1.webp",
+     "large": "large/scarf-1.webp",
+     "item_id": "B07RFY7D4V",
+     "image_id": "81YtYGj+LXL",
+     "source_title": "Amazon Essentials Blanket Scarf cold-weather-scarves, Camel, Taille Unique",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/a7/a7fc1300.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/scarf-2.webp",
+     "large": "large/scarf-2.webp",
+     "item_id": "B013R4675C",
+     "image_id": "91rCYLenFzL",
+     "source_title": "Thirty Five Kent Men's Cashmere Diamond Cable Scarf, Natural",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/75/75344547.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/scarf-3.webp",
+     "large": "large/scarf-3.webp",
+     "item_id": "B08DKJGDCX",
+     "image_id": "61bqhF9C5lL",
+     "source_title": "WAMSOFT Wrinkle Scarf Pashmina Shawls and Wraps Womens Large Soft Fashion Scarves Bright Beach Shawl Face Scarf Hot Pink",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/a3/a3f7c496.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/scarf-4.webp",
+     "large": "large/scarf-4.webp",
+     "item_id": "B013R46KL8",
+     "image_id": "91KNWVnIqLL",
+     "source_title": "Thirty Five Kent Men's Cashmere Ombre Scarf, Navy",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/36/36c3f41d.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/scarf-5.webp",
+     "large": "large/scarf-5.webp",
+     "item_id": "B08CV1NY2X",
+     "image_id": "61BHWCSfedL",
+     "source_title": "WAMSOFT Pure Wool Scarf for Women, Unisex Knitted Fashion Tartan Long Outdoor Face Scarf Elegant Neckwear Office Pashmina Shawl Wrap Long Scarves(Gray&Pink Plaid)",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/6c/6cb7786f.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/scarf-6.webp",
+     "large": "large/scarf-6.webp",
+     "item_id": "B07QKCKMVR",
+     "image_id": "81Cg3QuJIgL",
+     "source_title": "Amazon Brand - Goodthreads Women's Blanket Scarf",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/4d/4d931fab.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    }
+   ],
+   "count": 6
+  },
+  {
+   "type": "Socks",
+   "category": "Apparel",
+   "photos": [
+    {
+     "card": "card/socks-1.webp",
+     "large": "large/socks-1.webp",
+     "item_id": "B08CZNQ78Y",
+     "image_id": "61iDnCk2KGL",
+     "source_title": "Dsource Unisex Copper Athletic Cushion No Show Socks for Hiking Travel 1 Pair Dark Gray Medium",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/65/65b9c698.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/socks-2.webp",
+     "large": "large/socks-2.webp",
+     "item_id": "B08CZCMXZ6",
+     "image_id": "61TIicrCGzL",
+     "source_title": "Dsource Unisex Copper Athletic Cushion Crew Socks for Hiking Travel 1 Pair Light Gray Large",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/05/057914fa.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/socks-3.webp",
+     "large": "large/socks-3.webp",
+     "item_id": "B08CZTX2HW",
+     "image_id": "71YmC+WaTvL",
+     "source_title": "Dsource Unisex Copper Athletic Cushion No Show Socks for Hiking Travel 1 Pair White Large",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/34/341c5b7d.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/socks-4.webp",
+     "large": "large/socks-4.webp",
+     "item_id": "B08CZ71TRZ",
+     "image_id": "61Ykkann-aL",
+     "source_title": "Dsource Unisex Copper Athletic Cushion No Show Socks for Hiking Travel 1 Pair Black Medium",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/c3/c3cbe70d.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/socks-5.webp",
+     "large": "large/socks-5.webp",
+     "item_id": "B079QY1118",
+     "image_id": "51fPduxGfqL",
+     "source_title": "Umi Essentials- calze per uomo e donna, arancione",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/b0/b0ab49e6.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/socks-6.webp",
+     "large": "large/socks-6.webp",
+     "item_id": "B079QV1HB8",
+     "image_id": "51XnxFG9aeL",
+     "source_title": "Umi Essentials Socks for Men and Women, Black & Blue",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/e2/e2c91403.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    }
+   ],
+   "count": 6
+  },
+  {
+   "type": "Sneakers",
+   "category": "Footwear",
+   "photos": [
+    {
+     "card": "card/sneakers-1.webp",
+     "large": "large/sneakers-1.webp",
+     "item_id": "B07914FT6Y",
+     "image_id": "81bCtbMaroL",
+     "source_title": "Amazon Brand - Symbol Men's Olive Synthetic Sneakers-10 (AZ-YS-190 A)",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/43/43b0a944.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/sneakers-2.webp",
+     "large": "large/sneakers-2.webp",
+     "item_id": "B07XRGD4QT",
+     "image_id": "812IOa8zB0L",
+     "source_title": "Amazon Brand - Symbol Women's Red Sneakers-6 UK (39 EU) (9 US) (AZ-WSY-05)",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/c1/c1cf1183.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/sneakers-3.webp",
+     "large": "large/sneakers-3.webp",
+     "item_id": "B0791SL52N",
+     "image_id": "81Z8c4nei5L",
+     "source_title": "Amazon Brand - Symbol Men's Sneakers",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/a7/a715356a.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/sneakers-4.webp",
+     "large": "large/sneakers-4.webp",
+     "item_id": "B08DDJ9VG1",
+     "image_id": "61-Kcs-KSWL",
+     "source_title": "Amazon Brand - find. Men's Leather Low-Top Sneakers",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/5a/5a9c2dc6.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/sneakers-5.webp",
+     "large": "large/sneakers-5.webp",
+     "item_id": "B07M7178XS",
+     "image_id": "81XXKz4wemL",
+     "source_title": "Amazon Brand - 206 Collective Men's Mark Sneaker, Chino, 9.5 B US",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/14/146d870c.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/sneakers-6.webp",
+     "large": "large/sneakers-6.webp",
+     "item_id": "B083C76P94",
+     "image_id": "61qhD+yjTXL",
+     "source_title": "Klepe Men's Green Vulcansied PU White Sneakers-9 UK (43 EU) (10 US) (0710J/WHTGRN)",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/84/845c42d8.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    }
+   ],
+   "count": 6
+  },
+  {
+   "type": "Boots",
+   "category": "Footwear",
+   "photos": [
+    {
+     "card": "card/boots-1.webp",
+     "large": "large/boots-1.webp",
+     "item_id": "B07R79WPCF",
+     "image_id": "71rn56dZO1L",
+     "source_title": "find. Boots amz135 Men's Classic Boots, 45 EU",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/dd/dd73383f.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/boots-2.webp",
+     "large": "large/boots-2.webp",
+     "item_id": "B07N6YV5TG",
+     "image_id": "81ArStrM9aL",
+     "source_title": "206 Collective Men's Chelsea Boot Brown 10.5 Medium US",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/c4/c43889f5.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/boots-3.webp",
+     "large": "large/boots-3.webp",
+     "item_id": "B07PWNJBVP",
+     "image_id": "71Y4FrVgUkL",
+     "source_title": "Amazon Essentials Volt boots, cognac, 6 Wide Calf B US",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/04/043ebd08.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/boots-4.webp",
+     "large": "large/boots-4.webp",
+     "item_id": "B084XRCGC8",
+     "image_id": "710-8VWG4nL",
+     "source_title": "Amazon Brand: Find Myro Mens Classic Boots",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/bc/bc59e6e4.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/boots-5.webp",
+     "large": "large/boots-5.webp",
+     "item_id": "B074KRWQ8Y",
+     "image_id": "81yBz8bSNjL",
+     "source_title": "Amazon Brand - The Fix Women's Mika Hiker Boot with Faux Shearling Trim, Autumn Green, 8.5 B US",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/2b/2b0e3a15.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/boots-6.webp",
+     "large": "large/boots-6.webp",
+     "item_id": "B07612KC4J",
+     "image_id": "71cKYx13fSL",
+     "source_title": "206 Collective Rainier Duck Boot Stivali in Gomma, Marrone Chiaro, 9",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/d9/d9e457ee.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    }
+   ],
+   "count": 6
+  },
+  {
+   "type": "Sandals",
+   "category": "Footwear",
+   "photos": [
+    {
+     "card": "card/sandals-1.webp",
+     "large": "large/sandals-1.webp",
+     "item_id": "B078GGNBK2",
+     "image_id": "61kNJ3sbJML",
+     "source_title": "206 Collective Women's Cedar Casual Double Band Sandal, White Leather, 9 B US",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/da/dac0bd86.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/sandals-2.webp",
+     "large": "large/sandals-2.webp",
+     "item_id": "B078GTVJTC",
+     "image_id": "61oDyLNbwpL",
+     "source_title": "206 Collective Cameron Flat Thong Sandal, Pelle Nera, 6.5 M US",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/21/21a2c841.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/sandals-3.webp",
+     "large": "large/sandals-3.webp",
+     "item_id": "B082PMHB7J",
+     "image_id": "719FAXKB86L",
+     "source_title": "Amazon Essentials Sandali con Cinturino Sandals, Marrone Chiaro, 8 Toddler",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/d7/d719012d.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/sandals-4.webp",
+     "large": "large/sandals-4.webp",
+     "item_id": "B07MBQXRTG",
+     "image_id": "61mQmThutQL",
+     "source_title": "Amazon Brand - 206 Collective Women's Siri Leather Sandal",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/ea/eac2daa1.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/sandals-5.webp",
+     "large": "large/sandals-5.webp",
+     "item_id": "B082QG9LXS",
+     "image_id": "71BY1i+nYQL",
+     "source_title": "Amazon Essentials Women's H Band Flat Sandal, Brown, 12 B US",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/ea/ea7be1c2.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/sandals-6.webp",
+     "large": "large/sandals-6.webp",
+     "item_id": "B082PLJT9Y",
+     "image_id": "71PDE5MuglL",
+     "source_title": "Amazon Essentials Women's Ava Flat Sandal, Tan, 6 M US",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/32/32ff7b30.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    }
+   ],
+   "count": 6
+  },
+  {
+   "type": "Loafers",
+   "category": "Footwear",
+   "photos": [
+    {
+     "card": "card/loafers-1.webp",
+     "large": "large/loafers-1.webp",
+     "item_id": "B07XCVWYGY",
+     "image_id": "71+pjstf9lL",
+     "source_title": "Chadstone Men's Olive Green Loafers-10 UK (44 EU) (CH 139)",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/ea/ea14409e.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/loafers-2.webp",
+     "large": "large/loafers-2.webp",
+     "item_id": "B079VTS7ZB",
+     "image_id": "818I3S2FcJL",
+     "source_title": "Amazon Brand - Symbol Men's Loafers",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/69/699fbca7.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/loafers-3.webp",
+     "large": "large/loafers-3.webp",
+     "item_id": "B082B5796S",
+     "image_id": "81Zy4YV+T8L",
+     "source_title": "Nubeno Men's Tan Loafers-10 UK (44 EU) (56032)",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/99/99c49690.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/loafers-4.webp",
+     "large": "large/loafers-4.webp",
+     "item_id": "B079VQHZKY",
+     "image_id": "81on-MkDI2L",
+     "source_title": "Amazon Brand - Symbol Men's Loafers",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/2b/2b6bae4c.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/loafers-5.webp",
+     "large": "large/loafers-5.webp",
+     "item_id": "B0846C19WZ",
+     "image_id": "71I5zYRyXXL",
+     "source_title": "Stanton Men's Brown Loafers-6 UK (40 EU) (7 US) (FK/YT1899/BRW)",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/64/6406cf84.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/loafers-6.webp",
+     "large": "large/loafers-6.webp",
+     "item_id": "B07MFZFJXB",
+     "image_id": "612Jp8UYlML",
+     "source_title": "Amazon-merk - vinden. Dames Loafers,Zwart,6 UK",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/a5/a5a45b7a.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    }
+   ],
+   "count": 6
+  },
+  {
+   "type": "Running Shoes",
+   "category": "Footwear",
+   "photos": [
+    {
+     "card": "card/running-shoes-1.webp",
+     "large": "large/running-shoes-1.webp",
+     "item_id": "B07YF8LH9D",
+     "image_id": "71lJek-uzcL",
+     "source_title": "Solefit Men's Black Running Shoes-8 UK (41 EU) (SLFT-1111)",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/85/85f70a11.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/running-shoes-2.webp",
+     "large": "large/running-shoes-2.webp",
+     "item_id": "B07T56GHN7",
+     "image_id": "81keTYgeEJL",
+     "source_title": "Amazon Brand - Symactive Men's Running Shoes",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/f7/f7649622.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/running-shoes-3.webp",
+     "large": "large/running-shoes-3.webp",
+     "item_id": "B07VHVKWK6",
+     "image_id": "81Ap-2n8l3L",
+     "source_title": "Amazon Brand - Symactive Women's Pink Running Shoes-7 UK (40 EU) (10 US) (SYM-ET-016A)",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/8d/8dd78a49.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/running-shoes-4.webp",
+     "large": "large/running-shoes-4.webp",
+     "item_id": "B07YSPSXGL",
+     "image_id": "81eKiuLw+qL",
+     "source_title": "Flavia Women's Running Shoes (38 EU) (7 US) (F/M200012/PNKWHT_L.Pink/White_6 UK)",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/51/510c2039.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/running-shoes-5.webp",
+     "large": "large/running-shoes-5.webp",
+     "item_id": "B081D7FX81",
+     "image_id": "813ActSizOL",
+     "source_title": "Fusefit Men's Perk Bt Green/Navy Running Shoes-9 UK (43 EU) (10 US) (FFR-422_9)",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/18/18eb9c75.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/running-shoes-6.webp",
+     "large": "large/running-shoes-6.webp",
+     "item_id": "B07RQ7FKGR",
+     "image_id": "81lvi8eBcrL",
+     "source_title": "Amazon Brand - Symactive Men's Grey Running Shoes-9 UK (SYM-YS-006C)",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/d1/d16a576a.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    }
+   ],
+   "count": 6
+  },
+  {
+   "type": "Slippers",
+   "category": "Footwear",
+   "photos": [
+    {
+     "card": "card/slippers-1.webp",
+     "large": "large/slippers-1.webp",
+     "item_id": "B07FQXZYYQ",
+     "image_id": "71tihVkvKOL",
+     "source_title": "Amazon Essentials Parker Scuff Slipper voor dames,Kastanje,8 UK",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/59/596d55ea.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/slippers-2.webp",
+     "large": "large/slippers-2.webp",
+     "item_id": "B07FQXWFYQ",
+     "image_id": "710afofzBvL",
+     "source_title": "Amazon Essentials Parker Scuff Slipper voor dames,Grijs Grijs,6 UK",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/0a/0ab5a339.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/slippers-3.webp",
+     "large": "large/slippers-3.webp",
+     "item_id": "B08G7FW4BY",
+     "image_id": "71u+9PdravL",
+     "source_title": "Amazon Essentials Sierra Men's Leather Moccasin Slipper - para Hombre Hombre",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/b5/b52469d5.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/slippers-4.webp",
+     "large": "large/slippers-4.webp",
+     "item_id": "B0746JRX75",
+     "image_id": "71bdMtjnL2L",
+     "source_title": "206 Collective Women's Pearson Shearling Moccasin Slipper, Gray Suede, 11.5 B US",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/7c/7ca11608.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/slippers-5.webp",
+     "large": "large/slippers-5.webp",
+     "item_id": "B07G4CC6K7",
+     "image_id": "71tdGN5PUeL",
+     "source_title": "Amazon Essentials Men's Slipper With Memory Foam, Black, 11-12 M US",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/68/6849bfcb.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/slippers-6.webp",
+     "large": "large/slippers-6.webp",
+     "item_id": "B0748PWDQF",
+     "image_id": "712nlBkPoNL",
+     "source_title": "Amazon Brand - 206 Collective Men's Bower Collapsible Back Shearling Moccasin Slipper, Green Plaid Textile, 7.5 D US",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/3f/3f105250.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    }
+   ],
+   "count": 6
+  },
+  {
+   "type": "Earbuds",
+   "category": "Electronics",
+   "photos": [
+    {
+     "card": "card/earbuds-1.webp",
+     "large": "large/earbuds-1.webp",
+     "item_id": "B08HM8B3NB",
+     "image_id": "61t5vG8pBHL",
+     "source_title": "AmazonBasics Ultra-Light True Wireless Bluetooth Earbuds Headphones - Black (Renewed)",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/11/11917c3b.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/earbuds-2.webp",
+     "large": "large/earbuds-2.webp",
+     "item_id": "B01F2O1KCK",
+     "image_id": "51HYNtpKpbL",
+     "source_title": "Amazonbasics in-Ear Headphones with Flat Cables and Universal mic (Rose Gold)",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/c9/c95bd713.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/earbuds-3.webp",
+     "large": "large/earbuds-3.webp",
+     "item_id": "B07HH1QSLB",
+     "image_id": "61VB1o7YqyL",
+     "source_title": "AmazonBasics In-Ear Wired Headphones, Earbuds with Microphone, Black",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/1a/1a90229c.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/earbuds-4.webp",
+     "large": "large/earbuds-4.webp",
+     "item_id": "B07Q1D4GQL",
+     "image_id": "61smqwxPpEL",
+     "source_title": "AmazonBasics Bluetooth Neckband Headphone with 8+ Hour Music Play and Water Resistant Design – Black",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/d6/d68b68d5.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/earbuds-5.webp",
+     "large": "large/earbuds-5.webp",
+     "item_id": "B01F2O1H32",
+     "image_id": "51qBcfKh+5L",
+     "source_title": "Amazonbasics In-ear headphones with universal mic (Blue)",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/28/2886ffe7.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/earbuds-6.webp",
+     "large": "large/earbuds-6.webp",
+     "item_id": "B01F2O1HFU",
+     "image_id": "61flqsn6mjL",
+     "source_title": "AmazonBasics In-Ear Headphones with Universal Mic - Pink",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/81/816e5af7.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    }
+   ],
+   "count": 6
+  },
+  {
+   "type": "Power Bank",
+   "category": "Electronics",
+   "photos": [
+    {
+     "card": "card/power-bank-1.webp",
+     "large": "large/power-bank-1.webp",
+     "item_id": "B07C7Q1KH9",
+     "image_id": "51dBc25W4wL",
+     "source_title": "Omars PD Power Bank, Portable Charger 10000mAh with USB C Power Delivery QC Quick Charge 3.0 USB Type-C 18W Output Compatible with iPhone Xs/XR/XS Max/X / 8/8 Plus, iPad, Galaxy S9 / Note 9 (Blue)",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/0e/0e99156e.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP",
+      "brand mark painted out"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/power-bank-2.webp",
+     "large": "large/power-bank-2.webp",
+     "item_id": "B00ZQ4JQAA",
+     "image_id": "61fUzyenebL",
+     "source_title": "Amazonベーシック モバイルバッテリー - 16,100 mAh",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/e6/e68a8d4a.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP",
+      "brand mark painted out"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/power-bank-3.webp",
+     "large": "large/power-bank-3.webp",
+     "item_id": "B00LRK8I7O",
+     "image_id": "61S6itNztkL",
+     "source_title": "AmazonBasics Portable Power Bank - 3,000 mAh",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/6e/6e184bdc.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP",
+      "brand mark painted out"
+     ],
+     "low_resolution": false
+    }
+   ],
+   "count": 3
+  },
+  {
+   "type": "Phone Case",
+   "category": "Electronics",
+   "photos": [
+    {
+     "card": "card/phone-case-1.webp",
+     "large": "large/phone-case-1.webp",
+     "item_id": "B07TH41SY5",
+     "image_id": "71C9JJPrFLL",
+     "source_title": "Amazon Brand - Solimo Designer Multi Shape Patterns 3D Printed Hard Back Case Mobile Cover for Huawei Honor 9i",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/b2/b249bea3.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/phone-case-2.webp",
+     "large": "large/phone-case-2.webp",
+     "item_id": "B0853XGHQR",
+     "image_id": "71Lu4VyGPoL",
+     "source_title": "Amazon Brand - Solimo Designer Hexagon Texture 3D Printed Hard Back Case Mobile Cover for OnePlus 7T Pro",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/b7/b72e701b.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/phone-case-3.webp",
+     "large": "large/phone-case-3.webp",
+     "item_id": "B0856B6RGN",
+     "image_id": "71p8w+gVkSL",
+     "source_title": "Amazon Brand - Solimo Designer Flying Butterflies UV Printed Soft Back Case Mobile Cover for Lyf Wind 6",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/34/34f48f67.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/phone-case-4.webp",
+     "large": "large/phone-case-4.webp",
+     "item_id": "B07TG44TPX",
+     "image_id": "71JbV+jSfiL",
+     "source_title": "Amazon Brand - Solimo Designer Dark Flowers Photography 3D Printed Hard Back Case Mobile Cover for Lenovo Phab2 Plus",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/fa/fa6a99a8.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/phone-case-5.webp",
+     "large": "large/phone-case-5.webp",
+     "item_id": "B07TH3DNZJ",
+     "image_id": "811-NodSIAL",
+     "source_title": "Amazon Brand - Solimo Designer Multicolor Canvas 3D Printed Hard Back Case Mobile Cover for Nokia 5",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/b3/b3e0a0f1.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/phone-case-6.webp",
+     "large": "large/phone-case-6.webp",
+     "item_id": "B0853XCW13",
+     "image_id": "71pLMNVkMsL",
+     "source_title": "Amazon Brand - Solimo Designer Blossom Weather UV Printed Soft Back Case Mobile Cover for Karbonn Titanium Jumbo 2",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/34/34c74d66.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    }
+   ],
+   "count": 6
+  },
+  {
+   "type": "Charger",
+   "category": "Electronics",
+   "photos": [
+    {
+     "card": "card/charger-1.webp",
+     "large": "large/charger-1.webp",
+     "item_id": "B07PWYBT27",
+     "image_id": "71GWP0fImhL",
+     "source_title": "AmazonBasics 5W Qi Certified Wireless Charger Pad Compatible with iPhone11/11Pro/11ProMax/XS/XSMAX/XR/X/8/8Plus, Samsung Galaxy Note10/Note10Plus/S10/S10Plus/S10E/Note9/S9/S9Plus and More-Black",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/1e/1e36d4f0.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/charger-2.webp",
+     "large": "large/charger-2.webp",
+     "item_id": "B01F2PWA5K",
+     "image_id": "61EFiAgXRKL",
+     "source_title": "AmazonBasics Two-Port USB Wall Charger (24-Watt)  Compatible With iPhone and Samsung Phones - White",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/02/02e7d842.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/charger-3.webp",
+     "large": "large/charger-3.webp",
+     "item_id": "B087MDYP24",
+     "image_id": "71jxGyJgeKL",
+     "source_title": "AmazonBasics 98W Four-Port GaN Wall Charger with 2 USB-C Ports (60W + 18W) and 2 USB-A Ports (10W + 10W) - Black",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/46/462f9217.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/charger-4.webp",
+     "large": "large/charger-4.webp",
+     "item_id": "B0773JG24W",
+     "image_id": "41KuauMs9tL",
+     "source_title": "AmazonBasics 40W 4-Port USB Wall Charger - White (UK version) ",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/c8/c8e7343c.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/charger-5.webp",
+     "large": "large/charger-5.webp",
+     "item_id": "B087MDRFWW",
+     "image_id": "51OaHW5cErL",
+     "source_title": "AmazonBasics 36W Two-Port USB-C Wall Charger for Tablets and Phones with Power Delivery - White",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/17/17e96518.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/charger-6.webp",
+     "large": "large/charger-6.webp",
+     "item_id": "B01F2PW6KO",
+     "image_id": "61GPrqHJYmL",
+     "source_title": "AmazonBasics One-Port USB Wall Charger (12-Watt) Compatible With iPhone and Samsung Phones - White",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/55/5563683b.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    }
+   ],
+   "count": 6
+  },
+  {
+   "type": "Smart Watch",
+   "category": "Electronics",
+   "photos": [
+    {
+     "card": "card/smart-watch-1.webp",
+     "large": "large/smart-watch-1.webp",
+     "item_id": "B07V1QK4BW",
+     "image_id": "715CQ2eHpcL",
+     "source_title": "ECG medical smartwatch",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/59/59e9adfa.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/smart-watch-2.webp",
+     "large": "large/smart-watch-2.webp",
+     "item_id": "B08BF4QFVG",
+     "image_id": "61h9RcgYZcL",
+     "source_title": "SHENGHUO Watch Band, Strap 0.9 inches (22 mm), Stainless Steel, Smart Watch Band, Strap, Watch Band, 0.6 inches (16 mm), 0.7 inches (18 mm), 0.8 inches (20 mm), 0.9 inches (22 mm), 0.9 inches",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/c2/c2c84f41.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/smart-watch-3.webp",
+     "large": "large/smart-watch-3.webp",
+     "item_id": "B08BFM2VYF",
+     "image_id": "610syHddwVL",
+     "source_title": "SHENGHUO Watch Band, Strap 0.9 inches (24 mm), Stainless Steel, Smart Watch Band, Strap, Watch Band, 0.6 inches (16 mm), 0.7 inches (18 mm), 0.8 inches (20 mm), 0.9 inches (22 mm), 0.9 inches",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/96/96ef45e4.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/smart-watch-4.webp",
+     "large": "large/smart-watch-4.webp",
+     "item_id": "B0837CS6JL",
+     "image_id": "51JRjpoLZqL",
+     "source_title": "Amazfit Stratos 3 Smartwatch Fitness | 19 sportmodi | 3 GPS-modi | 70 dagen batterij (uur) | BioTracker Sensor | Intelligente meldingen | GPS Globass Beidou & Galileo (Profi)",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/2e/2eaff3ec.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/smart-watch-5.webp",
+     "large": "large/smart-watch-5.webp",
+     "item_id": "B07TGBPZYF",
+     "image_id": "61fslCAtlBL",
+     "source_title": "Amazfit Bip Lite Activity Tracker, Negro",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/1c/1cd9de60.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP",
+      "brand mark painted out"
+     ],
+     "low_resolution": false
+    }
+   ],
+   "count": 5
+  },
+  {
+   "type": "Speaker",
+   "category": "Electronics",
+   "photos": [
+    {
+     "card": "card/speaker-1.webp",
+     "large": "large/speaker-1.webp",
+     "item_id": "B07PKBTB4X",
+     "image_id": "81zssHdUDlL",
+     "source_title": "AmazonBasics Waterproof Bluetooth Stereo Speaker Black",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/a7/a7ede7c4.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/speaker-2.webp",
+     "large": "large/speaker-2.webp",
+     "item_id": "B081HD9TRN",
+     "image_id": "814eQm6AKML",
+     "source_title": "AmazonBasics Portable Outdoor IPX5 Waterproof Bluetooth Speaker - Blue, 5W",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/39/395ab55e.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/speaker-3.webp",
+     "large": "large/speaker-3.webp",
+     "item_id": "B00JZVPKE6",
+     "image_id": "81yxpHbGqnL",
+     "source_title": "AmazonBasics Mini Bluetooth Speaker - Gray",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/57/574064e8.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/speaker-4.webp",
+     "large": "large/speaker-4.webp",
+     "item_id": "B07W4C16KV",
+     "image_id": "91rA-EHjV5L",
+     "source_title": "Amazon Basics Bookshelf Speakers with Passive Speaker, 50W, 50-20KHz",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/7a/7a77fbc5.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/speaker-5.webp",
+     "large": "large/speaker-5.webp",
+     "item_id": "B081HD2Z5Q",
+     "image_id": "81LuWlPXsNL",
+     "source_title": "AmazonBasics Portable Outdoor IPX5 Waterproof Bluetooth Speaker - Red, 15W",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/3a/3aee3c9a.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/speaker-6.webp",
+     "large": "large/speaker-6.webp",
+     "item_id": "B00GUTY132",
+     "image_id": "91Bdh4tDlnL",
+     "source_title": "AmazonBasics Large Portable Bluetooth Speaker",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/51/51beddfd.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    }
+   ],
+   "count": 6
+  },
+  {
+   "type": "Mug",
+   "category": "Home",
+   "photos": [
+    {
+     "card": "card/mug-1.webp",
+     "large": "large/mug-1.webp",
+     "item_id": "B0896L2DMY",
+     "image_id": "61HPrUHCQEL",
+     "source_title": "AmazonBasics - Taza de café de vidrio, 13 onzas, juego de 6",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/aa/aaa4009e.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/mug-2.webp",
+     "large": "large/mug-2.webp",
+     "item_id": "B08B4CYZ1W",
+     "image_id": "41meWxdioVL",
+     "source_title": "UMI. Essentials 480ml Mug Cup Ceramic 3D Elephant Shape Coffee Tea Mugs with Handle Gift",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/57/57fd3a17.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/mug-3.webp",
+     "large": "large/mug-3.webp",
+     "item_id": "B000FVW57K",
+     "image_id": "71G67vXba4S",
+     "source_title": "Pinzon Tomato 10-Ounce Mugs",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/e3/e30d3678.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/mug-4.webp",
+     "large": "large/mug-4.webp",
+     "item_id": "B08B4D674N",
+     "image_id": "61jn92ML0AL",
+     "source_title": "UMI. Essentials 400 ml Trinkbecher Keramik 6er-Set Unterschiedliche Muster Schwarze Tasse mit Griff für Kaffee Tee Kakao Müsli",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/d9/d951dcb3.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/mug-5.webp",
+     "large": "large/mug-5.webp",
+     "item_id": "B08B4C931T",
+     "image_id": "51WnJ3tpVkL",
+     "source_title": "UMI. Essentials 400 ml Trinkbecher Keramik 6er-Set Unterschiedliche Muster Weiße Tasse mit Griff für Kaffee Tee Kakao Müsli",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/d8/d8064258.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/mug-6.webp",
+     "large": "large/mug-6.webp",
+     "item_id": "B07N9K62W6",
+     "image_id": "71n-IJiO39L",
+     "source_title": "Halo by Darbie Angell DACL382882 Crazy Love - Taza pequeÃ±a (12 oz), color rosa, azul, verde, rojo, morado",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/8d/8dc0acc8.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": true
+    }
+   ],
+   "count": 6
+  },
+  {
+   "type": "Candle",
+   "category": "Home",
+   "photos": [
+    {
+     "card": "card/candle-1.webp",
+     "large": "large/candle-1.webp",
+     "item_id": "B081F8447J",
+     "image_id": "51Xx6uVV-uL",
+     "source_title": "AmazonBasics Unscented Pillar Candles - 2.8\" x 8\", 3-Pack",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/a4/a4c4c180.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/candle-2.webp",
+     "large": "large/candle-2.webp",
+     "item_id": "B07F31YZ4Z",
+     "image_id": "61dxXXnQdnL",
+     "source_title": "Amazon Brand - Solimo 3 Oz Jar Candles, Pack of 3 (Scented - Jasmine, Lemon Grass & Sandalwood)",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/73/73625fee.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/candle-3.webp",
+     "large": "large/candle-3.webp",
+     "item_id": "B081F7KBCL",
+     "image_id": "71bdVChah0L",
+     "source_title": "AmazonBasics Unscented Shot Glass Votive Candles, 12-Pack",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/94/94716b2f.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/candle-4.webp",
+     "large": "large/candle-4.webp",
+     "item_id": "B07F2XVVRC",
+     "image_id": "61ykqzwznRL",
+     "source_title": "Amazon Brand - Solimo 3 Oz Jar Candles, Pack of 3 (Scented - Lavender, Lemon Grass & Rose)",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/23/23f02c22.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/candle-5.webp",
+     "large": "large/candle-5.webp",
+     "item_id": "B081F7HKKD",
+     "image_id": "61x86-JBq5L",
+     "source_title": "AmazonBasics Unscented Votive Candles, 24-Pack",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/97/97579cbe.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/candle-6.webp",
+     "large": "large/candle-6.webp",
+     "item_id": "B07FHFSTBR",
+     "image_id": "61dvMerAgGL",
+     "source_title": "Amazon Brand - Solimo Votive Glass Candles, Pack of 6 (Scented - Rose, Jasmine & Lavender)",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/29/29c38700.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    }
+   ],
+   "count": 6
+  },
+  {
+   "type": "Cushion",
+   "category": "Home",
+   "photos": [
+    {
+     "card": "card/cushion-1.webp",
+     "large": "large/cushion-1.webp",
+     "item_id": "B07CV9Q5F1",
+     "image_id": "A1rdPihVvqL",
+     "source_title": "Rivet Triangle Loop Pillow",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/19/19877e36.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/cushion-2.webp",
+     "large": "large/cushion-2.webp",
+     "item_id": "B079V31JM9",
+     "image_id": "A1nPdG4fRFL",
+     "source_title": "Amazon Brand – Rivet Modern 100% Cotton Triangle Loop Decorative Throw Pillow, 18\" x 18\", Cobalt",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/bb/bb4fe4fb.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/cushion-3.webp",
+     "large": "large/cushion-3.webp",
+     "item_id": "B07JLSSWCP",
+     "image_id": "A1zymgiBBmL",
+     "source_title": "Amazon Brand – Rivet Casual Ombre Throw Pillow - 17 x 17 Inch, Terracotta",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/92/92d88e38.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/cushion-4.webp",
+     "large": "large/cushion-4.webp",
+     "item_id": "B07JL5PT18",
+     "image_id": "A1k6YX6MfCL",
+     "source_title": "Amazon Brand – Rivet Mid-Century Wave Throw Pillow - 17 x 17 Inch, Lemon",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/c1/c165dc1d.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/cushion-5.webp",
+     "large": "large/cushion-5.webp",
+     "item_id": "B074VKVP9L",
+     "image_id": "B1Jy0wM+BLS",
+     "source_title": "Amazon Brand – Stone & Beam Medallion Decorative Throw Pillow, 17\" x 17\", Henna",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/43/436b20fc.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/cushion-6.webp",
+     "large": "large/cushion-6.webp",
+     "item_id": "B074VLRNLC",
+     "image_id": "A1Cv7Kj-x1L",
+     "source_title": "Amazon Brand – Rivet Velvet Texture Decorative Throw Pillow, 17\" x 17\", Azure",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/39/393b0104.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    }
+   ],
+   "count": 6
+  },
+  {
+   "type": "Blanket",
+   "category": "Home",
+   "photos": [
+    {
+     "card": "card/blanket-1.webp",
+     "large": "large/blanket-1.webp",
+     "item_id": "B07DTLKPJG",
+     "image_id": "91iOZBNVDPL",
+     "source_title": "AmazonBasics Chunky Knitted Fringed Throw Blanket - 50 x 60 Inches, Camel",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/1b/1bcdc64c.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/blanket-2.webp",
+     "large": "large/blanket-2.webp",
+     "item_id": "B079V9FQWR",
+     "image_id": "918-4KbHiPL",
+     "source_title": "Amazon Brand – Stone & Beam Modern Farmhouse Color Block Throw Blanket, Soft and Durable, 50\" x 60\", Blue Multi",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/3d/3dac5350.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/blanket-3.webp",
+     "large": "large/blanket-3.webp",
+     "item_id": "B07HLDBTW9",
+     "image_id": "81ix8etUKtL",
+     "source_title": "AmazonBasics Knitted Chenille Blanket",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/b3/b3311af5.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/blanket-4.webp",
+     "large": "large/blanket-4.webp",
+     "item_id": "B000TMGVZ2",
+     "image_id": "916fu-6cnkS",
+     "source_title": "Pinzon 50 by 60-Inch Microtec Throw",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/40/40ed71ea.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/blanket-5.webp",
+     "large": "large/blanket-5.webp",
+     "item_id": "B079TXJWT8",
+     "image_id": "A1wa6WPO7UL",
+     "source_title": "Amazon Brand – Rivet Global Inspired Geometric Throw Blanket, Soft and Stylish, 50\" x 60\", Navy and Natural",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/d0/d046c4f9.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/blanket-6.webp",
+     "large": "large/blanket-6.webp",
+     "item_id": "B07GX7SWSB",
+     "image_id": "A1HjCgqD5HL",
+     "source_title": "Stone & Beam Priestess Throw Blanket",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/e1/e1b4143b.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    }
+   ],
+   "count": 6
+  },
+  {
+   "type": "Vase",
+   "category": "Home",
+   "photos": [
+    {
+     "card": "card/vase-1.webp",
+     "large": "large/vase-1.webp",
+     "item_id": "B07HSMVFMP",
+     "image_id": "81CXSnYDA6L",
+     "source_title": "Amazon Brand – Stone & Beam Emerick Rustic Tall Stoneware Decor Vase with Geometric Pattern - 12 Inch, Brown and White",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/95/9567e3b2.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/vase-2.webp",
+     "large": "large/vase-2.webp",
+     "item_id": "B07B8NZQ68",
+     "image_id": "81EyAkSUyJL",
+     "source_title": "Amazon Brand – Stone & Beam Modern Farmhouse Milk Jug Stoneware Home Decor Flower Vase - 6 x 9.25 Inches, Cream and Clay",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/f2/f23f7e6e.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/vase-3.webp",
+     "large": "large/vase-3.webp",
+     "item_id": "B078JGRLCJ",
+     "image_id": "91GfYDrs6aL",
+     "source_title": "Amazon Brand – Rivet Mid Century Modern Round Ceramic Home Decor Flower Vase - 5 Inch, Blue and Green",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/84/84bb0ce6.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/vase-4.webp",
+     "large": "large/vase-4.webp",
+     "item_id": "B078JFFX4L",
+     "image_id": "81-BznZ5tLL",
+     "source_title": "Amazon Brand – Stone & Beam Modern Round Ceramic Home Decor Flower Vase - 7 Inch, Coral White Tan",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/19/194c7657.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/vase-5.webp",
+     "large": "large/vase-5.webp",
+     "item_id": "B075HR4ZDB",
+     "image_id": "91TV0aBktwL",
+     "source_title": "Amazon Brand – Stone & Beam Modern Decorative Ceramic Vase Decor With Geometric Pattern, 7.7 Inch Height, White",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/f1/f12a9d33.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/vase-6.webp",
+     "large": "large/vase-6.webp",
+     "item_id": "B078JJDPR2",
+     "image_id": "912QW9-lEKL",
+     "source_title": "Amazon Brand – Stone & Beam Modern Ceramic Home Decor Flower Vase - 7 Inch, Teal White Tan",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/37/3711eca6.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    }
+   ],
+   "count": 6
+  },
+  {
+   "type": "Lamp",
+   "category": "Home",
+   "photos": [
+    {
+     "card": "card/lamp-1.webp",
+     "large": "large/lamp-1.webp",
+     "item_id": "B082XLFFCG",
+     "image_id": "713Qkf+uuBL",
+     "source_title": "Amazon Brand – Rivet Globe Stick Table Lamp, 19\"H, White Marble",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/92/9210103e.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/lamp-2.webp",
+     "large": "large/lamp-2.webp",
+     "item_id": "B075X2Y3Q9",
+     "image_id": "81eAgNiQZtL",
+     "source_title": "Lampe de table blanche Transitionnel Milk Glass",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/da/daa233e4.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/lamp-3.webp",
+     "large": "large/lamp-3.webp",
+     "item_id": "B07K4XN87R",
+     "image_id": "712S2XMa5HL",
+     "source_title": "Umi. by Amazon, lampada da tavolo, grigio e quercia, 40,6 cm",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/b6/b61c40ed.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/lamp-4.webp",
+     "large": "large/lamp-4.webp",
+     "item_id": "B07B4YZ7W1",
+     "image_id": "81vKzg+GPIL",
+     "source_title": "Stone & Beam ALT0316051-D - Alexa EnabledCyan Lamp - Table, 20\" x 13.5\" x 13.5\", Brushed Nickel",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/fe/feb7d13c.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/lamp-5.webp",
+     "large": "large/lamp-5.webp",
+     "item_id": "B075X2NLJZ",
+     "image_id": "81HP-2RGRfL",
+     "source_title": "Rivet Pineapple Ceramic Table Lamp, Modern, 18\" H, White and Gold",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/12/12ef42a5.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/lamp-6.webp",
+     "large": "large/lamp-6.webp",
+     "item_id": "B07B4YVXHK",
+     "image_id": "71wSQ6kwRgL",
+     "source_title": "Stone & Beam ALT17032507-D -Rivet Alexa EnabledGeo Lamp - Table, 11.5\" x 11.5\" x 18\", Copper",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/fb/fb880061.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    }
+   ],
+   "count": 6
+  },
+  {
+   "type": "Rug",
+   "category": "Home",
+   "photos": [
+    {
+     "card": "card/rug-1.webp",
+     "large": "large/rug-1.webp",
+     "item_id": "B075ZBLWCD",
+     "image_id": "A18u85QUwqL",
+     "source_title": "Amazon Brand – Rivet Shag Diamond Morrocan Area Rug, 7' 10\" x 10' 6\", Cream",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/fc/fcb1a09e.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/rug-2.webp",
+     "large": "large/rug-2.webp",
+     "item_id": "B0735VB381",
+     "image_id": "A1s0kq7joCL",
+     "source_title": "Amazon Brand – Stone & Beam Swirling Paisley Farmhouse Motif Wool Area Rug, 5 x 8 Foot, Multi",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/6d/6d69d130.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/rug-3.webp",
+     "large": "large/rug-3.webp",
+     "item_id": "B072C5WNZB",
+     "image_id": "B1SukK71x5S",
+     "source_title": "Amazon Brand – Stone & Beam Traditional Royal Area Rug, 3' 11\" x 5' 11\", Teal",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/14/14daa102.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/rug-4.webp",
+     "large": "large/rug-4.webp",
+     "item_id": "B075Z9S216",
+     "image_id": "A1p3L-p-nWL",
+     "source_title": "Amazon Brand – Stone & Beam Los Altos Striped Dhurrie Farmhouse Area Rug, 5' x 7' 6\", Grey and Ivory",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/fc/fc5ea908.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/rug-5.webp",
+     "large": "large/rug-5.webp",
+     "item_id": "B071LQFCVL",
+     "image_id": "A1LRexq9P2L",
+     "source_title": "Stone & Beam Modern Family nuLoom XMP20636-508 Rug",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/a7/a7365b1e.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/rug-6.webp",
+     "large": "large/rug-6.webp",
+     "item_id": "B0735VV7XT",
+     "image_id": "B1HhzrmSCBS",
+     "source_title": "Amazon Brand – Stone & Beam Garrison Vintage Pattern Wool Area Rug, 8 x 10 Foot, Grey Multi",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/81/812c60c7.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    }
+   ],
+   "count": 6
+  },
+  {
+   "type": "Lipstick",
+   "category": "Beauty",
+   "photos": [
+    {
+     "card": "card/lipstick-1.webp",
+     "large": "large/lipstick-1.webp",
+     "item_id": "B07CTLY8N4",
+     "image_id": "71g8xD0LPJL",
+     "source_title": "FIND Shimmer Mania Lipstick Matte No. 4 + Lip Gloss No. 10",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/4e/4ef8b4d9.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP",
+      "cropped to the lipstick only"
+     ],
+     "low_resolution": true
+    },
+    {
+     "card": "card/lipstick-2.webp",
+     "large": "large/lipstick-2.webp",
+     "item_id": "B07CVC92Q1",
+     "image_id": "715tpdOK6tL",
+     "source_title": "FIND - Ebony Touch (Barra de labios mate n.8 + Brillo de labios n.4)",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/fd/fde0a78d.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP",
+      "cropped to the lipstick only"
+     ],
+     "low_resolution": true
+    },
+    {
+     "card": "card/lipstick-3.webp",
+     "large": "large/lipstick-3.webp",
+     "item_id": "B07CTQPXDG",
+     "image_id": "717viU7qyUL",
+     "source_title": "FIND Beaming Berry Lipstick Matte No. 7 + Lip Gloss No. 1",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/49/49c15033.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP",
+      "cropped to the lipstick only"
+     ],
+     "low_resolution": true
+    },
+    {
+     "card": "card/lipstick-4.webp",
+     "large": "large/lipstick-4.webp",
+     "item_id": "B07CTN9BBJ",
+     "image_id": "71bteZVCaAL",
+     "source_title": "FIND - Lip Kit - Blush Beauty (Matte Lipstick no.6 and Gloss no.6)",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/46/464d9018.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP",
+      "cropped to the lipstick only"
+     ],
+     "low_resolution": true
+    }
+   ],
+   "count": 4
+  },
+  {
+   "type": "Olive Oil",
+   "category": "Grocery",
+   "photos": [
+    {
+     "card": "card/olive-oil-1.webp",
+     "large": "large/olive-oil-1.webp",
+     "item_id": "B074H5J9FY",
+     "image_id": "61bcmSCOR9L",
+     "source_title": "365 Everyday Value, Organic Extra Virgin Olive Oil, 100% Mediterranean Blend, 33.8 fl oz",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/03/03c29434.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/olive-oil-2.webp",
+     "large": "large/olive-oil-2.webp",
+     "item_id": "B07Q9WK4TZ",
+     "image_id": "71rgfl4Y7wL",
+     "source_title": "365 EVERYDAY VALUE Coastal Blend Extra Virgin Olive Oil, 33.8 FZ",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/e6/e683eeba.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/olive-oil-3.webp",
+     "large": "large/olive-oil-3.webp",
+     "item_id": "B074H6YNLJ",
+     "image_id": "61svZVRyAoL",
+     "source_title": "365 Everyday Value, Organic Extra Virgin Olive Oil 100% Mediterranean Blend, 16.9 fl oz",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/13/135bb852.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    }
+   ],
+   "count": 3
+  },
+  {
+   "type": "Za'atar",
+   "category": "Grocery",
+   "photos": [
+    {
+     "card": "card/zaatar-1.webp",
+     "large": "large/zaatar-1.webp",
+     "generated": true,
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ]
+    },
+    {
+     "card": "card/zaatar-2.webp",
+     "large": "large/zaatar-2.webp",
+     "generated": true,
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ]
+    },
+    {
+     "card": "card/zaatar-3.webp",
+     "large": "large/zaatar-3.webp",
+     "generated": true,
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ]
+    },
+    {
+     "card": "card/zaatar-4.webp",
+     "large": "large/zaatar-4.webp",
+     "generated": true,
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ]
+    }
+   ],
+   "count": 4
+  },
+  {
+   "type": "Dates",
+   "category": "Grocery",
+   "photos": [
+    {
+     "card": "card/dates-1.webp",
+     "large": "large/dates-1.webp",
+     "item_id": "B085NTZMVR",
+     "image_id": "71MXRrhdlzL",
+     "source_title": "Amazon Brand – Solimo dates 500g",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/ac/acc195e3.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/dates-2.webp",
+     "large": "large/dates-2.webp",
+     "generated": true,
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ]
+    },
+    {
+     "card": "card/dates-4.webp",
+     "large": "large/dates-4.webp",
+     "generated": true,
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ]
+    },
+    {
+     "card": "card/dates-5.webp",
+     "large": "large/dates-5.webp",
+     "generated": true,
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ]
+    }
+   ],
+   "count": 4
+  },
+  {
+   "type": "Honey",
+   "category": "Grocery",
+   "photos": [
+    {
+     "card": "card/honey-1.webp",
+     "large": "large/honey-1.webp",
+     "item_id": "B074MHLW8P",
+     "image_id": "716NCORBVML",
+     "source_title": "365 by Whole Foods Market, Organic US Grade A Honey, Light Amber Mountain Forest, 24 Ounce",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/d8/d8b5be10.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/honey-2.webp",
+     "large": "large/honey-2.webp",
+     "item_id": "B074MFKYJ2",
+     "image_id": "71Risyaz35L",
+     "source_title": "365 by Whole Foods Market, Organic US Grade A Honey, Amber Mountain Forest, 24 Ounce",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/0b/0b7bfcab.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/honey-3.webp",
+     "large": "large/honey-3.webp",
+     "item_id": "B074MH4QLB",
+     "image_id": "81um4GUHH+L",
+     "source_title": "365 by Whole Foods Market, Organic US Grade A Raw Honey, Mountain Forest, 16 Ounce",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/aa/aa5bd9bd.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/honey-4.webp",
+     "large": "large/honey-4.webp",
+     "item_id": "B074HCDZRJ",
+     "image_id": "819PR0K0odL",
+     "source_title": "365 Whole Foods Market, Organic US Grade A Raw Honey, White, 16 Ounce (Packaging May Vary)",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/66/661a7823.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    }
+   ],
+   "count": 4
+  },
+  {
+   "type": "Tea",
+   "category": "Grocery",
+   "photos": [
+    {
+     "card": "card/tea-1.webp",
+     "large": "large/tea-1.webp",
+     "item_id": "B078ZMHD6V",
+     "image_id": "71C27XXETWL",
+     "source_title": "Allegro Tea, Organic Jasmine Pearl, Loose Leaf Tea, 0.4 oz",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/a4/a48f2608.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/tea-2.webp",
+     "large": "large/tea-2.webp",
+     "item_id": "B078ZM5KB7",
+     "image_id": "71WSDK-J2ZL",
+     "source_title": "Allegro Tea, Organic Vanilla Rooibos, Loose Leaf Tea, 1 oz",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/2c/2cceb5a5.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/tea-3.webp",
+     "large": "large/tea-3.webp",
+     "item_id": "B078ZMBCN2",
+     "image_id": "71doVFVaSOL",
+     "source_title": "Allegro Tea, Organic Moroccan Mint Green, Loose Leaf Tea, 0.75 oz",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/7c/7c33dd7f.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/tea-4.webp",
+     "large": "large/tea-4.webp",
+     "item_id": "B078ZMFWC3",
+     "image_id": "71h9q5gdLRL",
+     "source_title": "Allegro Tea, Tea Spice Puer Yunnan Organic, 0.75 Ounce",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/5e/5ed7b6a3.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/tea-5.webp",
+     "large": "large/tea-5.webp",
+     "item_id": "B078ZNHGYB",
+     "image_id": "710BxUaOd-L",
+     "source_title": "Allegro Tea, Organic Wildberry Black Loose Leaf Tea, 1 oz",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/71/710cc672.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/tea-6.webp",
+     "large": "large/tea-6.webp",
+     "item_id": "B078ZM7XH6",
+     "image_id": "71F9f7W6xjL",
+     "source_title": "Allegro Tea, Organic Crimson Hibiscus Berry, Loose Leaf Tea, 1 oz",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/71/7150de17.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    }
+   ],
+   "count": 6
+  },
+  {
+   "type": "Yoga Mat",
+   "category": "Sports",
+   "photos": [
+    {
+     "card": "card/yoga-mat-1.webp",
+     "large": "large/yoga-mat-1.webp",
+     "item_id": "B07GJYCVQM",
+     "image_id": "81CFwo7Kl0L",
+     "source_title": "Amazon Brand - Solimo Foam Yoga Mat (Blue)",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/49/49f80e16.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/yoga-mat-2.webp",
+     "large": "large/yoga-mat-2.webp",
+     "item_id": "B07R7XH1HY",
+     "image_id": "71MSTQGabsL",
+     "source_title": "AmazonBasics Rubber & Suede Yoga Mat - Purple, 0.16-Inch",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/b7/b7e5f1ac.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP",
+      "brand mark painted out"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/yoga-mat-3.webp",
+     "large": "large/yoga-mat-3.webp",
+     "item_id": "B07R7XHN3X",
+     "image_id": "81EsLRmXtSL",
+     "source_title": "AmazonBasics Rubber & Suede Yoga Mat, Black, 0,50 cm",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/ff/ff49bb29.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP",
+      "brand mark painted out"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/yoga-mat-4.webp",
+     "large": "large/yoga-mat-4.webp",
+     "item_id": "B07R7XJ3M6",
+     "image_id": "71mnNRjcSQL",
+     "source_title": "AMAZON BASICS AmazonBasics - Esterilla de Yoga TPE, TPE, PÃºrpura, 1/4 pulgs.",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/74/74b6ac3b.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP",
+      "brand mark painted out"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/yoga-mat-5.webp",
+     "large": "large/yoga-mat-5.webp",
+     "item_id": "B07D578H1S",
+     "image_id": "81wJ7iV+LSL",
+     "source_title": "Umi. av Amazon – Pilates matta träning yogamatta extra tjock skummatta gym fitness mattor för camping och träning hem gym utomhus användning med bärrem – 180 cm x 61 cm x 1 cm (blå+grön)",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/ea/eac43d12.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP",
+      "brand mark painted out"
+     ],
+     "low_resolution": false
+    }
+   ],
+   "count": 5
+  },
+  {
+   "type": "Water Bottle",
+   "category": "Sports",
+   "photos": [
+    {
+     "card": "card/water-bottle-1.webp",
+     "large": "large/water-bottle-1.webp",
+     "item_id": "B07H3FDFV1",
+     "image_id": "61a6Ya-gLRL",
+     "source_title": "Amazon Brand - Solimo Copper Water Bottle (Plain, 700ml)",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/a1/a1f44fdd.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/water-bottle-2.webp",
+     "large": "large/water-bottle-2.webp",
+     "item_id": "B07ZVK97X5",
+     "image_id": "715ihnrC7TL",
+     "source_title": "AmazonBasics isolerad vattenflaska i rostfritt stål med piplock Blågrön",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/55/55773d74.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/water-bottle-3.webp",
+     "large": "large/water-bottle-3.webp",
+     "item_id": "B07GLKKQZQ",
+     "image_id": "71+0V7u-MzL",
+     "source_title": "Amazon Brand - Solimo Water Bottle, 500 ml, Blue",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/b0/b0678f2a.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/water-bottle-4.webp",
+     "large": "large/water-bottle-4.webp",
+     "item_id": "B07H2XZ2J2",
+     "image_id": "71C8SJKlxhL",
+     "source_title": "Amazon Brand - Solimo Copper Water Bottle (Hammered, 700ml)",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/65/65a0fb70.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/water-bottle-5.webp",
+     "large": "large/water-bottle-5.webp",
+     "item_id": "B083VCLQJ6",
+     "image_id": "71nfz7U2f+L",
+     "source_title": "AmazonBasics Stainless Steel Insulated Water Bottle with Spout Lid",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/fe/fe506c67.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/water-bottle-6.webp",
+     "large": "large/water-bottle-6.webp",
+     "item_id": "B083VCLQJ6",
+     "image_id": "71Hz9RolJyL",
+     "source_title": "AmazonBasics Stainless Steel Insulated Water Bottle with Spout Lid",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/a9/a9319d04.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    }
+   ],
+   "count": 6
+  },
+  {
+   "type": "Dumbbells",
+   "category": "Sports",
+   "photos": [
+    {
+     "card": "card/dumbbells-1.webp",
+     "large": "large/dumbbells-1.webp",
+     "item_id": "B07FP2TP8T",
+     "image_id": "61adXDb6WdL",
+     "source_title": "AmazonBasics Vinyl 6 Pound Dumbbells - Set of 2, Orange",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/aa/aa32cab9.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/dumbbells-2.webp",
+     "large": "large/dumbbells-2.webp",
+     "item_id": "B07FNPJB3R",
+     "image_id": "71dbxumKdWL",
+     "source_title": "AmazonBasics Vinyl Dumbbells, Set of 2, IR92005-10LBX2, 10",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/f1/f1ee9092.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/dumbbells-3.webp",
+     "large": "large/dumbbells-3.webp",
+     "item_id": "B01LR5RBZ8",
+     "image_id": "81NncFHZujL",
+     "source_title": "AmazonBasics Neoprene Dumbbell Hand Weights, 2 Pound Each, Pink - Set of 2",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/ad/add41a7b.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/dumbbells-4.webp",
+     "large": "large/dumbbells-4.webp",
+     "item_id": "B08BMSQWGF",
+     "image_id": "51qacF6NxfL",
+     "source_title": "(Renewed) AmazonBasics Vinyl 4 Pound Dumbbells - Set of 2, Pink",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/e8/e8a06873.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/dumbbells-5.webp",
+     "large": "large/dumbbells-5.webp",
+     "item_id": "B07FP323DV",
+     "image_id": "61jXGaEKHtL",
+     "source_title": "AmazonBasics Vinyl Dumbbells, 20 polen, set van 2",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/b3/b3753055.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/dumbbells-6.webp",
+     "large": "large/dumbbells-6.webp",
+     "item_id": "B00T9QK95M",
+     "image_id": "81U3R6wK4ML",
+     "source_title": "AmazonBasics 20kg Adjustable Dumbbell Set with Case",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/0d/0d20a16c.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    }
+   ],
+   "count": 6
+  },
+  {
+   "type": "Gym Bag",
+   "category": "Sports",
+   "photos": [
+    {
+     "card": "card/gym-bag-1.webp",
+     "large": "large/gym-bag-1.webp",
+     "item_id": "B07Z92CZ89",
+     "image_id": "81wEifxKk+L",
+     "source_title": "Ruzioon Leather Travel Luggage Bag, Mens Duffle Retro Carry on Handbag, Overnight Weekend Leather Bags",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/98/980b2f20.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/gym-bag-2.webp",
+     "large": "large/gym-bag-2.webp",
+     "item_id": "B01J24HCL4",
+     "image_id": "81Fz2ymdvrL",
+     "source_title": "AmazonBasics Packable Travel Gym Duffel Bag - 23 Inch, Black",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/58/585ecc63.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP",
+      "brand mark painted out"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/gym-bag-3.webp",
+     "large": "large/gym-bag-3.webp",
+     "item_id": "B01GGNW67O",
+     "image_id": "81q3vXy1zwL",
+     "source_title": "AmazonBasics Large Travel Luggage Duffel Bag - Navy Blue",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/d6/d6081309.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP",
+      "brand mark painted out"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/gym-bag-4.webp",
+     "large": "large/gym-bag-4.webp",
+     "item_id": "B07DPGGK67",
+     "image_id": "91ck31YcK0L",
+     "source_title": "AmazonBasics Canvas duffeltas",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/c8/c86f4706.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/gym-bag-5.webp",
+     "large": "large/gym-bag-5.webp",
+     "item_id": "B0799DR149",
+     "image_id": "A1rSQRKZr0L",
+     "source_title": "Starter 21\" Duffle Gym Bag, Amazon Exclusive",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/15/15a4fb8b.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/gym-bag-6.webp",
+     "large": "large/gym-bag-6.webp",
+     "item_id": "B07CL4CPR4",
+     "image_id": "91sAs3I91oL",
+     "source_title": "Starter Duffle Duffel Bags, Iron Grey, One Size",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/d2/d2f376cb.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    }
+   ],
+   "count": 6
+  },
+  {
+   "type": "Plush Bear",
+   "category": "Toys",
+   "photos": [
+    {
+     "card": "card/plush-bear-1.webp",
+     "large": "large/plush-bear-1.webp",
+     "item_id": "B083F2X9YS",
+     "image_id": "81divbeXJIL",
+     "source_title": "Amazon Brand- Jam & Honey Brown Teddy 33 cm",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/95/955b4cb1.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/plush-bear-2.webp",
+     "large": "large/plush-bear-2.webp",
+     "item_id": "B083F2X9Y7",
+     "image_id": "71HwfrmwpWL",
+     "source_title": "Amazon Brand- Jam & Honey Cream Teddy 33 cm",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/8e/8e6c2908.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/plush-bear-3.webp",
+     "large": "large/plush-bear-3.webp",
+     "item_id": "B083F3FC31",
+     "image_id": "81A+9JEi5zL",
+     "source_title": "Amazon Brand- Jam & Honey Pink Teddy 33 cm",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/46/4620baef.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/plush-bear-4.webp",
+     "large": "large/plush-bear-4.webp",
+     "item_id": "B083F39PX1",
+     "image_id": "81rac7lF85L",
+     "source_title": "Amazon Brand- Jam & Honey Beige Teddy 3.5 Feet Standing",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/2e/2e1a0492.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/plush-bear-5.webp",
+     "large": "large/plush-bear-5.webp",
+     "item_id": "B083F2VLQY",
+     "image_id": "81Fm60uiyJL",
+     "source_title": "Amazon Brand- Jam & Honey Pink Teddy 3.5 Feet Standing",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/41/41c88148.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/plush-bear-6.webp",
+     "large": "large/plush-bear-6.webp",
+     "item_id": "B083F2T5YJ",
+     "image_id": "81ABsM1vYvL",
+     "source_title": "Amazon Brand- Jam & Honey Brown Teddy 3.5 Feet Standing",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/e0/e0e16e98.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    }
+   ],
+   "count": 6
+  },
+  {
+   "type": "Building Blocks",
+   "category": "Toys",
+   "photos": [
+    {
+     "card": "card/building-blocks-1.webp",
+     "large": "large/building-blocks-1.webp",
+     "item_id": "B07TGD3W79",
+     "image_id": "51jtRcu8VTL",
+     "source_title": "AmazonBasics Blocks 50 Blocks, 4-Pack",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/a0/a0069db8.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/building-blocks-2.webp",
+     "large": "large/building-blocks-2.webp",
+     "item_id": "B07THDN2ZS",
+     "image_id": "61UwC0SF6rL",
+     "source_title": "AmazonBasics Blocks Creative, 4-Pack",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/47/47e912ac.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/building-blocks-3.webp",
+     "large": "large/building-blocks-3.webp",
+     "item_id": "B07TGD9PNX",
+     "image_id": "51Gz7q36CVL",
+     "source_title": "AmazonBasics Blocks 50 Unit Blocks, 2-Pack",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/67/67f27263.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/building-blocks-4.webp",
+     "large": "large/building-blocks-4.webp",
+     "item_id": "B07TC3P4TD",
+     "image_id": "51iVRkZw8CL",
+     "source_title": "AmazonBasics Mathematics Fraction Blocks, 4-Pack",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/7b/7ba2ba51.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/building-blocks-5.webp",
+     "large": "large/building-blocks-5.webp",
+     "item_id": "B07TD5DQ58",
+     "image_id": "51E48fldL6L",
+     "source_title": "AmazonBasics Blocks Water Blocks, 4-Pack",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/a4/a47de5e4.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/building-blocks-6.webp",
+     "large": "large/building-blocks-6.webp",
+     "item_id": "B07HJW2JYF",
+     "image_id": "810817TlqlL",
+     "source_title": "AmazonBasics Over-Sized Hollow Wooden Building Block Set for Kids, Natural, 20-Piece Set",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/64/642f06c9.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    }
+   ],
+   "count": 6
+  },
+  {
+   "type": "Board Game",
+   "category": "Toys",
+   "photos": [
+    {
+     "card": "card/board-game-1.webp",
+     "large": "large/board-game-1.webp",
+     "item_id": "B07TVPPHNT",
+     "image_id": "71Jnq8KigQL",
+     "source_title": "AmazonBasics Domino-Set aus Holz",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/53/5355e254.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/board-game-2.webp",
+     "large": "large/board-game-2.webp",
+     "item_id": "B07TC3M75V",
+     "image_id": "51+gsZC1gTL",
+     "source_title": "AmazonBasics Games Fruit Veggie Domino, 4-Pack",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/62/62e65354.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/board-game-3.webp",
+     "large": "large/board-game-3.webp",
+     "item_id": "B07TC3PKKG",
+     "image_id": "61Zu6O8-RKL",
+     "source_title": "AmazonBasics Language Alphabet A-Z, 4-Pack",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/47/47e67f0c.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/board-game-4.webp",
+     "large": "large/board-game-4.webp",
+     "item_id": "B07TD5DC64",
+     "image_id": "510RMmbkU0L",
+     "source_title": "AmazonBasics Adaptive My Mood Memo, 4-Pack",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/1a/1a23f49a.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    }
+   ],
+   "count": 4
+  },
+  {
+   "type": "Notebook",
+   "category": "Books",
+   "photos": [
+    {
+     "card": "card/notebook-1.webp",
+     "large": "large/notebook-1.webp",
+     "item_id": "B07YLV7DZ4",
+     "image_id": "71zVpra6h7L",
+     "source_title": "AmazonBasics Bonded Leather Journal, Assorted Colors, 5-Pack",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/85/85ef9c43.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/notebook-2.webp",
+     "large": "large/notebook-2.webp",
+     "item_id": "B07YLTKWBY",
+     "image_id": "A1IyhxJtMxL",
+     "source_title": "AmazonBasics Shagreen Journal, 2-Pack",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/b1/b1870ef8.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/notebook-3.webp",
+     "large": "large/notebook-3.webp",
+     "item_id": "B01DN8TEA2",
+     "image_id": "81ujQr+bC9L",
+     "source_title": "AmazonBasics Classic Grid Notebook, 240 Pages, Hardcover - Squared",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/91/91483d7f.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/notebook-4.webp",
+     "large": "large/notebook-4.webp",
+     "item_id": "B01DPJVTN4",
+     "image_id": "51tDOh5-NfL",
+     "source_title": "AmazonBasics Classic Notebook",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/f5/f5a40239.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/notebook-5.webp",
+     "large": "large/notebook-5.webp",
+     "item_id": "B07YLV7DZ4",
+     "image_id": "81MKFoIMLiL",
+     "source_title": "AmazonBasics Bonded Leather Journal, Assorted Colors, 5-Pack",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/f1/f1e605e0.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    }
+   ],
+   "count": 5
+  },
+  {
+   "type": "Planner",
+   "category": "Books",
+   "photos": [
+    {
+     "card": "card/planner-1.webp",
+     "large": "large/planner-1.webp",
+     "item_id": "B088T7YMDJ",
+     "image_id": "918zsg17GwL",
+     "source_title": "Eono Diary 2021 Week to View, A5 Weekly Planner with Monthly Tabs and Expandable Inner Pocket, White, 21.5 x 15.5 x 1.5 cm",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/a0/a0686723.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/planner-2.webp",
+     "large": "large/planner-2.webp",
+     "item_id": "B08B65JPDQ",
+     "image_id": "91egWHhenzL",
+     "source_title": "Eono Agenda 2021 A5, Planificador Semanal con Etiqueta Mensual y Bolsillo Interior Expandible, Púrpura, 21,5 x 15,5 x 1,5 cm",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/7d/7d277436.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/planner-3.webp",
+     "large": "large/planner-3.webp",
+     "item_id": "B08998LKLR",
+     "image_id": "91vtmqCuLqL",
+     "source_title": "Eono Agenda 2021, A5 Planificador Semanal de Enero a Diciembre de 2021 con Tapa Dura Verde, Bucle Para Bolígrafo y Bolsillo Trasero, 21,3 x 14,7 x 1,6 cm",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/cd/cd94a362.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/planner-4.webp",
+     "large": "large/planner-4.webp",
+     "item_id": "B089CTV3Z9",
+     "image_id": "918MUejpDXL",
+     "source_title": "Diary 2021 Week to View Planner A5, 12 Month Planner with Pink Hardcover, Monthly Tabs and Expandable Inner Pocket, Pink, 21.5 x 15.5 x 1.5 cm",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/63/631e71a9.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/planner-5.webp",
+     "large": "large/planner-5.webp",
+     "item_id": "B08B6714YJ",
+     "image_id": "91z6oH5ZRZL",
+     "source_title": "Eono Agenda 2021 Semainier, A5 Agenda Hebdomadaire avec Deux Autocollants, Étiquette Mensuelle et Poche Intérieure Extensible, Noir, 21,5 x 15,5 x 1,5 cm",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/74/742f57ef.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/planner-6.webp",
+     "large": "large/planner-6.webp",
+     "item_id": "B078GVYRZG",
+     "image_id": "813rHx-L+VL",
+     "source_title": "AmazonBasics Daily Planner and Journal - 5.8\" x 8.25\", Hard Cover",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/8d/8d69fd02.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    }
+   ],
+   "count": 6
+  },
+  {
+   "type": "Sketchbook",
+   "category": "Books",
+   "photos": [
+    {
+     "card": "card/sketchbook-1.webp",
+     "large": "large/sketchbook-1.webp",
+     "item_id": "B07YLTJHH4",
+     "image_id": "71w366COKSL",
+     "source_title": "AmazonBasics Professional Journal, 10.5X7.5 inches, Black, 2-Pack",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/d9/d9f7a761.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/sketchbook-2.webp",
+     "large": "large/sketchbook-2.webp",
+     "item_id": "B07YLTJHH4",
+     "image_id": "81pOPer1eIL",
+     "source_title": "AmazonBasics Professional Journal, 10.5X7.5 inches, Black, 2-Pack",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/7d/7df5df86.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/sketchbook-3.webp",
+     "large": "large/sketchbook-3.webp",
+     "item_id": "B01JHDEC0E",
+     "image_id": "71fu+PN4xWL",
+     "source_title": "Amazon Gear Classic Notebook - Plain, Black, Hard Cover (5 x 8.25)",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/8f/8ffdca70.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    }
+   ],
+   "count": 3
+  },
+  {
+   "type": "Necklace",
+   "category": "Jewelry",
+   "photos": [
+    {
+     "card": "card/necklace-1.webp",
+     "large": "large/necklace-1.webp",
+     "item_id": "B074PPZYDJ",
+     "image_id": "71X4IR+92hL",
+     "source_title": "Sterling Silver Filigree Elephant Pendant Necklace, 18\"",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/3e/3ed4a3f7.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/necklace-2.webp",
+     "large": "large/necklace-2.webp",
+     "item_id": "B01AAEY2TU",
+     "image_id": "71NkCQOYAiL",
+     "source_title": "Sterling Silver Created Opal and Created White Sapphire with Diamond Butterfly Pendant Necklace, 18\"",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/c3/c31b2a87.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/necklace-3.webp",
+     "large": "large/necklace-3.webp",
+     "item_id": "B01F8CBYK4",
+     "image_id": "71cCnRZVQBL",
+     "source_title": "[Collection] suta-ringusiruba-ha-topendantonekkuresu Amazon Collection Amazon, 18 \"",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/43/43fef9ac.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/necklace-4.webp",
+     "large": "large/necklace-4.webp",
+     "item_id": "B07CGLFGCB",
+     "image_id": "51XrnPo4HWL",
+     "source_title": "Women's Engravable 14K Rose Gold Plated 925 Sterling Silver Polished I.D. 13x16.5 Polished Heart Charm on 18\" Chain Pendant Necklace, Size 0",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/fd/fd7cf250.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/necklace-5.webp",
+     "large": "large/necklace-5.webp",
+     "item_id": "B075LW4PLY",
+     "image_id": "91jC05hRXsL",
+     "source_title": "Orange Tone Morrocan Collar Braided Statement Chain Necklace, 20\"",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/20/2059db85.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/necklace-6.webp",
+     "large": "large/necklace-6.webp",
+     "item_id": "B0179OIOIO",
+     "image_id": "71EZyTSd3ZL",
+     "source_title": "[Find] Amazon Collection Sterling Silver Tri Kola -toripuruporissyusa-kurupendantonekkuresu, 18 &quot;",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/44/440e3316.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    }
+   ],
+   "count": 6
+  },
+  {
+   "type": "Bracelet",
+   "category": "Jewelry",
+   "photos": [
+    {
+     "card": "card/bracelet-1.webp",
+     "large": "large/bracelet-1.webp",
+     "item_id": "B00NFSDQYG",
+     "image_id": "81MiiTqFwDL",
+     "source_title": "Rose Gold Plated Sterling Silver Princess-Cut Tennis Bracelet made with Swarovski Zirconia (4mm), 7.25\"",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/6e/6e4131b4.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/bracelet-2.webp",
+     "large": "large/bracelet-2.webp",
+     "item_id": "B072BCM8LL",
+     "image_id": "811-aQpuioL",
+     "source_title": "Sodalite with Blue Onyx Bezel Bead Accent Stretch Bracelet, 7.5\"",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/10/1034fc22.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/bracelet-3.webp",
+     "large": "large/bracelet-3.webp",
+     "item_id": "B00BXABYYC",
+     "image_id": "81fD8YQku8L",
+     "source_title": "Women's Brushed Finish Stainless Steel Cuff Bracelet",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/a8/a8a22f57.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/bracelet-4.webp",
+     "large": "large/bracelet-4.webp",
+     "item_id": "B074YWK77M",
+     "image_id": "71MaQBdMQBL",
+     "source_title": "men's blue leather with stainless steel magnetic clasp bracelet",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/04/04121f0e.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/bracelet-5.webp",
+     "large": "large/bracelet-5.webp",
+     "item_id": "B00KQIA9C0",
+     "image_id": "81I+rQLER5L",
+     "source_title": "Sterling Silver Heart Tag Bracelet, 7.5\"",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/ec/ec9faa87.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/bracelet-6.webp",
+     "large": "large/bracelet-6.webp",
+     "item_id": "B002CMLJL8",
+     "image_id": "61oyr54j8UL",
+     "source_title": "An AJC Collection (An AJC Collection) Yellow Gold Coat marutikara-jemusuto-n and Diamond Bangle",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/86/8652298b.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    }
+   ],
+   "count": 6
+  },
+  {
+   "type": "Earrings",
+   "category": "Jewelry",
+   "photos": [
+    {
+     "card": "card/earrings-1.webp",
+     "large": "large/earrings-1.webp",
+     "item_id": "B00E1GY4VK",
+     "image_id": "71YLsuPxtrL",
+     "source_title": "Amazon Essentials Yellow Gold Plated Stainless Steel Rounded Tube Hoop Earrings (40mm)",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/ca/ca591344.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/earrings-2.webp",
+     "large": "large/earrings-2.webp",
+     "item_id": "B00OUX7S9O",
+     "image_id": "71GXEYbRyhL",
+     "source_title": "Sterling Silver Rhodium Plated Teardrop Earrings",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/20/20095fa9.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/earrings-3.webp",
+     "large": "large/earrings-3.webp",
+     "item_id": "B01DDS8Y2G",
+     "image_id": "81JeHIf2WVL",
+     "source_title": "Amazon Collection (Find) Platinum Plated suta-ringusiruba-suwarohusuki-zirukonia Freshwater Cultured Mother of Pearl Flower Milgrain Pear Drop Earrings",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/1a/1a2d954c.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/earrings-4.webp",
+     "large": "large/earrings-4.webp",
+     "item_id": "B06XFR61VX",
+     "image_id": "71v32K365HL",
+     "source_title": "Sterling Silver Oval Peridot Dangle Earrings",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/75/75160ced.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/earrings-5.webp",
+     "large": "large/earrings-5.webp",
+     "item_id": "B079Y4VD8X",
+     "image_id": "616R+OpSihL",
+     "source_title": "Yellow Gold Plated Sterling Silver Honey Topaz Stud Earrings made with Swarovski Topaz Gemstones",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/b5/b5b2f1b4.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/earrings-6.webp",
+     "large": "large/earrings-6.webp",
+     "item_id": "B00S5VKLLY",
+     "image_id": "81LZQ9jVFnL",
+     "source_title": "14k Rose Gold Plated Sterling Silver Filigree Round Hoop Earrings",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/76/76a54ace.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    }
+   ],
+   "count": 6
+  },
+  {
+   "type": "Ring",
+   "category": "Jewelry",
+   "photos": [
+    {
+     "card": "card/ring-1.webp",
+     "large": "large/ring-1.webp",
+     "item_id": "B00FXW73R8",
+     "image_id": "71zNFxJjRkL",
+     "source_title": "Platinum-plated Sterling Silver Princess-Cut Solitaire Ring made with Swarovski Zirconia (3 cttw), Size 8",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/df/df91788e.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/ring-2.webp",
+     "large": "large/ring-2.webp",
+     "item_id": "B01LEJIUHK",
+     "image_id": "81CujznXZXL",
+     "source_title": "Rose Gold Plated Sterling Silver Swarovski Crystal Morganite Round Halo Ring, Size 6",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/9a/9a1149b9.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/ring-3.webp",
+     "large": "large/ring-3.webp",
+     "item_id": "B008BSPN46",
+     "image_id": "81jgqa-4E+L",
+     "source_title": "Sterling Silver and 14k Yellow Gold Emerald Cut Created Emerald and Diamond Accent Art Deco-Style Ring, Size 7",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/ef/effd08fa.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/ring-4.webp",
+     "large": "large/ring-4.webp",
+     "item_id": "B07HFVZ6DR",
+     "image_id": "61HRIUqHi8L",
+     "source_title": "[Find] Amazon Collection 14 K Yellow Gold kuriapurinsesukattokyu-bikkuzirukonia (1.5 cttw) Solitaire Ring, Size 14 ",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/30/30f15516.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/ring-5.webp",
+     "large": "large/ring-5.webp",
+     "item_id": "B004JZXR1Q",
+     "image_id": "71D5Igl0r6L",
+     "source_title": "Sterling Silver Diamond Accent Heart Ring, Size 7",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/d9/d9c6de32.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/ring-6.webp",
+     "large": "large/ring-6.webp",
+     "item_id": "B079JWBLYW",
+     "image_id": "71Xtc7EgNXL",
+     "source_title": "10k Gold Swarovski Crystal December Birthstone Ring, Size 7",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/45/45ed2444.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    }
+   ],
+   "count": 6
+  },
+  {
+   "type": "Watch",
+   "category": "Jewelry",
+   "photos": [
+    {
+     "card": "card/watch-1.webp",
+     "large": "large/watch-1.webp",
+     "item_id": "B085WQYRS7",
+     "image_id": "71kdzMDdDKL",
+     "source_title": "Amazon Essentials AE/5005WTTT - Reloj de pulsera para mujer, fácil de leer",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/d2/d2138692.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/watch-2.webp",
+     "large": "large/watch-2.webp",
+     "item_id": "B07YQF475Q",
+     "image_id": "81mddF8z+LL",
+     "source_title": "Amazon Essentials Men's Red Accented Digital Chronograph Black Resin Strap Watch, AE/1003BKR",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/62/62039e71.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/watch-3.webp",
+     "large": "large/watch-3.webp",
+     "item_id": "B07YQF475T",
+     "image_id": "8174LSKl97L",
+     "source_title": "Amazon Essentials Montre de Sport AE/1004WHT",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/aa/aa4f6390.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/watch-4.webp",
+     "large": "large/watch-4.webp",
+     "item_id": "B07QKVDKBB",
+     "image_id": "71gG-93G30L",
+     "source_title": "Alloro Men's Formal Date Quartz Analog Wrist Watch with Blue Leather Strap",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/61/61b92124.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP",
+      "brand mark painted out"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/watch-5.webp",
+     "large": "large/watch-5.webp",
+     "item_id": "B07QKWZGST",
+     "image_id": "717Crw70qRL",
+     "source_title": "Alloro Men's Day and Date Quartz Analog Wrist Watch with Brown Leather Strap",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/4e/4e210829.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP",
+      "brand mark painted out"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/watch-6.webp",
+     "large": "large/watch-6.webp",
+     "item_id": "B07QKQR7HK",
+     "image_id": "71z3nTcnSkL",
+     "source_title": "Alloro Men's Date Quartz Analog Wrist Watch with Brown Leather Strap",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/d4/d4a0e46a.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP",
+      "brand mark painted out"
+     ],
+     "low_resolution": false
+    }
+   ],
+   "count": 6
+  },
+  {
+   "type": "Onesie",
+   "category": "Baby",
+   "photos": [
+    {
+     "card": "card/onesie-1.webp",
+     "large": "large/onesie-1.webp",
+     "item_id": "B08BGNQH5R",
+     "image_id": "91wyXxGs7aL",
+     "source_title": "Care baby-boys 550203 Shaping Bodysuit",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/3c/3c03863a.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/onesie-2.webp",
+     "large": "large/onesie-2.webp",
+     "item_id": "B0721L9BRL",
+     "image_id": "61qETY4m6YL",
+     "source_title": "Moon and Back Baby Organic Welcome Box Bodysuit, Black/White Elephant, 3-6 Months",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/fb/fb47191f.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/onesie-3.webp",
+     "large": "large/onesie-3.webp",
+     "item_id": "B07P37K4VK",
+     "image_id": "81V0+-3mjHL",
+     "source_title": "Moon and Back by Hanna Andersson Baby 3-Pack Organic Cotton Long Sleeve Side Snap Bodysuit",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/ce/ce28cc6d.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/onesie-4.webp",
+     "large": "large/onesie-4.webp",
+     "item_id": "B08H8PXD2R",
+     "image_id": "81sj6TDj3PL",
+     "source_title": "Simple Joys by Carter's Baby 5-Pack Side Snap Bodysuit",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/76/76aa36ba.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/onesie-5.webp",
+     "large": "large/onesie-5.webp",
+     "item_id": "B08BGNYBW4",
+     "image_id": "81XcblSyA0L",
+     "source_title": "Care Girls' 550078",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/25/254dee0a.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/onesie-6.webp",
+     "large": "large/onesie-6.webp",
+     "item_id": "B08FB3PYXR",
+     "image_id": "71jTXnWQUOL",
+     "source_title": "【Amazon.co.jp限定】 Mama Bear (ママベアー) 2枚組ロンパス肌着 60 オーガニックコットン100% 2",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/53/535771b2.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    }
+   ],
+   "count": 6
+  },
+  {
+   "type": "Bib Set",
+   "category": "Baby",
+   "photos": [
+    {
+     "card": "card/bib-set-1.webp",
+     "large": "large/bib-set-1.webp",
+     "item_id": "B07HL424ZX",
+     "image_id": "71KzmY34ShL",
+     "source_title": "Amazon Essentials 6-Pack Bib Set Infant and Toddler Costumes, Uni Americana, One size",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/d9/d988d8a5.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/bib-set-2.webp",
+     "large": "large/bib-set-2.webp",
+     "item_id": "B07HL25ZQM",
+     "image_id": "718mYsQTQbL",
+     "source_title": "Amazon Essentials Bib Set of 6",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/4c/4c533ad7.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/bib-set-3.webp",
+     "large": "large/bib-set-3.webp",
+     "item_id": "B07P37L9Y3",
+     "image_id": "711ly8VR-pL",
+     "source_title": "Hanna Andersson Moon and Back Reversible Bibs - Organic Cotton (Pack of 5)",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/ad/ad22fd9c.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/bib-set-4.webp",
+     "large": "large/bib-set-4.webp",
+     "item_id": "B01M4OSZ2B",
+     "image_id": "81s4VedAApL",
+     "source_title": "Moon and Back Baby Set of 5 Organic Reversible Bibs, Pink Blush, One Size",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/ae/ae67efca.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/bib-set-5.webp",
+     "large": "large/bib-set-5.webp",
+     "item_id": "B01MFDD3MT",
+     "image_id": "91E71BE3c5L",
+     "source_title": "Moon and Back Baby Set of 5 Organic Reversible Bibs, Navy Sea, One Size",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/bd/bddf7327.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/bib-set-6.webp",
+     "large": "large/bib-set-6.webp",
+     "item_id": "B076PVDRWC",
+     "image_id": "81XbTKeWzXL",
+     "source_title": "Simple Joys by Carter's Baby Girls' 4-Pack Feeder Bibs",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/fb/fbc84236.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    }
+   ],
+   "count": 6
+  },
+  {
+   "type": "Rattle",
+   "category": "Baby",
+   "photos": [
+    {
+     "card": "card/rattle-1.webp",
+     "large": "large/rattle-1.webp",
+     "item_id": "B009NR0EYS",
+     "image_id": "71X9U5XHJ7L",
+     "source_title": "Miza Sterling Silver Baby Rattle, Dumbbell",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/8f/8f151995.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/rattle-2.webp",
+     "large": "large/rattle-2.webp",
+     "item_id": "B009NR0EYS",
+     "image_id": "51Vkc3B78sL",
+     "source_title": "Miza Sterling Silver Baby Rattle, Dumbbell",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/e1/e1f70473.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/rattle-3.webp",
+     "large": "large/rattle-3.webp",
+     "item_id": "B00P2B7XUW",
+     "image_id": "51VVHFi1YxL",
+     "source_title": "Miza Sterling Plain Dumbbell Silver Baby Rattle",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/da/dade6ca7.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/rattle-4.webp",
+     "large": "large/rattle-4.webp",
+     "item_id": "B009NR0EZM",
+     "image_id": "711IfvWDc0L",
+     "source_title": "Miza Sterling Heart Silver Baby Rattle",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/21/2154ea6d.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    }
+   ],
+   "count": 4
+  },
+  {
+   "type": "Baby Blanket",
+   "category": "Baby",
+   "photos": [
+    {
+     "card": "card/baby-blanket-1.webp",
+     "large": "large/baby-blanket-1.webp",
+     "item_id": "B0843ZB1R7",
+     "image_id": "81nIt0y8kYL",
+     "source_title": "AmazonBasics Kids Ultra-Soft Micromink Sherpa Blanket - Twin, Lazy Lions",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/01/015d280f.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/baby-blanket-2.webp",
+     "large": "large/baby-blanket-2.webp",
+     "item_id": "B0843ZPMC4",
+     "image_id": "81KN6+LSqHL",
+     "source_title": "AmazonBasics Kids Ultra-Soft Micromink Sherpa Blanket - Throw, Unicorns and Rainbows",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/ad/adf263cd.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/baby-blanket-3.webp",
+     "large": "large/baby-blanket-3.webp",
+     "item_id": "B0843ZFCNZ",
+     "image_id": "818hzCwjX9L",
+     "source_title": "AmazonBasics Kids Ultra-Soft Micromink Sherpa Blanket - Throw, Space Cadet",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/98/982b451b.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/baby-blanket-4.webp",
+     "large": "large/baby-blanket-4.webp",
+     "item_id": "B0843ZHLF6",
+     "image_id": "71dIJ65a2kL",
+     "source_title": "AmazonBasics Kids Bedding Nap Set with Llama Pillow and Fleece Throw Blanket",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/f4/f4dc2c87.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/baby-blanket-5.webp",
+     "large": "large/baby-blanket-5.webp",
+     "item_id": "B0843ZHVP4",
+     "image_id": "81mMgcJUkIL",
+     "source_title": "AmazonBasics Kids Bedding Nap Set with Dinosaur Pillow and Fleece Throw Blanket",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/21/218317b3.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/baby-blanket-6.webp",
+     "large": "large/baby-blanket-6.webp",
+     "item_id": "B07J6TYSWP",
+     "image_id": "61CWW0JlvjL",
+     "source_title": "Amazon Essentials Swaddling Blanket, Pack of 3",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/87/87f687a9.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    }
+   ],
+   "count": 6
+  },
+  {
+   "type": "Planter",
+   "category": "Garden",
+   "photos": [
+    {
+     "card": "card/planter-1.webp",
+     "large": "large/planter-1.webp",
+     "item_id": "B07QHL15NM",
+     "image_id": "81ZPvJBPHRL",
+     "source_title": "Amazon Brand – Stone & Beam Mid-Century Two-Toned Planter, 8.46\"H, Coral Pink",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/f9/f9bdfc37.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/planter-2.webp",
+     "large": "large/planter-2.webp",
+     "item_id": "B083YFPZ7X",
+     "image_id": "81ym41xLFAL",
+     "source_title": "Amazon Brand – Stone & Beam Large Floral-Embossed Planter, 7.5\"H, Arabesque Coral Pink",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/a7/a76b984a.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/planter-3.webp",
+     "large": "large/planter-3.webp",
+     "item_id": "B07JM6H88P",
+     "image_id": "81hDd+JNnQL",
+     "source_title": "Amazon Brand – Rivet Westline Modern Indoor Outdoor Hand-Painted Stoneware Planter Flower Pot, 10\"H, Teal White Blue Black",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/85/858e397c.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/planter-4.webp",
+     "large": "large/planter-4.webp",
+     "item_id": "B075HWDTHP",
+     "image_id": "A1kL6JpMwaL",
+     "source_title": "Amazon Brand – Rivet Geometric Ceramic Planter, 6.5\"H, White and Grey",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/96/9638051b.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/planter-5.webp",
+     "large": "large/planter-5.webp",
+     "item_id": "B07HSLK3GR",
+     "image_id": "81R2hgplGsL",
+     "source_title": "Amazon Brand – Rivet Modern Colorful Stoneware Garden Planter Flower Pot Set - Set of 6, 2.95 Inch, Multicolor",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/ca/caa9447f.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/planter-6.webp",
+     "large": "large/planter-6.webp",
+     "item_id": "B075HX9T68",
+     "image_id": "91dycjLaR5L",
+     "source_title": "Amazon Brand – Stone & Beam Modern Ceramic Floral Embossed Decorative Planter Flower Pot, 4.4\";H, Blue",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/9c/9c9d39af.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    }
+   ],
+   "count": 6
+  },
+  {
+   "type": "Garden Gloves",
+   "category": "Garden",
+   "photos": [
+    {
+     "card": "card/garden-gloves-1.webp",
+     "large": "large/garden-gloves-1.webp",
+     "item_id": "B07MC8X8JW",
+     "image_id": "91EeZ78pB2L",
+     "source_title": "AmazonBasics Rose Pruning Thorn Proof Gardening Gloves with Forearm Protection, Pink, M",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/f4/f498d202.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP",
+      "brand mark painted out"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/garden-gloves-2.webp",
+     "large": "large/garden-gloves-2.webp",
+     "item_id": "B085LQ63SX",
+     "image_id": "91eooupRzIL",
+     "source_title": "AmazonBasics Cut-Resistant Work Gloves, Cut Level A2, Plastic-Dots-Coated Grip, Size 8, M, 6-Pairs",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/4c/4cb3e979.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP",
+      "brand mark painted out"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/garden-gloves-3.webp",
+     "large": "large/garden-gloves-3.webp",
+     "item_id": "B07MSVHM6V",
+     "image_id": "81HygcwTDrL",
+     "source_title": "AmazonBasics Bamboo Working Gloves with Touchscreen, Green, M",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/19/192f1808.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP",
+      "brand mark painted out"
+     ],
+     "low_resolution": false
+    }
+   ],
+   "count": 3
+  },
+  {
+   "type": "Watering Can",
+   "category": "Garden",
+   "photos": [
+    {
+     "card": "card/watering-can-1.webp",
+     "large": "large/watering-can-1.webp",
+     "item_id": "B000W9UXVU",
+     "image_id": "81wUmSr3fQS",
+     "source_title": "Strathwood Watering Can with Antique Bronze Finish",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/0a/0ae6e2f6.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/watering-can-2.webp",
+     "large": "large/watering-can-2.webp",
+     "item_id": "B000MFFCFQ",
+     "image_id": "41DNTyLvXcL",
+     "source_title": "Strathwood Honeycomb Watering Can",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/66/6695bfea.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": true
+    },
+    {
+     "card": "card/watering-can-3.webp",
+     "large": "large/watering-can-3.webp",
+     "item_id": "B000W9UXVU",
+     "image_id": "815s8BxJyKS",
+     "source_title": "Strathwood Watering Can with Antique Bronze Finish",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/ab/ab08a562.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    },
+    {
+     "card": "card/watering-can-4.webp",
+     "large": "large/watering-can-4.webp",
+     "item_id": "B000W9UXVU",
+     "image_id": "81lFe21atuS",
+     "source_title": "Strathwood Watering Can with Antique Bronze Finish",
+     "source_url": "https://amazon-berkeley-objects.s3.amazonaws.com/images/original/18/1862ea0f.jpg",
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ],
+     "low_resolution": false
+    }
+   ],
+   "count": 4
+  },
+  {
+   "type": "T-Shirt",
+   "category": "Apparel",
+   "photos": [
+    {
+     "card": "card/t-shirt-1.webp",
+     "large": "large/t-shirt-1.webp",
+     "generated": true,
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ]
+    },
+    {
+     "card": "card/t-shirt-2.webp",
+     "large": "large/t-shirt-2.webp",
+     "generated": true,
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ]
+    },
+    {
+     "card": "card/t-shirt-3.webp",
+     "large": "large/t-shirt-3.webp",
+     "generated": true,
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ]
+    },
+    {
+     "card": "card/t-shirt-4.webp",
+     "large": "large/t-shirt-4.webp",
+     "generated": true,
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ]
+    }
+   ],
+   "count": 4
+  },
+  {
+   "type": "Hoodie",
+   "category": "Apparel",
+   "photos": [
+    {
+     "card": "card/hoodie-1.webp",
+     "large": "large/hoodie-1.webp",
+     "generated": true,
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ]
+    },
+    {
+     "card": "card/hoodie-2.webp",
+     "large": "large/hoodie-2.webp",
+     "generated": true,
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ]
+    },
+    {
+     "card": "card/hoodie-3.webp",
+     "large": "large/hoodie-3.webp",
+     "generated": true,
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ]
+    },
+    {
+     "card": "card/hoodie-4.webp",
+     "large": "large/hoodie-4.webp",
+     "generated": true,
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ]
+    }
+   ],
+   "count": 4
+  },
+  {
+   "type": "Jeans",
+   "category": "Apparel",
+   "photos": [
+    {
+     "card": "card/jeans-1.webp",
+     "large": "large/jeans-1.webp",
+     "generated": true,
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ]
+    },
+    {
+     "card": "card/jeans-2.webp",
+     "large": "large/jeans-2.webp",
+     "generated": true,
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ]
+    },
+    {
+     "card": "card/jeans-3.webp",
+     "large": "large/jeans-3.webp",
+     "generated": true,
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ]
+    },
+    {
+     "card": "card/jeans-4.webp",
+     "large": "large/jeans-4.webp",
+     "generated": true,
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ]
+    }
+   ],
+   "count": 4
+  },
+  {
+   "type": "Dress",
+   "category": "Apparel",
+   "photos": [
+    {
+     "card": "card/dress-1.webp",
+     "large": "large/dress-1.webp",
+     "generated": true,
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ]
+    },
+    {
+     "card": "card/dress-2.webp",
+     "large": "large/dress-2.webp",
+     "generated": true,
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ]
+    },
+    {
+     "card": "card/dress-3.webp",
+     "large": "large/dress-3.webp",
+     "generated": true,
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ]
+    },
+    {
+     "card": "card/dress-4.webp",
+     "large": "large/dress-4.webp",
+     "generated": true,
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ]
+    }
+   ],
+   "count": 4
+  },
+  {
+   "type": "Abaya",
+   "category": "Apparel",
+   "photos": [
+    {
+     "card": "card/abaya-1.webp",
+     "large": "large/abaya-1.webp",
+     "generated": true,
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ]
+    },
+    {
+     "card": "card/abaya-2.webp",
+     "large": "large/abaya-2.webp",
+     "generated": true,
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ]
+    },
+    {
+     "card": "card/abaya-3.webp",
+     "large": "large/abaya-3.webp",
+     "generated": true,
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ]
+    },
+    {
+     "card": "card/abaya-4.webp",
+     "large": "large/abaya-4.webp",
+     "generated": true,
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ]
+    }
+   ],
+   "count": 4
+  },
+  {
+   "type": "Serum",
+   "category": "Beauty",
+   "photos": [
+    {
+     "card": "card/serum-1.webp",
+     "large": "large/serum-1.webp",
+     "generated": true,
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ]
+    },
+    {
+     "card": "card/serum-2.webp",
+     "large": "large/serum-2.webp",
+     "generated": true,
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ]
+    },
+    {
+     "card": "card/serum-3.webp",
+     "large": "large/serum-3.webp",
+     "generated": true,
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ]
+    },
+    {
+     "card": "card/serum-4.webp",
+     "large": "large/serum-4.webp",
+     "generated": true,
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ]
+    }
+   ],
+   "count": 4
+  },
+  {
+   "type": "Moisturizer",
+   "category": "Beauty",
+   "photos": [
+    {
+     "card": "card/moisturizer-1.webp",
+     "large": "large/moisturizer-1.webp",
+     "generated": true,
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ]
+    },
+    {
+     "card": "card/moisturizer-2.webp",
+     "large": "large/moisturizer-2.webp",
+     "generated": true,
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ]
+    },
+    {
+     "card": "card/moisturizer-3.webp",
+     "large": "large/moisturizer-3.webp",
+     "generated": true,
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ]
+    },
+    {
+     "card": "card/moisturizer-4.webp",
+     "large": "large/moisturizer-4.webp",
+     "generated": true,
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ]
+    }
+   ],
+   "count": 4
+  },
+  {
+   "type": "Perfume",
+   "category": "Beauty",
+   "photos": [
+    {
+     "card": "card/perfume-1.webp",
+     "large": "large/perfume-1.webp",
+     "generated": true,
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ]
+    },
+    {
+     "card": "card/perfume-2.webp",
+     "large": "large/perfume-2.webp",
+     "generated": true,
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ]
+    },
+    {
+     "card": "card/perfume-3.webp",
+     "large": "large/perfume-3.webp",
+     "generated": true,
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ]
+    },
+    {
+     "card": "card/perfume-4.webp",
+     "large": "large/perfume-4.webp",
+     "generated": true,
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ]
+    }
+   ],
+   "count": 4
+  },
+  {
+   "type": "Hair Oil",
+   "category": "Beauty",
+   "photos": [
+    {
+     "card": "card/hair-oil-1.webp",
+     "large": "large/hair-oil-1.webp",
+     "generated": true,
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ]
+    },
+    {
+     "card": "card/hair-oil-2.webp",
+     "large": "large/hair-oil-2.webp",
+     "generated": true,
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ]
+    },
+    {
+     "card": "card/hair-oil-3.webp",
+     "large": "large/hair-oil-3.webp",
+     "generated": true,
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ]
+    },
+    {
+     "card": "card/hair-oil-4.webp",
+     "large": "large/hair-oil-4.webp",
+     "generated": true,
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ]
+    }
+   ],
+   "count": 4
+  },
+  {
+   "type": "Face Mask",
+   "category": "Beauty",
+   "photos": [
+    {
+     "card": "card/face-mask-1.webp",
+     "large": "large/face-mask-1.webp",
+     "generated": true,
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ]
+    },
+    {
+     "card": "card/face-mask-2.webp",
+     "large": "large/face-mask-2.webp",
+     "generated": true,
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ]
+    },
+    {
+     "card": "card/face-mask-3.webp",
+     "large": "large/face-mask-3.webp",
+     "generated": true,
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ]
+    },
+    {
+     "card": "card/face-mask-4.webp",
+     "large": "large/face-mask-4.webp",
+     "generated": true,
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ]
+    }
+   ],
+   "count": 4
+  },
+  {
+   "type": "Coffee Beans",
+   "category": "Grocery",
+   "photos": [
+    {
+     "card": "card/coffee-beans-1.webp",
+     "large": "large/coffee-beans-1.webp",
+     "generated": true,
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ]
+    },
+    {
+     "card": "card/coffee-beans-2.webp",
+     "large": "large/coffee-beans-2.webp",
+     "generated": true,
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ]
+    },
+    {
+     "card": "card/coffee-beans-3.webp",
+     "large": "large/coffee-beans-3.webp",
+     "generated": true,
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ]
+    },
+    {
+     "card": "card/coffee-beans-4.webp",
+     "large": "large/coffee-beans-4.webp",
+     "generated": true,
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ]
+    }
+   ],
+   "count": 4
+  },
+  {
+   "type": "Halva",
+   "category": "Grocery",
+   "photos": [
+    {
+     "card": "card/halva-1.webp",
+     "large": "large/halva-1.webp",
+     "generated": true,
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ]
+    },
+    {
+     "card": "card/halva-2.webp",
+     "large": "large/halva-2.webp",
+     "generated": true,
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ]
+    },
+    {
+     "card": "card/halva-3.webp",
+     "large": "large/halva-3.webp",
+     "generated": true,
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ]
+    },
+    {
+     "card": "card/halva-4.webp",
+     "large": "large/halva-4.webp",
+     "generated": true,
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ]
+    }
+   ],
+   "count": 4
+  },
+  {
+   "type": "Football",
+   "category": "Sports",
+   "photos": [
+    {
+     "card": "card/football-1.webp",
+     "large": "large/football-1.webp",
+     "generated": true,
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ]
+    },
+    {
+     "card": "card/football-2.webp",
+     "large": "large/football-2.webp",
+     "generated": true,
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ]
+    },
+    {
+     "card": "card/football-3.webp",
+     "large": "large/football-3.webp",
+     "generated": true,
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ]
+    },
+    {
+     "card": "card/football-4.webp",
+     "large": "large/football-4.webp",
+     "generated": true,
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ]
+    }
+   ],
+   "count": 4
+  },
+  {
+   "type": "Puzzle",
+   "category": "Toys",
+   "photos": [
+    {
+     "card": "card/puzzle-1.webp",
+     "large": "large/puzzle-1.webp",
+     "generated": true,
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ]
+    },
+    {
+     "card": "card/puzzle-2.webp",
+     "large": "large/puzzle-2.webp",
+     "generated": true,
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ]
+    },
+    {
+     "card": "card/puzzle-3.webp",
+     "large": "large/puzzle-3.webp",
+     "generated": true,
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ]
+    },
+    {
+     "card": "card/puzzle-4.webp",
+     "large": "large/puzzle-4.webp",
+     "generated": true,
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ]
+    }
+   ],
+   "count": 4
+  },
+  {
+   "type": "Kite",
+   "category": "Toys",
+   "photos": [
+    {
+     "card": "card/kite-1.webp",
+     "large": "large/kite-1.webp",
+     "generated": true,
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ]
+    },
+    {
+     "card": "card/kite-2.webp",
+     "large": "large/kite-2.webp",
+     "generated": true,
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ]
+    },
+    {
+     "card": "card/kite-3.webp",
+     "large": "large/kite-3.webp",
+     "generated": true,
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ]
+    },
+    {
+     "card": "card/kite-4.webp",
+     "large": "large/kite-4.webp",
+     "generated": true,
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ]
+    }
+   ],
+   "count": 4
+  },
+  {
+   "type": "Novel",
+   "category": "Books",
+   "photos": [
+    {
+     "card": "card/novel-1.webp",
+     "large": "large/novel-1.webp",
+     "generated": true,
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ]
+    },
+    {
+     "card": "card/novel-2.webp",
+     "large": "large/novel-2.webp",
+     "generated": true,
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ]
+    },
+    {
+     "card": "card/novel-3.webp",
+     "large": "large/novel-3.webp",
+     "generated": true,
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ]
+    },
+    {
+     "card": "card/novel-4.webp",
+     "large": "large/novel-4.webp",
+     "generated": true,
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ]
+    }
+   ],
+   "count": 4
+  },
+  {
+   "type": "Cookbook",
+   "category": "Books",
+   "photos": [
+    {
+     "card": "card/cookbook-1.webp",
+     "large": "large/cookbook-1.webp",
+     "generated": true,
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ]
+    },
+    {
+     "card": "card/cookbook-2.webp",
+     "large": "large/cookbook-2.webp",
+     "generated": true,
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ]
+    },
+    {
+     "card": "card/cookbook-3.webp",
+     "large": "large/cookbook-3.webp",
+     "generated": true,
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ]
+    },
+    {
+     "card": "card/cookbook-4.webp",
+     "large": "large/cookbook-4.webp",
+     "generated": true,
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ]
+    }
+   ],
+   "count": 4
+  },
+  {
+   "type": "Stroller",
+   "category": "Baby",
+   "photos": [
+    {
+     "card": "card/stroller-1.webp",
+     "large": "large/stroller-1.webp",
+     "generated": true,
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ]
+    },
+    {
+     "card": "card/stroller-2.webp",
+     "large": "large/stroller-2.webp",
+     "generated": true,
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ]
+    },
+    {
+     "card": "card/stroller-3.webp",
+     "large": "large/stroller-3.webp",
+     "generated": true,
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ]
+    },
+    {
+     "card": "card/stroller-4.webp",
+     "large": "large/stroller-4.webp",
+     "generated": true,
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ]
+    }
+   ],
+   "count": 4
+  },
+  {
+   "type": "Seeds Pack",
+   "category": "Garden",
+   "photos": [
+    {
+     "card": "card/seeds-pack-1.webp",
+     "large": "large/seeds-pack-1.webp",
+     "generated": true,
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ]
+    },
+    {
+     "card": "card/seeds-pack-2.webp",
+     "large": "large/seeds-pack-2.webp",
+     "generated": true,
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ]
+    },
+    {
+     "card": "card/seeds-pack-3.webp",
+     "large": "large/seeds-pack-3.webp",
+     "generated": true,
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ]
+    },
+    {
+     "card": "card/seeds-pack-4.webp",
+     "large": "large/seeds-pack-4.webp",
+     "generated": true,
+     "changes": [
+      "cropped, centred on white, resized, converted to WebP"
+     ]
+    }
+   ],
+   "count": 4
+  }
+ ]
+}

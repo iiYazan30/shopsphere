@@ -67,6 +67,22 @@ class CatalogTest extends ApiTest {
     }
 
     @Test
+    void storeListShowsTheThreeNewestActiveProducts() throws Exception {
+        Business shop = business();
+        Business neighbour = business();
+        long second = product(shop, unique(), 10);
+        long third = product(shop, unique(), 10);
+        long fourth = product(shop, unique(), 10);
+        jdbc.sql("UPDATE products SET is_active = 0 WHERE id = ?").param(product(shop, unique(), 10)).update();
+
+        mvc.perform(get("/api/stores").param("after", String.valueOf(shop.storeId() - 1)).param("limit", "2"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].newest[*].id").value(contains((int) fourth, (int) third, (int) second)))
+                .andExpect(jsonPath("$[1].id").value(neighbour.storeId()))
+                .andExpect(jsonPath("$[1].newest[*].id").value(contains((int) neighbour.productId())));
+    }
+
+    @Test
     void rejectsBadSortCursorAndLimit() throws Exception {
         Business shop = business();
         mvc.perform(get("/api/products").param("sort", "title")).andExpect(status().isBadRequest());

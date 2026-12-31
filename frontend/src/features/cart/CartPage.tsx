@@ -92,7 +92,7 @@ function CartRow({ item, currency }: { item: CartItem; currency?: string }) {
   const unitPrice = currency && item.unitPrice !== null ? money(item.unitPrice, currency) : null
   return <li className="order-line">
     <div className="order-line-product">
-      <ProductThumb id={productId} title={title} category={item.category ?? undefined} />
+      <ProductThumb id={productId} title={title} />
       <div>
         <Link className="order-link" to={`/products/${productId}`}>{title}</Link>
         {unitPrice && <p className="number">{unitPrice} each</p>}

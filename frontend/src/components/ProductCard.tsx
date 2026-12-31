@@ -1,35 +1,30 @@
-import { useMemo } from 'react'
 import { Link } from 'react-router'
 import type { Product } from '../api/types'
 import { money } from '../money'
-import { Stitched } from '../theme/Stitched.jsx'
-import { productTile } from '../theme/stitch.js'
+import { photoOf } from '../photos/photos'
 import { AddToCart } from './AddToCart'
+import { ProductPhoto } from './ProductPhoto'
 
 type ProductCardProps = {
   product: Product
-  onAddToCart?: (product: Product) => void
+  /** Inside one store its name is already the page's heading. */
+  showStore?: boolean
 }
 
-export function ProductCard({ product, onAddToCart }: ProductCardProps) {
-  const { id, title, category, price, currency, stockQty, storeName, storeSlug } = product
-  const art = useMemo(() => productTile({ id, title, category }), [id, title, category])
+export function stockText(stockQty: number) {
+  return stockQty === 0 ? 'Sold out' : stockQty <= 5 ? `Only ${stockQty} left` : 'In stock'
+}
 
+export function ProductCard({ product, showStore = true }: ProductCardProps) {
+  const { id, title, price, currency, stockQty, storeName, storeSlug } = product
   return (
-    <article className="product-card">
-      <Link className="product-link" to={`/products/${id}`}>
-        <Stitched art={art} className="product-art" />
-        <h3 className="product-name">{title}</h3>
-      </Link>
-      <Link className="product-store" to={`/stores/${encodeURIComponent(storeSlug)}`}>{storeName}</Link>
-      <div className="product-purchase">
-        <p className="price number">{money(price, currency)}</p>
-        {stockQty === 0 ? <p className="muted">Sold out</p> : onAddToCart ? (
-          <button className="button" type="button" aria-label={`Add to cart: ${title}`} onClick={() => onAddToCart(product)}>
-            Add to cart
-          </button>
-        ) : <AddToCart product={product} />}
-      </div>
+    <article className={stockQty === 0 ? 'product-card is-sold-out' : 'product-card'}>
+      <h3 className="product-name"><Link className="product-link" to={`/products/${id}`}>{title}</Link></h3>
+      <ProductPhoto photo={photoOf(product)} />
+      <p className="price number">{money(price, currency).replace('\u00a0', ' ')}</p>
+      {showStore && <Link className="product-store" to={`/stores/${encodeURIComponent(storeSlug)}`}>{storeName}</Link>}
+      <p className={stockQty > 5 ? 'product-stock' : 'product-stock is-low'}>{stockText(stockQty)}</p>
+      <AddToCart product={product} />
     </article>
   )
 }

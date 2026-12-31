@@ -1,6 +1,6 @@
 # ShopSphere: plan and decisions
 
-The shared reference for Yazan, Claude and Codex. Last updated 31 December 2026, after step 24.
+The shared reference for Yazan, Claude and Codex. Last updated 31 December 2026, after step 25.
 
 - **When sources disagree, the repo wins:** git log and [evidence/](evidence/) first, then this file, then the
   original [plan document](https://claude.ai/artifact/S1nG5omtafxhS9cW1MAowL) (in Arabic).
@@ -82,7 +82,8 @@ Each step adds one thing, passes its check, and gets its own commit before the n
 | | **Phase 6: delivery** | | | |
 | 22 | Speed and clean-up round on the full data | Both speed targets met in the browser's Network panel | Claude, Codex | Done, commit "Step 22", [evidence](evidence/22-speed/README.md) |
 | 23 | README, report, contribution table, video script | Runs on a clean machine from the README; everything in the video repeats live | Both | Report drafted and README written. README run from a fresh clone, [evidence](evidence/23-clean-start/README.md). Open: contribution table, video |
-| 24 | The shop wall as the front page, and its look on the whole site | All 12 shelves open the right category by mouse, touch and keyboard; home page under 1 s | Claude, Codex | Done, commit "Step 24", [evidence](evidence/24-shop-wall/README.md), [spec](docs/theme/SPEC.md). Next: product photos, then the pages behind the wall |
+| 24 | The shop wall as the front page, and its look on the whole site | All 12 shelves open the right category by mouse, touch and keyboard; home page under 1 s | Claude, Codex | Done, commit "Step 24", [evidence](evidence/24-shop-wall/README.md), [spec](docs/theme/SPEC.md) |
+| 25 | Category, search, product and store pages as shelves of product photos | All 69 types show a fitting picture; a whole order in the browser; pages under 1 s, search under 2 s | Claude, Codex | Done, commit "Step 25", [evidence](evidence/25-product-shelves/README.md) |
 
 Codex writes and Claude reviews, corrects and tests every Codex step.
 
@@ -131,6 +132,7 @@ Seven were kept in step 6. Step 13 replaced one of them, so these seven exist no
 |---|---|---|---|
 | 28 Dec | Palestinian embroidery theme, chosen by Yazan. **Its motifs are our own drawings: never call them heritage patterns** in the report or video | It gives each of the 200 stores its own pattern, which shows the multi-tenant idea | Cut paper, blueprint |
 | 31 Dec | A shop wall as the front page, with 12 shelves that open the categories, approved by Yazan. **Its pictures are computer-generated: never call them real photos** in the report or video | The embroidered pictures did not show what is sold | Keeping the embroidery; the drawn first version of the wall |
+| 31 Dec | Real product photos from Amazon Berkeley Objects (CC BY 4.0, credited in the footer and README), one per product by its type and id. Computer-generated ones, marked in the manifest and on the product page, for the types the dataset lacks | Shoppers see what is sold; a product never changes its picture; the database stays as it is | A picture column in `products`; the embroidery drawings, now removed |
 | 29 Dec | Another merchant's data answers 404, not 403 | It does not reveal that the row exists | 403 |
 | 29 Dec | Pages continue from the last row | Page 21 costs the same as page 1 | `OFFSET` |
 | 29 Dec | The cart holds product ids and quantities only, from one store | Prices and stock always come fresh from MySQL | Storing prices |
@@ -183,6 +185,7 @@ Measured on Yazan's PC. "Store 1" is the biggest store, with 12% of all orders.
 | Slowest search on the full data | | 106 ms | [10](evidence/10-search/search-check.txt) |
 | In the browser: slowest store, product, cart or checkout page (target 1 s) | | 442 ms | [22](evidence/22-speed/README.md) |
 | In the browser: home page, the shop wall (target 1 s) | | 414 ms | [24](evidence/24-shop-wall/README.md) |
+| In the browser: slowest load of the pages with product photos, built site (targets 1 s, search 2 s) | | 507 ms, search 401 ms | [25](evidence/25-product-shelves/README.md) |
 | In the browser: slowest search (target 2 s) | | 340 ms | [22](evidence/22-speed/README.md) |
 | In the browser: slowest merchant or admin page (target 2 s) | | 684 ms | [22](evidence/22-speed/README.md) |
 | A merchant's edit appears in search | | 0.4 s | [10](evidence/10-search/search-check.txt) |
@@ -236,8 +239,10 @@ deliverable. Source: [Codex best practices](https://learn.chatgpt.com/docs/learn
 - **Contribution table:** how the work is split between the 3 members is still to do (step 23).
 - **Disk:** the weekly full backup needs about 12.5 GB free on C:, a daily one 5.5 GB, or it is refused with a clear line.
   Free space moved between 6.5 and 24 GB on the evening of 29 December. Check it before Friday, 1 January 2027, 21:00.
-- **Test data in `shopdb_full`:** 122 test orders, 118 in store 1 and 4 in store 3, counted after step 22 ([how](evidence/22-speed/README.md)).
+- **Test data in `shopdb_full`:** 122 test orders counted after step 22 ([how](evidence/22-speed/README.md)), and one more, 7409104, from step 25.
   Every run of a checkout check adds more, so count again before quoting row totals in the video.
+- **Old look in the report and video:** both were written before steps 24 and 25. `video/SCRIPT.md` still describes the
+  embroidery patterns. Check their text and pictures before submitting.
 - **Clean start:** the README was followed from a fresh clone with 1% of the data, up to an order in the browser
   ([evidence](evidence/23-clean-start/README.md)). It has not been tried on another computer.
 - **Partitions** exist until June 2027. Add the next month before then ([how](db/README.md)).

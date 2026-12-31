@@ -6,7 +6,10 @@ import { useLoad } from '../../api/useLoad'
 import type { Category, Product } from '../../api/types'
 import { usePageTitle } from '../../app/usePageTitle'
 import { ProductCard } from '../../components/ProductCard'
-import { ErrorState, LoadError, LoadingState } from '../../components/States'
+import { SectionShelf } from '../../components/SectionShelf'
+import { ErrorState, LoadingShelves } from '../../components/States'
+import { typesOf } from '../../photos/photos'
+import { sectionPath } from '../../wall/sections'
 
 type Facets = {
   total: number
@@ -40,16 +43,11 @@ function SearchPrompt() {
   const categories = useLoad<Category[]>('/categories')
   return (
     <>
-      <p>Enter a product, category or store name in the search box above.</p>
-      {categories.loading && <LoadingState label="Loading categories" />}
-      {!!categories.error && <LoadError error={categories.error} detail="We could not load categories." onRetry={categories.reload} />}
-      {categories.data && (
-        <nav className="category-links" aria-label="Product categories">
-          {categories.data.map(({ name, products }) => (
-            <Link key={name} to={`/products?${new URLSearchParams({ category: name })}`}>{name} ({products})</Link>
-          ))}
-        </nav>
-      )}
+      <p>Enter a product, category or store name in the search box above, or open a shelf.</p>
+      <SectionShelf label="Product categories" sections={Object.keys(typesOf).map(name => ({
+        name, type: typesOf[name][0], to: sectionPath(name),
+        note: categories.data?.find(item => item.name === name)?.products.toLocaleString('en') ?? '\u00a0',
+      }))} />
     </>
   )
 }
@@ -65,6 +63,8 @@ function SearchResults({ query }: { query: string }) {
   const max = currency ? params.get('maxPrice') ?? '' : ''
   const [minDraft, setMinDraft] = useState(min)
   const [maxDraft, setMaxDraft] = useState(max)
+  const wide = useWideScreen()
+  const [panelOpen, setPanelOpen] = useState(false)
 
   useEffect(() => {
     setMinDraft(min)
@@ -99,64 +99,74 @@ function SearchResults({ query }: { query: string }) {
     if (currency) setParams(change({ minPrice: minDraft, maxPrice: maxDraft }))
   }
 
+  const filterCount = filters.filter(name => name !== 'sort' && params.get(name)).length
+
   return (
-    <>
-      <p role="status">
-        {!results.loading && total !== undefined && (total === 1 ? '1 result' : `${total.toLocaleString()} results`)}
-      </p>
-      <nav className="category-links" aria-label="Product categories">
-        <Link preventScrollReset to={{ search: change({ category: '' }).toString() }} aria-current={!category ? 'true' : undefined}>All</Link>
-        {categories.map(({ name, products }) => (
-          <Link key={name} preventScrollReset to={{ search: change({ category: name }).toString() }}
-            aria-current={category === name ? 'true' : undefined}>{name} ({products})</Link>
-        ))}
-      </nav>
-      <div className="search-filters">
-        <label>
-          Currency
-          <select className="field" value={currency} onChange={event => {
-            const value = event.target.value
-            setParams(change({ currency: value, minPrice: '', maxPrice: '', sort: value && sort !== 'relevance' ? sort : '' }))
-          }}>
-            <option value="">All currencies</option>
-            {currency && !currencies.some(item => item.code === currency) && <option value={currency}>{currency}</option>}
-            {currencies.map(({ code, products }) => <option key={code} value={code}>{code} ({products})</option>)}
-          </select>
-        </label>
-        <form className="search-prices" onSubmit={applyPrices}>
-          <label>Min price<input className="field" type="number" min="0" step="0.01" disabled={!currency}
-            value={minDraft} onChange={event => setMinDraft(event.target.value)} /></label>
-          <label>Max price<input className="field" type="number" min={minDraft || '0'} step="0.01" disabled={!currency}
-            value={maxDraft} onChange={event => setMaxDraft(event.target.value)} /></label>
-          <button className="button" type="submit" disabled={!currency}>Apply prices</button>
-        </form>
-        <label className="search-stock">
-          <input type="checkbox" checked={inStock === 'true'}
-            onChange={event => setParams(change({ inStock: event.target.checked ? 'true' : '' }))} />
-          In stock only
-        </label>
-        <label>
-          Sort by
-          <select className="field" value={sort} aria-describedby={!currency ? 'search-price-hint' : undefined}
-            onChange={event => setParams(change({ sort: event.target.value === 'relevance' ? '' : event.target.value }))}>
-            <option value="relevance">Relevance</option>
-            {currency && <>
-              <option value="price_asc">Price, low to high</option>
-              <option value="price_desc">Price, high to low</option>
-            </>}
-          </select>
-        </label>
-        <button className="button button-outline" type="button" aria-disabled={!hasFilters}
-          onClick={() => { if (hasFilters) setParams({ q: query }) }}>Clear filters</button>
-      </div>
-      {!currency && <p className="muted" id="search-price-hint">Choose a currency to compare prices.</p>}
+    <div className="search-layout">
+      <details className="search-panel" open={wide || panelOpen} onToggle={event => { if (!wide) setPanelOpen(event.currentTarget.open) }}>
+        <summary>Filters{filterCount > 0 && ` (${filterCount})`}</summary>
+        <div className="search-filters">
+          <nav className="search-categories" aria-label="Product categories">
+            <h2>Category</h2>
+            <Link preventScrollReset to={{ search: change({ category: '' }).toString() }} aria-current={!category ? 'true' : undefined}>All</Link>
+            {categories.map(({ name, products }) => (
+              <Link key={name} preventScrollReset to={{ search: change({ category: name }).toString() }}
+                aria-current={category === name ? 'true' : undefined}>{name} <span className="number">({products})</span></Link>
+            ))}
+          </nav>
+          <label className="search-stock">
+            <input type="checkbox" checked={inStock === 'true'}
+              onChange={event => setParams(change({ inStock: event.target.checked ? 'true' : '' }))} />
+            In stock only
+          </label>
+          <label>
+            Currency
+            <select className="field" value={currency} onChange={event => {
+              const value = event.target.value
+              setParams(change({ currency: value, minPrice: '', maxPrice: '', sort: value && sort !== 'relevance' ? sort : '' }))
+            }}>
+              <option value="">All currencies</option>
+              {currency && !currencies.some(item => item.code === currency) && <option value={currency}>{currency}</option>}
+              {currencies.map(({ code, products }) => <option key={code} value={code}>{code} ({products})</option>)}
+            </select>
+          </label>
+          {!currency && <p className="muted" id="search-price-hint">Choose a currency to filter or sort by price.</p>}
+          <form className="search-prices" onSubmit={applyPrices}>
+            <label>Min price<input className="field" type="number" min="0" step="0.01" disabled={!currency}
+              value={minDraft} onChange={event => setMinDraft(event.target.value)} /></label>
+            <label>Max price<input className="field" type="number" min={minDraft || '0'} step="0.01" disabled={!currency}
+              value={maxDraft} onChange={event => setMaxDraft(event.target.value)} /></label>
+            <button className="button button-outline" type="submit" disabled={!currency}>Apply prices</button>
+          </form>
+          <button className="button button-outline" type="button" aria-disabled={!hasFilters}
+            onClick={() => { if (hasFilters) setParams({ q: query }) }}>Clear filters</button>
+        </div>
+      </details>
       <div className="catalog-results">
+        <div className="search-bar">
+          <p role="status">
+            {results.loading ? !!results.items.length && !results.hasMore && 'Updating results'
+              : total !== undefined && (total === 1 ? '1 result' : `${total.toLocaleString('en')} results`)}
+          </p>
+          <label>
+            Sort by
+            <select className="field" value={sort} aria-describedby={!currency ? 'search-price-hint' : undefined}
+              onChange={event => setParams(change({ sort: event.target.value === 'relevance' ? '' : event.target.value }))}>
+              <option value="relevance">Relevance</option>
+              {currency && <>
+                <option value="price_asc">Price, low to high</option>
+                <option value="price_desc">Price, high to low</option>
+              </>}
+            </select>
+          </label>
+        </div>
         {results.items.length > 0 && (
           <div className="product-grid">
             {results.items.map(product => <ProductCard key={product.id} product={product} />)}
           </div>
         )}
-        {results.loading && <LoadingState label={results.hasMore ? 'Loading more products' : 'Loading search results'} />}
+        {results.loading && (!results.items.length || results.hasMore) &&
+          <LoadingShelves label={results.hasMore ? 'Loading more products' : 'Loading search results'} count={results.hasMore ? 4 : 24} />}
         {!!results.error && <ErrorState detail={results.error instanceof ApiError && results.error.status === 503
           ? results.error.message : 'We could not load search results.'} onRetry={results.loadMore} />}
         {!results.loading && !results.error && !results.items.length && !results.hasMore && (
@@ -166,8 +176,22 @@ function SearchResults({ query }: { query: string }) {
           </div>
         )}
         {results.hasMore && !results.error &&
-          <button className="button" type="button" disabled={results.loading} onClick={results.loadMore}>Show more</button>}
+          <button className="button" type="button" aria-disabled={results.loading} onClick={results.loadMore}>Show more</button>}
       </div>
-    </>
+    </div>
   )
+}
+
+/** Wide screens show the filters beside the results; narrow ones fold them. */
+function useWideScreen() {
+  const query = '(min-width: 900px)'
+  const [wide, setWide] = useState(() => window.matchMedia?.(query).matches ?? true)
+  useEffect(() => {
+    const media = window.matchMedia?.(query)
+    if (!media) return
+    const update = () => setWide(media.matches)
+    media.addEventListener('change', update)
+    return () => media.removeEventListener('change', update)
+  }, [])
+  return wide
 }

@@ -1,0 +1,22 @@
+http://localhost:5190, 7 loads each after one warm-up. Jump: layout shift score, under 0.1 is good
+
+Screen | Page | median ms | slowest ms | target ms | pictures KB | biggest jump
+---|---|--:|--:|--:|--:|--:
+Desktop 1440x900 | All products | 539 | 753 | 1000 | 376 | 0.003
+Desktop 1440x900 | One category | 528 | 582 | 1000 | 215 | 0.005
+Desktop 1440x900 | Product | 451 | 513 | 1000 | 139 | 0.002
+Desktop 1440x900 | Store list | 563 | 680 | 1000 | 712 | 0.003
+Desktop 1440x900 | Store | 556 | 664 | 1000 | 305 | 0.002
+Desktop 1440x900 | Search | 468 | 674 | 2000 | 82 | 0.009
+Desktop 1440x900 | Cart | 445 | 481 | 1000 | 24 | 0.010
+Desktop 1440x900 | My orders | 459 | 538 | 1000 | 0 | 0.010
+Phone 390x844 | All products | 488 | 635 | 1000 | 204 | 0.000
+Phone 390x844 | One category | 493 | 523 | 1000 | 154 | 0.000
+Phone 390x844 | Product | 415 | 563 | 1000 | 139 | 0.000
+Phone 390x844 | Store list | 486 | 635 | 1000 | 304 | 0.000
+Phone 390x844 | Store | 454 | 521 | 1000 | 116 | 0.000
+Phone 390x844 | Search | 477 | 633 | 2000 | 82 | 0.000
+Phone 390x844 | Cart | 454 | 545 | 1000 | 24 | 0.000
+Phone 390x844 | My orders | 475 | 581 | 1000 | 0 | 0.009
+
+PASS: every load was under its target

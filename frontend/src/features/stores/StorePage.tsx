@@ -3,8 +3,7 @@ import { useLoad } from '../../api/useLoad'
 import type { StoreDetail } from '../../api/types'
 import { usePageTitle } from '../../app/usePageTitle'
 import { LoadError } from '../../components/States'
-import { StoreBand } from '../../components/StoreBand'
-import { ProductCatalog } from '../products/ProductsPage'
+import { StoreCatalog } from '../products/ProductsPage'
 
 export function StorePage() {
   const { slug } = useParams<'slug'>()
@@ -24,21 +23,19 @@ export function StorePage() {
   return (
     <div className="store-page">
       {store.data ? (
-        <StoreBand store={store.data} description={`${products.toLocaleString('en')} ${products === 1 ? 'product' : 'products'}`}
-          productsHref="#products" />
+        <header className="band-dark store-band">
+          <h1 className="store-name">{store.data.name}</h1>
+          <p>{products.toLocaleString('en')} {products === 1 ? 'product' : 'products'}, prices in {store.data.currency}</p>
+        </header>
       ) : (
         <div className="band-dark store-band loading-state" role="status">
           <span className="visually-hidden">Loading store</span>
-          <div className="store-band-copy" aria-hidden="true">
-            <div className="store-name" />
-            <div className="loading-line loading-line-short" />
-            <div className="loading-line" />
-          </div>
-          <div className="store-band-art" />
+          <div className="store-name" aria-hidden="true" />
+          <div className="loading-line loading-line-short" aria-hidden="true" />
         </div>
       )}
       <div hidden={store.loading}>
-        <ProductCatalog endpoint={`${path}/products`} inStore />
+        <StoreCatalog endpoint={`${path}/products`} />
       </div>
     </div>
   )

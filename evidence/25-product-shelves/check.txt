@@ -1,0 +1,11 @@
+PASS Layout, phones - 12 pages, width, controls, first 12 cards, peak CLS 0.02728
+PASS Layout, wide - 18 pages, width, controls, first 12 cards, peak CLS 0.00978
+PASS Categories 2 - Electronics, Footwear, Garden, Grocery: 23 type links, 552 search products and matching images
+PASS Categories 1 - Apparel, Baby, Beauty, Books: 24 type links, 576 search products and matching images
+PASS Filters - mug filters, clear, store 1 category, both price directions and two distinct pages each
+PASS Keyboard - Tab, visible outline, store, + and Enter to /products/59996
+SKIP Purchase - use --order to place one real order
+PASS Photos - both disclosures and identical files on cards, details and simulated cart thumbnails
+PASS Categories 3 - Home, Jewelry, Sports, Toys: 22 type links, 528 search products and matching images
+PASS Empty and failed answers - four empty or missing responses and four HTTP failures, all actions recovered
+PASS Browser errors and failed requests - none

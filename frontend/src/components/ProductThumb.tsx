@@ -1,8 +1,8 @@
-import { useMemo } from 'react'
-import { Stitched } from '../theme/Stitched.jsx'
-import { productThumb } from '../theme/stitch.js'
+import { photoOf, photoUrl } from '../photos/photos'
 
-export function ProductThumb({ id, title, category = '' }: { id: number; title: string; category?: string }) {
-  const art = useMemo(() => productThumb({ id, title, category }), [id, title, category])
-  return <Stitched art={art} className="order-thumb" />
+export function ProductThumb({ id, title }: { id: number; title: string }) {
+  const photo = photoOf({ id, title })
+  return <span className="order-thumb">
+    {photo && <img src={photoUrl(photo)} alt="" width={64} height={64} loading="lazy" decoding="async" />}
+  </span>
 }

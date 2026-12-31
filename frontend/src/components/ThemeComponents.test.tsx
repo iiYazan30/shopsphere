@@ -1,21 +1,34 @@
 // @vitest-environment jsdom
+import { existsSync } from 'node:fs'
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter, useLocation } from 'react-router'
 import { afterEach, expect, it, vi } from 'vitest'
 import { sampleProducts, sampleStore } from '../sample/sample-data'
-import { productThumb } from '../theme/stitch.js'
+import { photoOf, typeOf, typesOf } from '../photos/photos'
+import photos from '../photos/photos.json'
 import { DataTable } from './DataTable'
 import { ProductCard } from './ProductCard'
 import { SiteHeader } from './SiteHeader'
-import { EmptyState, ErrorState, LoadingState } from './States'
+import { EmptyState, ErrorState, LoadingShelves } from './States'
 
 afterEach(cleanup)
 
-it('draws a picture for a product of an unknown type in every category', () => {
-  for (const category of ['Apparel', 'Baby', 'Beauty', 'Books', 'Electronics', 'Footwear', 'Garden', 'Grocery', 'Home',
-    'Jewelry', 'Sports', 'Toys']) {
-    expect(productThumb({ id: 1, title: 'Something new', category }).paths, category).not.toHaveLength(0)
+it('has a picture file in both sizes for each of the 69 types', () => {
+  expect(Object.values(typesOf).flat().sort()).toEqual(Object.keys(photos).sort())
+  expect(Object.keys(photos)).toHaveLength(69)
+  for (const { name } of Object.values(photos).flat()) {
+    for (const size of ['card', 'large']) expect(existsSync(`public/photos/${size}/${name}.webp`), name).toBe(true)
   }
+})
+
+it('gives a product the photo of its own type, always the same one', () => {
+  expect(typeOf('Eco Cotton Baby Blanket')).toBe('Baby Blanket')
+  expect(typeOf('Travel Silk Blanket')).toBe('Blanket')
+  expect(typeOf('Something new')).toBeUndefined()
+  const lamp = { id: 60_001, title: 'Eco Brass Lamp' }
+  expect(photoOf(lamp)?.name).toMatch(/^lamp-/)
+  expect(photoOf(lamp)).toBe(photoOf({ ...lamp, title: 'Limited Oak Lamp' }))
+  expect(new Set([1, 2, 3].map(id => photoOf({ ...lamp, id })?.name)).size).toBe(3)
 })
 
 it('shows the site links and supplied cart count, and submits the search', () => {
@@ -40,18 +53,18 @@ it('shows the site links and supplied cart count, and submits the search', () =>
 
 it('renders the product and uses the supplied store currency', () => {
   const product = { ...sampleProducts[0], currency: 'EUR' }
-  const add = vi.fn()
   const { container } = render(
-    <MemoryRouter><ProductCard product={product} onAddToCart={add} /></MemoryRouter>,
+    <MemoryRouter><ProductCard product={product} /></MemoryRouter>,
   )
 
   expect(screen.getByRole('heading', { name: 'Ceramic Mug' })).toBeTruthy()
   expect(screen.getByRole('link', { name: sampleStore.name }).getAttribute('href')).toBe('/stores/olive-and-loom')
   expect(screen.getByRole('link', { name: 'Ceramic Mug' }).getAttribute('href')).toBe('/products/1')
   expect(screen.getByText('€48.00')).toBeTruthy()
-  expect(container.querySelector('svg[aria-hidden="true"] path')).toBeTruthy()
-  fireEvent.click(screen.getByRole('button', { name: /add to cart/i }))
-  expect(add).toHaveBeenCalledWith(product)
+  expect(screen.getByText('In stock')).toBeTruthy()
+  const image = container.querySelector('img')
+  expect(image?.getAttribute('src')).toMatch(/^\/photos\/card\/mug-\d\.webp$/)
+  expect([image?.getAttribute('loading'), image?.getAttribute('width'), image?.getAttribute('height')]).toEqual(['lazy', '440', '440'])
 })
 
 it('replaces the add-to-cart action with Sold out at zero stock', () => {
@@ -81,11 +94,11 @@ it('associates table headers and caption and aligns numeric cells', () => {
   expect(screen.getByRole('cell', { name: '2' }).classList.contains('end')).toBe(true)
 })
 
-it('announces loading and renders the stitched borders without a product', () => {
-  const { container } = render(<LoadingState />)
+it('announces loading and keeps the place of the products', () => {
+  const { container } = render(<LoadingShelves count={6} />)
 
   expect(screen.getByRole('status').textContent).toBe('Loading products')
-  expect(container.querySelectorAll('svg path')).toHaveLength(2)
+  expect(container.querySelectorAll('.shelf')).toHaveLength(6)
   expect(screen.queryByRole('img')).toBeNull()
 })
 

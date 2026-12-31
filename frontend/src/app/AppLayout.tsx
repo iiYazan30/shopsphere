@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, Outlet, useLocation } from 'react-router'
 import { SiteHeader } from '../components/SiteHeader'
-import { StitchDefs } from '../theme/Stitched.jsx'
 import type { findOnWall } from '../wall/sections'
 import { useSession } from './session'
 import { availableItemCount, useCart } from './cart'
@@ -38,7 +37,6 @@ export function AppLayout() {
 
   return (
     <>
-      <StitchDefs />
       <a className="skip-link" href="#main">Skip to content</a>
       <SiteHeader user={user} loading={status === 'loading'} onSignOut={() => void logout()} signingOut={signingOut}
         match={pathname === '/' ? match : null} onMatch={setMatch} cartCount={cartCount} showPrimary={!merchantPage} />
@@ -48,6 +46,9 @@ export function AppLayout() {
       </main>
       <footer className="site-footer">
         <p>ShopSphere</p>
+        <p className="photo-credit">Product photos: <a href="https://amazon-berkeley-objects.s3.amazonaws.com/index.html">Amazon Berkeley Objects</a> dataset,
+          © Amazon.com, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Cropped, resized and in places
+          retouched. Some product pictures are computer-generated.</p>
         <Link to="/products">All products</Link>
         <Link to="/stores">Stores</Link>
       </footer>

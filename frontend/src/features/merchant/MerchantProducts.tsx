@@ -24,7 +24,7 @@ export function MerchantProducts() {
   const page = useKeyset(path, readMerchantProducts, 'cursor', { keepPrevious: true })
   const columns: TableColumn<MerchantProduct>[] = [
     { id: 'title', heading: 'Product', cell: row => <div className="order-line-product">
-      <ProductThumb id={row.id} title={row.title} category={row.category} />
+      <ProductThumb id={row.id} title={row.title} />
       <Link to={`${base}/products/${row.id}`}>{row.title}</Link>
     </div> },
     { id: 'sku', heading: 'SKU', cell: row => row.sku },
