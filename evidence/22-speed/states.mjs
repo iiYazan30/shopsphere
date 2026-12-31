@@ -18,7 +18,7 @@ for (const role of ['customer', 'merchant1', 'admin']) {
   await page.getByLabel('Email').fill(role + '@demo.test')
   await page.getByLabel('Password').fill(DEMO_PASSWORD)
   await page.getByRole('button', {name: 'Sign in', exact: true}).click()
-  await page.locator('.account-name').waitFor({state: 'attached'})
+  await page.getByText('Sign out').waitFor({state: 'attached'})
   states[role] = await page.context().storageState()
   if (role === 'customer') {
     const ids = await page.evaluate(async () => {

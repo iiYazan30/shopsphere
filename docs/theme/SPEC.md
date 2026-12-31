@@ -11,7 +11,7 @@ behind it show the products standing on the same oak shelves.
 
 | Part | Look |
 |---|---|
-| Home page, header, footer, "All categories", colours, fonts, buttons, fields | New |
+| Home page, header, footer, colours, fonts, buttons, fields | New |
 | Category, search, product, store page and store list | New: shelves with product photos |
 | Cart, checkout, orders, sign-in, merchant and admin pages | New in step 26: panels on the oak-grain ground; on a phone a table row is a card |
 | Search suggestions, dropdowns, filters, buttons, states of every control | New in step 26: [Controls](#controls) |
@@ -32,7 +32,7 @@ All in `frontend/src/`.
 | `wall/sections.ts` | The 12 sections: name, click area, label and where each product is in the picture. `sectionPath(name)` is the one place that knows a category's address |
 | `wall/ShopWall.tsx`, `wall/wall.css` | The wall: shelves, lights, and the camera that moves into a shelf |
 | `wall/images/` | The pictures, and [where they come from](../../frontend/src/wall/images/README.md) |
-| `components/SiteHeader.tsx`, `components/CategoryDialog.tsx` | Header and "All categories", on every page |
+| `components/SiteHeader.tsx` | The header, on every page |
 | `theme/shelves.css` | Shelves, product cards, and the pages behind the wall |
 | `photos/photos.ts` | The 69 product types by category, and `photoOf(product)`: the one place that picks a photo |
 | `photos/` (data), `public/photos/` (pictures) | [Where they come from, and how to rebuild them](../../frontend/src/photos/README.md) |
@@ -59,12 +59,16 @@ All in `frontend/src/`.
 
 ## Header
 
-Logo, search, "Shop wall", "All categories", then Stores, the account links and the cart. Below 1000px the links are the
-first row and scroll away; logo, "Shop wall", "All categories" and search stay on screen. Merchants see no product search. Enter submits the search.
+Logo, search, "Shop wall", "All products", "All stores", then the account links and the cart. The same for every role, except
+that merchants see no product search. The account's name is not shown. Enter submits the search.
 
-**The way back to the wall** is on every page, merchant and admin pages too: "Shop wall" with a house icon, the logo, and the
-first choice in the "All categories" panel, with a picture of the wall. It is never called only "Home", because Home is also a
-category. On the wall itself the link is marked as the current page. Below 1200px both buttons put the icon above the word.
+- The link of the current page is marked. "All products" stays marked in a category and on a product, "All stores" in a store.
+- Below 1300px the three shop links put the icon above the word. Below 1000px logo, account and cart are the first row and
+  scroll away; the shop links and search stay on screen.
+- **The way back to the wall** is on every page: "Shop wall" with a house icon, and the logo. It is never called only
+  "Home", because Home is also a category.
+- **Categories** are reached from the wall, from the shelf on "All products", and from the row of names on a category's page.
+  The row scrolls to the open category. With a mouse and a window under 1000px it breaks into lines, because a mouse cannot swipe.
 
 ## Controls
 

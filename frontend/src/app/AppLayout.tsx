@@ -13,7 +13,6 @@ export function AppLayout() {
   const [signingOut, setSigningOut] = useState(false)
   const [signOutError, setSignOutError] = useState('')
   const { user, status, signOut } = useSession()
-  const merchantPage = user?.role === 'merchant' && (pathname === '/merchant' || pathname.startsWith('/merchant/'))
   const { cart } = useCart()
   const cartCount = !user || user.role === 'customer'
     ? availableItemCount(cart)
@@ -39,7 +38,7 @@ export function AppLayout() {
     <>
       <a className="skip-link" href="#main">Skip to content</a>
       <SiteHeader user={user} loading={status === 'loading'} onSignOut={() => void logout()} signingOut={signingOut}
-        match={pathname === '/' ? match : null} onMatch={setMatch} cartCount={cartCount} showPrimary={!merchantPage} />
+        match={pathname === '/' ? match : null} onMatch={setMatch} cartCount={cartCount} />
       {signOutError && <p className="header-error" role="alert">{signOutError}</p>}
       <main id="main" tabIndex={-1} ref={main}>
         <Outlet context={{ match: match?.section.slug, returning }} />
@@ -51,7 +50,7 @@ export function AppLayout() {
           retouched. Some product pictures are computer-generated. A picture shows the type of product, so some repeat.</p>
         <nav aria-label="Footer">
           <Link to="/products">All products</Link>
-          <Link to="/stores">Stores</Link>
+          <Link to="/stores">All stores</Link>
         </nav>
       </footer>
     </>

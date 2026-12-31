@@ -1,0 +1,11 @@
+PASS Way back, guest, touch - 3 pages by touch, the logo, All products, All stores, header fits
+PASS Way back, guest - 3 pages by mouse and keyboard, the logo, All products, All stores, header fits
+PASS Way back, customer, touch - 7 pages by touch, the logo, All products, All stores, header fits
+PASS Way back, merchant1, touch - 3 pages by touch, the logo, All products, All stores, header fits
+PASS Way back, customer - 7 pages by mouse and keyboard, the logo, All products, All stores, header fits
+PASS Way back, merchant1 - 3 pages by mouse and keyboard, the logo, All products, All stores, header fits
+PASS Way back, admin - 1 pages by mouse and keyboard, the logo, All products, All stores, header fits
+PASS Way back, admin, touch - 1 pages by touch, the logo, All products, All stores, header fits
+PASS Categories, keyboard - 12 categories from the shelf and from the row, by keyboard
+PASS Categories, mouse - 12 categories from the shelf and from the row, by mouse
+PASS Categories, touch - 12 categories from the shelf and from the row, by touch

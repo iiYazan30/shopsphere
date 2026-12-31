@@ -55,6 +55,15 @@
 .category-links a:is(:hover, [aria-current])::after { transform: scaleX(1); }
 .category-links a:focus-visible { outline-offset: -4px; }
 .category-links [aria-current] { font-weight: 600; }
+/* A mouse cannot swipe, so there the row breaks into two instead. */
+@media (max-width: 1099px) and (hover: hover) {
+  .category-links { padding-inline-start: calc(var(--gutter) - 7px); }
+  .category-links a { padding: 0 7px; }
+  .category-links a:first-child { margin-inline-start: 0; }
+  .category-links a::after { inset-inline: 7px; }
+}
+/* Fixed columns: the number of lines does not change when the web font arrives. */
+@media (max-width: 999px) and (hover: hover) { .category-links { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); justify-items: start; } }
 .page-content:has(> .category-links:first-child) { padding-block-start: 0; }
 .section-shelf { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(104px, 1fr); overflow-x: auto; margin-block-end: 40px; scrollbar-width: thin; scrollbar-color: #c3ad92 transparent; }
 .section-shelf a { display: block; padding-block-end: 6px; color: var(--ink); text-align: center; text-decoration: none; }

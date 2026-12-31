@@ -10,7 +10,7 @@ The wall pictures are computer-generated ([how](../../frontend/src/wall/images/R
 
 - All 12 shelves open the right category with mouse, simulated touch and keyboard. Each time the page shows the 24
   products the API returned, all of that category, and Back returns to the same shelf.
-- "All categories" shows the real counts. Typing "vase" lights the Home shelf; Enter opens the real search.
+- The shelf on "All products" shows the real counts. Typing "vase" lights the Home shelf; Enter opens the real search.
 - Stores, a store page, cart, sign-in, My orders, the merchant's overview, orders and products, and the admin list open.
 - Five screen sizes from 360 to 1440 px: no sideways scroll, no covered label, every control at least 44 px high.
 

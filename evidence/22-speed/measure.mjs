@@ -185,7 +185,7 @@ async function login(browser, role) {
   await page.getByLabel('Email').fill(account + '@demo.test');
   await page.locator('#password').fill(DEMO_PASSWORD).catch(() => { throw Error('Password field unavailable'); });
   await page.getByRole('button', {name: 'Sign in', exact: true}).click();
-  await page.locator('.account-name').waitFor({state: 'attached'});
+  await page.getByText('Sign out').waitFor({state: 'attached'});
   await page.close();
   return context;
 }

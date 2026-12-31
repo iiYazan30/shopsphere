@@ -88,7 +88,7 @@ it('shows twelve shelf links without loading the catalog', async () => {
   expect(links.map(link => link.getAttribute('href'))).toEqual(names.map(name => '/products?category=' + name))
   await screen.findByRole('link', { name: 'Sign in' })
   expect(fetchMock.mock.calls.map(([path]) => path)).toEqual(['/api/auth/me'])
-  expect(screen.getByRole('link', { name: 'All products' }).getAttribute('href')).toBe('/products')
+  expect(within(screen.getByRole('banner')).getByRole('link', { name: 'All products' }).getAttribute('href')).toBe('/products')
   expect(screen.getByRole('combobox', { name: 'Search products' })).toBeTruthy()
   expect(screen.getByRole('link', { name: 'Cart (0)' }).getAttribute('href')).toBe('/cart')
   expect(screen.getByRole('link', { name: 'CC BY 4.0' })).toBeTruthy()
@@ -124,39 +124,6 @@ it('lights the matching shelf and submits a product search from the keyboard', a
   await waitFor(() => expect(screen.getByLabelText('Location').textContent).toBe('/search?q=vase'))
   fill('Search products', 'mug')
   expect(screen.getByRole('listbox')).toBeTruthy()
-})
-
-it('loads counts on demand, retries, keeps the list and closes on navigation', async () => {
-  let calls = 0
-  mockApi(url => {
-    if (url.pathname === '/api/categories' && ++calls === 1) return problem(503, 'Busy')
-  })
-  renderRoute('/')
-  const trigger = screen.getByRole('button', { name: 'All categories' })
-  const dialog = document.querySelector<HTMLDialogElement>('.category-dialog')!
-  dialog.showModal = () => { dialog.open = true }
-  dialog.close = () => { dialog.open = false }
-  expect(calls).toBe(0)
-  fireEvent.click(trigger)
-  expect(await within(dialog).findByRole('alert')).toBeTruthy()
-  fireEvent.click(within(dialog).getByText('Try again'))
-  const home = await within(dialog).findByRole('link', { name: 'Home 57,000 products' })
-  expect(home.getAttribute('href')).toBe('/products?category=Home')
-  expect(within(dialog).getByRole('link', { name: 'Garden 12 products' })).toBeTruthy()
-  fireEvent.click(within(dialog).getByRole('button', { name: 'Close' }))
-  expect(document.activeElement).toBe(trigger)
-  fireEvent.click(trigger)
-  fireEvent(dialog, new Event('cancel', { cancelable: true }))
-  expect(dialog.open).toBe(false)
-  expect(document.activeElement).toBe(trigger)
-  fireEvent.click(trigger)
-  fireEvent.click(dialog)
-  expect(dialog.open).toBe(false)
-  fireEvent.click(trigger)
-  expect(calls).toBe(2)
-  fireEvent.click(home)
-  expect(dialog.open).toBe(false)
-  await screen.findByRole('heading', { level: 1, name: 'Home' })
 })
 
 it('leaves Ctrl-click alone and restores the shelf on Back without animations', async () => {
@@ -240,7 +207,8 @@ it('signs in and follows a safe next path', async () => {
   expect(new Headers(login?.headers).get('X-XSRF-TOKEN')).toBe('login-token')
   expect(JSON.parse(String(login?.body))).toEqual({ email: customer.email, password: 'mypassword' })
   expect(await screen.findByRole('heading', { level: 1, name: 'Home' })).toBeTruthy()
-  expect(screen.getByText(customer.fullName)).toBeTruthy()
+  expect(screen.getByRole('button', { name: 'Sign out' })).toBeTruthy()
+  expect(screen.queryByText(customer.fullName)).toBeNull()
   expect(screen.getByLabelText('Location').textContent).toBe('/products?category=Home')
   expect(document.title).toBe('Home · ShopSphere')
   expect(document.activeElement).toBe(screen.getByRole('main'))

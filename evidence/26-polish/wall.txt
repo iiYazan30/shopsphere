@@ -1,6 +1,0 @@
-PASS Way back, merchant1, touch - 3 pages by touch, the logo, header fits
-PASS Way back, merchant1 - 3 pages by mouse and keyboard, the logo, header fits
-PASS Way back, customer, touch - 7 pages by touch, the logo, the category panel, header fits
-PASS Way back, admin, touch - 1 pages by touch, the logo, the category panel, header fits
-PASS Way back, admin - 1 pages by mouse and keyboard, the logo, the category panel, header fits
-PASS Way back, customer - 7 pages by mouse and keyboard, the logo, the category panel, header fits

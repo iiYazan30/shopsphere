@@ -178,14 +178,14 @@ async function reduced(page) {
   const longest = await page.evaluate(() => Math.max(0, ...document.getAnimations().map(a => +a.effect.getTiming().duration)))
   assert.ok(longest <= 1, 'animation of ' + longest + ' ms'); return 'no movement'
 }
-/** From every kind of page, one press on "Shop wall" opens the wall; and the header fits at every width while signed in. */
+/** From every kind of page, one press on "Shop wall" opens the wall; and the header fits at every width. */
 async function wayBack(page, who, paths, touch) {
-  await signIn(page, who)
+  if (who !== 'guest') await signIn(page, who)
   const wall = page.getByRole('link', { name: 'Shop wall', exact: true }), atWall = async () => {
     await page.waitForURL(u => u.pathname === '/'); await page.locator('.shop-wall').waitFor()
-    await holds(() => wall.first().getAttribute('aria-current'), 'page'); assert.equal(await page.evaluate(() => scrollY), 0)
+    await holds(() => wall.first().getAttribute('aria-current'), 'page'); await holds(() => page.evaluate(() => scrollY), 0)
   }
-  const open = async path => { await page.goto(path); await page.getByText('Sign out').waitFor(); await page.waitForFunction(() => document.querySelector('main').innerText.length > 20); assert.equal(await wall.getAttribute('aria-current'), null) }
+  const open = async path => { await page.goto(path); await page.getByText(who === 'guest' ? 'Sign in' : 'Sign out').first().waitFor(); await page.waitForFunction(() => document.querySelector('main').innerText.length > 20); assert.equal(await wall.getAttribute('aria-current'), null) }
   for (const path of paths) {
     await open(path); await page.mouse.wheel(0, 500)
     if (touch) await wall.tap()
@@ -193,11 +193,12 @@ async function wayBack(page, who, paths, touch) {
     await atWall()
   }
   await open(paths[0]); await page.locator('.site-brand').click(); await atWall()
-  if (who !== 'merchant1') {
-    await open(paths[0]); await page.getByRole('button', { name: 'All categories' }).click()
-    const first = page.locator('.category-dialog a').first(); await page.locator('.category-dialog li').first().waitFor(); await page.waitForTimeout(400); await shot(page, 'dialog-' + (touch ? 'phone' : 'desktop'))
-    assert.match(await first.innerText(), /^Shop wall/); await first.click(); await atWall(); assert.ok(!await page.locator('.category-dialog').evaluate(el => el.open))
+  for (const [name, path] of [['All products', '/products'], ['All stores', '/stores']]) {
+    const link = page.locator('.site-places').getByText(name, { exact: true })
+    await open(paths[0]); await (touch ? link.tap() : link.click()); await page.waitForURL(u => u.pathname === path)
+    await holds(() => link.getAttribute('aria-current'), 'page')
   }
+  assert.equal(await page.getByText(/^Demo /).count(), 0, 'no account name')
   await open(paths[0])
   const issues = []
   for (const width of touch ? [390, 360] : [1920, 1440, 1366, 1200, 1100, 1024, 900, 768]) {
@@ -205,15 +206,27 @@ async function wayBack(page, who, paths, touch) {
     issues.push(...await page.evaluate(width => {
       const found = [], shown = [...document.querySelectorAll('.site-brand, .site-search, .site-places > .button, .site-links > *')].filter(el => el.checkVisibility()).map(el => [el.className || el.textContent, el.getBoundingClientRect()])
       if (document.documentElement.scrollWidth > innerWidth) found.push(width + ' scrolls sideways')
-      if (document.querySelector('.site-places').getBoundingClientRect().top >= document.querySelector('.site-brand').getBoundingClientRect().bottom) found.push(width + ' wraps')
+      const top = name => document.querySelector(name).getBoundingClientRect(); if (top('.site-links').top >= top('.site-brand').bottom || width > 999 && top('.site-places').top >= top('.site-brand').bottom) found.push(width + ' wraps')
       shown.forEach(([a, p], i) => {
-        if (p.left < 0 || p.right > innerWidth || p.height < 23 || a.includes('search') && p.width < 180) found.push(`${width} ${a} ${Math.round(p.left)}-${Math.round(p.right)}`)
+        if (p.left < 0 || p.right > innerWidth || p.height < 23 || a.includes('button') && p.height < 44 || a.includes('search') && p.width < 180) found.push(`${width} ${a} ${Math.round(p.left)}-${Math.round(p.right)}`)
         shown.slice(i + 1).forEach(([b, q]) => { if (p.left < q.right - 1 && q.left < p.right - 1 && p.top < q.bottom - 1 && q.top < p.bottom - 1) found.push(`${width} ${a} over ${b}`) })
       }); return found
     }, width)); await shot(page, `header-${who}-${width}`)
   }
   assert.ok(!issues.length, issues.join(' | '))
-  return `${paths.length} pages by ${touch ? 'touch' : 'mouse and keyboard'}, the logo${who === 'merchant1' ? '' : ', the category panel'}, header fits`
+  return `${paths.length} pages by ${touch ? 'touch' : 'mouse and keyboard'}, the logo, All products, All stores, header fits`
+}
+/** Every category without the wall: from the shelf on All products, and from the row of names on a category page. */
+async function reach(page, how) {
+  const names = (await (await page.request.get('/api/categories')).json()).map(c => c.name); assert.equal(names.length, 12)
+  for (const [from, row] of [['/products', '.section-shelf'], ['/products?category=Baby', '.category-links']]) for (const name of names) {
+    await page.goto(from); const link = page.locator(row + ' a').filter({ hasText: name }); await link.waitFor()
+    if (how === 'touch') await link.tap(); else if (how === 'mouse') await link.click(); else { await link.focus(); await page.keyboard.press('Enter') }
+    await page.locator('main h1').filter({ hasText: name }).waitFor(); assert.equal(url(page), '/products?category=' + name)
+    await holds(() => page.locator('.category-links [aria-current]').innerText(), name)
+    const box = await page.locator('.category-links [aria-current]').boundingBox(); assert.ok(box.x >= 0 && box.x + box.width <= page.viewportSize().width && box.height >= 44, name + ' is in view')
+  }
+  return '12 categories from the shelf and from the row, by ' + how
 }
 async function order(page) {
   await signIn(page)
@@ -231,8 +244,9 @@ const groups = [['Suggestions, keyboard', suggestKeyboard, desktop], ['Suggestio
   ['Filters', filters, desktop], ['Filters, touch', filtersTouch, phone], ['Quantity, add and notice', cart, desktop], ['Contrast', contrast, desktop], ['Short window', shortWindow, { viewport: { width: 1280, height: 420 } }],
   ['Layout, wide', page => layout(page, [[1440, 900], [1024, 768]]), desktop], ['Layout, narrow', page => layout(page, [[768, 1024], [390, 844], [360, 740]]), desktop],
   ['Reduced motion', reduced, desktop],
-  ...[['customer', ['/products?category=Home', '/products/1000', '/cart', '/checkout', '/orders', '/search?q=mug', '/stores']], ['merchant1', ['/merchant/1', '/merchant/1/orders', '/merchant/1/products']], ['admin', ['/admin']]]
-    .flatMap(([who, paths]) => [[`Way back, ${who}`, page => wayBack(page, who, paths, false), desktop], [`Way back, ${who}, touch`, page => wayBack(page, who, paths, true), phone]]), ...values.order ? [['Purchase', order, desktop]] : []].filter(([name]) => new RegExp(values.only, 'i').test(name))
+  ...[['guest', ['/products?category=Home', '/products/1000', '/signin']], ['customer', ['/products?category=Home', '/products/1000', '/cart', '/checkout', '/orders', '/search?q=mug', '/stores']], ['merchant1', ['/merchant/1', '/merchant/1/orders', '/merchant/1/products']], ['admin', ['/admin']]]
+    .flatMap(([who, paths]) => [[`Way back, ${who}`, page => wayBack(page, who, paths, false), desktop], [`Way back, ${who}, touch`, page => wayBack(page, who, paths, true), phone]]),
+  ['Categories, mouse', page => reach(page, 'mouse'), { viewport: { width: 1024, height: 768 } }], ['Categories, keyboard', page => reach(page, 'keyboard'), desktop], ['Categories, touch', page => reach(page, 'touch'), phone], ...values.order ? [['Purchase', order, desktop]] : []].filter(([name]) => new RegExp(values.only, 'i').test(name))
 const browser = await chromium.launch({ channel: 'msedge' })
 async function worker() {
   for (let job; (job = groups.shift());) {

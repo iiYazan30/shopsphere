@@ -4,8 +4,8 @@ PASS Dropdown, mouse and keyboard - mouse, Space, arrows, Enter, Escape; unavail
 PASS Dropdown, touch - opens, chooses and closes by tap
 PASS Suggestions, mouse - store by mouse, no result, click outside, search service down, search button, the wall still lights up
 PASS Filters - checkbox by Space, prices by Enter, one chip per filter, remove one and all
-PASS Filters, touch - panel, checkbox, "Show results" closes it
 PASS Contrast - text on grain 11.7, muted on grain 4.9, link on grain 4.9, muted on panel 6.7, muted on chosen row 5.4, button 15.2, button hover 9.4, added 6.5, on dark grain 8.6, disabled text 5.5, field border 4.2, field border on grain 3.0, outline button border 3.2
+PASS Filters, touch - panel, checkbox, "Show results" closes it
 PASS Short window - the list ends inside the window and scrolls to the last choice
 PASS Reduced motion - no movement
 PASS Quantity, add and notice - stepper limits, sending, added, a notice that stays, Escape, Tab order and focus, cart count

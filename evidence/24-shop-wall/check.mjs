@@ -72,7 +72,7 @@ async function layout(page) {
     const issues = [], labels = []
     const width = document.documentElement.clientWidth
     if (Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) > width) issues.push('horizontal scroll')
-    for (const selector of ['.site-brand', 'input[name=q]', 'button.open-categories', 'nav.site-links a', 'header button']) {
+    for (const selector of ['.site-brand', 'input[name=q]', '.site-places a', 'nav.site-links a', 'header button']) {
       const controls = [...document.querySelectorAll(selector)].filter(el => el.checkVisibility())
       if (!controls.length || controls.some(el => el.getBoundingClientRect().height < 44)) issues.push(selector + ' height')
     }
@@ -123,7 +123,8 @@ async function layout(page) {
 
 async function reduced(page) {
   await home(page)
-  const running = () => page.evaluate(() => document.getAnimations().filter(a => a.playState === 'running').length)
+  // Reduced motion cuts every transition to 0.01 ms, which nobody sees but this can catch.
+  const running = () => page.evaluate(() => document.getAnimations().filter(a => a.playState === 'running' && a.effect.getTiming().duration > 1).length)
   assert.equal(await running(), 0, 'animations on load')
   await category(page, 'Apparel', async () => {
     await page.locator(spot('Apparel') + ' .wall-label').click()
@@ -132,27 +133,23 @@ async function reduced(page) {
   return 'no running animations and Apparel opens'
 }
 
-async function dialog(page) {
+async function counts(page) {
   const response = await page.request.get('/api/categories')
   assert.ok(response.ok(), 'categories HTTP ' + response.status())
   const categories = await response.json()
   assert.equal(categories.length, 12)
-  const button = page.locator('button.open-categories')
-  await button.click()
-  const links = page.locator('dialog.category-dialog[open] a[href^="/products?category="]')
+  await page.locator('.site-places').getByText('All products', { exact: true }).click()
+  const links = page.locator('.section-shelf a[href^="/products?category="]')
   await links.nth(11).waitFor()
   assert.equal(await links.count(), 12)
+  await page.waitForFunction(() => /\d/.test(document.querySelector('.section-shelf').innerText))
   for (const { name, products } of categories) {
     const link = links.and(page.locator(`[href="/products?category=${name}"]`))
     const text = await link.innerText()
     assert.ok(text.includes(name) && text.replace(/\D/g, '') === String(products), name + ' count: ' + text)
   }
-  await page.keyboard.press('Escape')
-  await page.locator('dialog.category-dialog').waitFor({ state: 'hidden' })
-  await visible(page, 'button.open-categories:focus')
-  await button.click()
   await category(page, 'Books', () => links.and(page.locator('[href$="=Books"]')).click())
-  return '12 API counts, Escape restores focus and Books opens'
+  return 'All products shows 12 API counts and Books opens'
 }
 
 async function search(page) {
@@ -169,7 +166,7 @@ async function search(page) {
 }
 
 async function store(page) {
-  await nav(page).getByRole('link', { name: 'Stores', exact: true }).click()
+  await page.locator('.site-places').getByText('All stores', { exact: true }).click()
   await page.waitForURL('/stores')
   const first = page.locator('.store-link').first()
   const path = await first.getAttribute('href')
@@ -304,7 +301,7 @@ const groups = [
   ['Mouse 1440x900', desktop, routes], ['Touch 390x844', phone, routes], ['Keyboard 1440x900', desktop, routes],
   ['Site customer', desktop, customer], ['Site guest', desktop, guest],
   ['Site merchant1', desktop, management], ['Site admin', desktop, management],
-  ['Reduced motion', { ...desktop, reducedMotion: 'reduce' }, reduced], ['Dialog', desktop, dialog], ['Search', desktop, search],
+  ['Reduced motion', { ...desktop, reducedMotion: 'reduce' }, reduced], ['Category counts', desktop, counts], ['Search', desktop, search],
   ...[[1440, 900], [1366, 768], [1024, 768], [390, 844], [360, 740]].map(([w, h]) =>
     [`Layout ${w}x${h}`, screen(w, h), layout]),
   ...(values.shots ? [['Shots desktop', desktop, shots], ['Shots phone', phone, shots]] : []),
