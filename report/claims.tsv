@@ -3,7 +3,7 @@
 # '-' instead of a file: not a measurement; the third column says what it is.
 12323508 12323509 12325046	-	student numbers, as Yazan wrote them
 10636415 2026 102 08	-	course number, year, course code and group
-02 03 05 06 07 08 10 11 12 13 15 16 17 18 19 20 22	-	evidence folder numbers
+02 03 05 06 07 08 10 11 12 13 15 16 17 18 19 20 22 23 24 25 26	-	evidence folder numbers
 21 4.2 8.4 01 04 09	-	versions and objective names (T01 to T09)
 200	evidence/02-load/verify.txt	| stores | 200 |
 71,932,236 71932236	PLAN.md	71,932,236
@@ -38,7 +38,6 @@
 100,000	evidence/20-replication/demo.txt	price change: 100000 products in one transaction
 1,823 42	evidence/20-replication/README.md	1,823 transactions, among them the price mistake and its repair, fetched in 42 s
 42	evidence/20-replication/catch-up.txt	1-3826 after 42 s
-30,023	evidence/16-merchant-admin/README.md	30,023 orders in 30 days
 200 5999983	evidence/08-auth/isolation-demo.txt	/api/merchant/stores/1/orders/5999983 200
 404 5999991	evidence/08-auth/isolation-demo.txt	/api/merchant/stores/2/orders/5999991 404
 404 5999991	evidence/08-auth/isolation-demo.txt	/api/merchant/stores/1/orders/5999991 404
@@ -133,15 +132,9 @@
 1290	evidence/20-replication/README.md	`ERROR 1290 (HY000) ... running with the --super-read-only option so it cannot execute this statement`
 4 3 2	evidence/12-deadlocks/experiment.txt	*** WE ROLL BACK TRANSACTION (2)
 74	evidence/06-indexes/README.md	74 s for `events_by_type_store` is a slow single run (step 3 measured 16.9 s for the same query)
-442	evidence/22-speed/README.md	| Store 1 | 1000 | 206 | 304 | 240 | 442 | 303 | met |
-281	evidence/22-speed/README.md	| My orders | 1000 | 217 | 281 | 174 | 141 | 279 | met |
 176	evidence/22-speed/README.md	| Place order | 1000 | – | – | 211 | 142 | 176 | met |
-340	evidence/22-speed/README.md	| Search one word | 2000 | 224 | 340 | 140 | 152 | 258 | met |
 684	evidence/22-speed/README.md	| Merchant overview | 2000 | 511 | 619 | 620 | 434 | 684 | met |
 122 118 4	evidence/22-speed/README.md	**122**, worth 7,922.23 in the stores' currencies: 118 in store 1 and 4 in store 3
-1.0 1.4	evidence/22-speed/README.md	on such a phone the slowest first openings take 1.0 to 1.4 s (Home, store, products)
-0.4 0.8	evidence/22-speed/README.md	Opened again, they take 0.4 to 0.8 s
-31	evidence/22-speed/README.md	**Result: both speed targets are met by every page and action, also right after a restart of all servers.
 122 6.1	evidence/17-schedule/demo.txt	DONE full backup, set 2026-12-29T175915Z, in 122 s: 6095 MB, checked
 25 2	evidence/17-schedule/real-schedule.txt	DONE daily backup 6 of set 2026-12-29T175915Z, in 25 s: 2 MB, checked
 21:00:12	evidence/17-schedule/real-schedule.txt	2026-12-29 21:00:12 +0200 START daily
@@ -154,3 +147,18 @@
 390	evidence/17-schedule/restore.txt	restored in 390 s
 13	evidence/17-schedule/restore.txt	PASS the transactions and all 13 tables are identical
 298 591	evidence/17-schedule/README.md	Restores on this PC took from 298 to 591 s
+22	evidence/23-clean-start/test-migrations.txt	Successfully applied 22 migrations
+26	evidence/02-load/verify.txt	| orders | 2024-12-15 00:00:22.000 | 2026-12-26 23:59:49.000 |
+31	-	the day the pictures of the site were taken, 31 December 2026
+346 263 83	evidence/25-product-shelves/README.md	Of 346 pictures, 263 are real photos and 83 are computer-generated
+4.0	README.md	CC BY 4.0
+1440 900	evidence/26-polish/speed.txt	Desktop 1440x900
+233 305	evidence/24-shop-wall/speed-build.txt	Desktop 1440x900 | 233 | 305 |
+1.0 1.2	evidence/24-shop-wall/speed-build.txt	Phone, processor slowed 4 times | 1039 | 1239 |
+624 704	evidence/26-polish/speed.txt	Desktop 1440x900 | All products | 624 | 704 |
+476 518	evidence/26-polish/speed.txt	Desktop 1440x900 | Product | 476 | 518 |
+453 516	evidence/26-polish/speed.txt	Desktop 1440x900 | Store | 453 | 516 |
+423 460	evidence/26-polish/speed.txt	Desktop 1440x900 | Cart | 423 | 460 |
+428 649	evidence/26-polish/speed.txt	Desktop 1440x900 | My orders | 428 | 649 |
+454 505	evidence/26-polish/speed.txt	Desktop 1440x900 | Search | 454 | 505 |
+507	evidence/25-product-shelves/speed-build.txt	Desktop 1440x900 | Store list | 357 | 507 |

@@ -6,17 +6,17 @@
 <style>
 @font-face{font-family:Work;src:url(fonts/work-sans-latin-400-normal.woff2);font-weight:400}
 @font-face{font-family:Work;src:url(fonts/work-sans-latin-600-normal.woff2);font-weight:600}
-@font-face{font-family:Jersey;src:url(fonts/jersey-10-latin-400-normal.woff2)}
+@font-face{font-family:Marcellus;src:url(fonts/marcellus-latin-400-normal.woff2)}
 @page{size:A4;margin:14mm 17mm 15mm;@bottom-left{content:"ShopSphere · Group 08 · DB-102 final report";font:8pt Work,'Segoe UI',sans-serif;color:#625b62}@bottom-right{content:counter(page) " / " counter(pages);font:8pt Work,'Segoe UI',sans-serif;color:#625b62}}
 *{box-sizing:border-box}
 body{margin:0;color:#18131a;font:400 9.3pt/1.42 Work,'Segoe UI',sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-h1{font:400 46pt/.9 Jersey,sans-serif;margin:0}
-h2{font:400 21pt/1 Jersey,sans-serif;margin:15pt 0 5pt;break-after:avoid}
+h1{font:400 34pt/1 Marcellus,Georgia,serif;margin:0}
+h2{font:600 14pt/1.15 Work,'Segoe UI',sans-serif;margin:15pt 0 5pt;break-after:avoid}
 h3{font-size:9.8pt;font-weight:600;margin:8pt 0 2pt;break-after:avoid}
 p{margin:0 0 5pt}ul,ol{margin:0 0 5pt;padding-left:13pt}li{margin:0 0 2pt}
 b,th{font-weight:600}
-.band{background:#18131a;color:#fff;padding:14pt 14pt 12pt;margin-bottom:9pt}
-.band p{margin:6pt 0 0;color:#e6e1e5}
+.band{background:#2a1c14;color:#fff;padding:14pt 14pt 12pt;margin-bottom:9pt}
+.band p{margin:6pt 0 0;color:#efe6da}
 table{border-collapse:collapse;width:100%;font-size:8.3pt;line-height:1.32;margin:3pt 0 7pt;break-inside:avoid}
 th{text-align:left;border-bottom:1.2pt solid #18131a;padding:2.5pt 5pt 2.5pt 0;vertical-align:bottom}
 td{border-bottom:.5pt solid #d5d0d4;padding:2.4pt 5pt 2.4pt 0;vertical-align:top}
@@ -26,6 +26,7 @@ pre{background:#f3f0f2;padding:5pt 7pt;margin:3pt 0 7pt;font-size:7.4pt;line-hei
 figure{margin:5pt 0 8pt;break-inside:avoid}figure svg,figure img{display:block;width:100%}
 figcaption{font-size:8.1pt;color:#625b62;margin-top:3pt}
 svg text{font-family:Work,'Segoe UI',sans-serif}
+a[href]{color:inherit}
 .e{color:#b5122b;font-size:7.6pt;white-space:nowrap}
 .todo{background:#ffe28a;color:#18131a;padding:0 3pt;font-weight:600}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10pt}
@@ -71,7 +72,7 @@ all <a class="e">[02]</a>. We therefore test with store 1, the worst case, and w
 
 <h2>2. Schema and ERD</h2>
 <p>We kept the eight course tables and added four, plus Flyway's own history table. The schema changes only through 22 numbered SQL files in <code>db/migration/</code>, which are also
-the full DDL. A test builds the first 19 on an empty database and finds the same columns, indexes, constraints and triggers as in the full database <a class="e">[05]</a>.</p>
+the full DDL. A test builds all 22 on an empty database <a class="e">[23]</a>. With the first 19 it also found the same columns, indexes, constraints and triggers as in the full database <a class="e">[05]</a>.</p>
 <table>
 <tr><th>What we added</th><th>Why</th></tr>
 <tr><td><code>users</code>, <code>customers.user_id</code></td><td>The course schema has no passwords or roles, and ties a customer to one store. One person can now sign in once and buy in many stores.</td></tr>
@@ -91,14 +92,24 @@ which MySQL does not allow on a partitioned table. A question mark means the col
 
 <h2>3. The marketplace</h2>
 <div class="two">
-<figure><div class="shot"><img src="../evidence/10-search/results.png" style="aspect-ratio:2560/1650;object-fit:cover;object-position:top" alt="Search results"></div>
-<figcaption>Figure 3. Search. Each product and store has its own drawing. The motifs are our own, inspired by the stitch technique of Palestinian embroidery. <a class="e">[10]</a></figcaption></figure>
-<figure><div class="shot"><img src="../evidence/16-merchant-admin/overview.png" style="aspect-ratio:2560/1650;object-fit:cover;object-position:top" alt="Merchant dashboard"></div>
-<figcaption>Figure 4. The dashboard of the biggest store: 30,023 orders in 30 days, on the full data. <a class="e">[16]</a></figcaption></figure>
+<figure><div class="shot"><img src="pictures/wall.jpg" alt="The front page: a shop wall with 12 shelves"></div>
+<figcaption>Figure 3. The front page. Each of the 12 shelves opens a category. The wall is a computer-generated picture, not a real shop. <a class="e">[24]</a></figcaption></figure>
+<figure><div class="shot"><img src="pictures/search.jpg" alt="Search results for mug"></div>
+<figcaption>Figure 4. Search on the full data. The photos show the type of product, not the exact item. <a class="e">[25]</a></figcaption></figure>
 </div>
-<p><b>Shopper.</b> A script drove a real browser through the whole path, on a wide screen and a phone width: open a product, sign in, fill the cart, pay, find the order in "My orders".
-In one run we threw away the server's answer on purpose. Pressing the button again gave one order, not two <a class="e">[15]</a>.
-<b>Merchant.</b> The same was done for editing a product, cancelling an order and reading the dashboard, and for an administrator suspending a store <a class="e">[16]</a>. Payment is simulated.</p>
+<div class="two">
+<figure><div class="shot"><img src="pictures/dashboard.jpg" style="aspect-ratio:2160/1200;object-fit:cover;object-position:top" alt="Merchant dashboard"></div>
+<figcaption>Figure 5. The dashboard of the biggest store on the full data, on 31 December. The generated orders end on 26 December <a class="e">[02]</a>, so the last days are almost empty and the change is negative.</figcaption></figure>
+<div>
+<p><b>Shopper.</b> A script drove a real browser through the whole path: open a product, sign in, fill the cart, pay, find the order in "My orders".
+In one run we threw away the server's answer on purpose. Pressing the button again gave one order, not two <a class="e">[15]</a>. A whole purchase was repeated on today's pages <a class="e">[26]</a>.</p>
+<p><b>Merchant.</b> Scripts also edited a product, cancelled an order and read the dashboard, and an administrator suspended a store <a class="e">[16]</a>.
+They ran before the final look of the pages. Since then we checked that these pages open <a class="e">[24] [26]</a>, not every action again. Payment is simulated.</p>
+</div>
+</div>
+<p><b>Pictures.</b> The course data has none, so the site chooses one of 346 by the type of product. 263 are real photos from the
+<a href="https://amazon-berkeley-objects.s3.amazonaws.com/index.html">Amazon Berkeley Objects</a> dataset (© Amazon.com, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>),
+which we cropped, resized and in places retouched. The other 83 are computer-generated, and their product pages say so <a class="e">[25]</a>. The full credit is in our README.</p>
 
 <h3>Tenant isolation, with failed attempts</h3>
 <p>Every merchant address contains a store number. Before any of them runs, one piece of code asks MySQL whether that store belongs to the signed-in merchant's
@@ -116,20 +127,32 @@ Someone else's data answers 404, the same as data that does not exist, so nobody
 caught all four <a class="e">[08]</a>.</p>
 
 <h3>Speed on the full data</h3>
+<p style="break-after:avoid">First the server alone, ten requests each:</p>
 <table>
-<tr><th>Request, ten times each</th><th class="n">API median</th><th class="n">API slowest</th><th class="n">Target</th><th class="n">Browser slowest <a class="e">[22]</a></th></tr>
-<tr><td>Store 1, its newest products <a class="e">[11]</a></td><td class="n">34 ms</td><td class="n">51 ms</td><td class="n">1 s</td><td class="n">442 ms</td></tr>
-<tr><td>"My orders" of a customer with 3,892 orders <a class="e">[11]</a></td><td class="n">26 ms</td><td class="n">437 ms</td><td class="n">1 s</td><td class="n">281 ms</td></tr>
-<tr><td>Checkout with two products (five real orders) <a class="e">[11]</a></td><td class="n">48 ms</td><td class="n">145 ms</td><td class="n">1 s</td><td class="n">176 ms</td></tr>
-<tr><td>Search, slowest of nine kinds <a class="e">[10]</a></td><td class="n">46 ms</td><td class="n">106 ms</td><td class="n">2 s</td><td class="n">340 ms</td></tr>
-<tr><td>Dashboard of store 1, 30 days <a class="e">[13]</a></td><td class="n">275 ms</td><td class="n">393 ms</td><td class="n">2 s</td><td class="n">684 ms</td></tr>
-<tr><td>Dashboard of store 1, 90 days <a class="e">[13]</a></td><td class="n">853 ms</td><td class="n">1,265 ms</td><td class="n">2 s</td><td class="n">not measured</td></tr>
+<tr><th>API request</th><th class="n">Median</th><th class="n">Slowest</th><th class="n">Target</th></tr>
+<tr><td>Store 1, its newest products <a class="e">[11]</a></td><td class="n">34 ms</td><td class="n">51 ms</td><td class="n">1 s</td></tr>
+<tr><td>"My orders" of a customer with 3,892 orders <a class="e">[11]</a></td><td class="n">26 ms</td><td class="n">437 ms</td><td class="n">1 s</td></tr>
+<tr><td>Checkout with two products (five real orders) <a class="e">[11]</a></td><td class="n">48 ms</td><td class="n">145 ms</td><td class="n">1 s</td></tr>
+<tr><td>Search, slowest of nine kinds <a class="e">[10]</a></td><td class="n">46 ms</td><td class="n">106 ms</td><td class="n">2 s</td></tr>
+<tr><td>Dashboard of store 1, 30 days <a class="e">[13]</a></td><td class="n">275 ms</td><td class="n">393 ms</td><td class="n">2 s</td></tr>
+<tr><td>Dashboard of store 1, 90 days <a class="e">[13]</a></td><td class="n">853 ms</td><td class="n">1,265 ms</td><td class="n">2 s</td></tr>
 </table>
-<p>The API columns time the server alone. The browser column is what a user waits for: from the click or the address until the page is complete, with its picture. It is the slowest of five
-openings with an empty cache, five warm ones, and the first after restarting all servers; for checkout it is pressing "Place order", three times and once after the restart.
-All 31 pages and actions we timed met their target. The browser and the servers share one PC.</p>
-<p><b>An extra check, beyond the plan's targets:</b> a phone width with the processor slowed four times. There the slowest first openings (home, store, products) take 1.0 to 1.4 s, so over 1 s,
-mostly because the browser is starting the application. Opened again, they take 0.4 to 0.8 s <a class="e">[22]</a>.</p>
+<p>Then what a user waits for in the browser, from the address until the data, the visible pictures and the fonts are drawn. We measured the built copy of the site at 1440 × 900,
+on the same PC as the servers, with the full data and an empty browser cache: seven loads of each page, nine of the front page.</p>
+<table>
+<tr><th>Page in the browser</th><th class="n">Median</th><th class="n">Slowest</th><th class="n">Target</th></tr>
+<tr><td>Front page, the shop wall <a class="e">[24]</a></td><td class="n">233 ms</td><td class="n">305 ms</td><td class="n">1 s</td></tr>
+<tr><td>All products <a class="e">[26]</a></td><td class="n">624 ms</td><td class="n">704 ms</td><td class="n">1 s</td></tr>
+<tr><td>One product <a class="e">[26]</a></td><td class="n">476 ms</td><td class="n">518 ms</td><td class="n">1 s</td></tr>
+<tr><td>One store, a different one each time <a class="e">[26]</a></td><td class="n">453 ms</td><td class="n">516 ms</td><td class="n">1 s</td></tr>
+<tr><td>Cart <a class="e">[26]</a></td><td class="n">423 ms</td><td class="n">460 ms</td><td class="n">1 s</td></tr>
+<tr><td>My orders <a class="e">[26]</a></td><td class="n">428 ms</td><td class="n">649 ms</td><td class="n">1 s</td></tr>
+<tr><td>Search <a class="e">[26]</a></td><td class="n">454 ms</td><td class="n">505 ms</td><td class="n">2 s</td></tr>
+</table>
+<p>The front page was timed before the last polish of the design. The other pages were faster before that polish, with 507 ms as the slowest load <a class="e">[25]</a>; we did not look for the reason.
+<b>Two times are from before the new look:</b> pressing "Place order" took at most 176 ms, and the 30-day dashboard of store 1 at most 684 ms <a class="e">[22]</a>.
+The server code behind both has not changed since, but their pages have. The 90-day dashboard was not timed in the browser.</p>
+<p><b>An extra check, beyond the plan's targets:</b> on a phone width with the processor slowed four times, the front page takes 1.0 s (median) and 1.2 s at most, so just over 1 s <a class="e">[24]</a>.</p>
 <p>A long list continues from the last row seen instead of using <code>OFFSET</code>, so page 21 of the customer's orders (24 ms) costs the same as
 page 1. <b>Search</b> uses Elasticsearch to find products and MySQL to give their price and stock, so a price is never old. Triggers write each change into a queue in the
 same transaction, and a worker sends it on. A renamed product was found after 371 ms. With Elasticsearch stopped, the shop kept working and the
@@ -154,7 +177,7 @@ Then we read <code>EXPLAIN ANALYZE</code> for each one, on store 1 where a store
 <p>"Rows read" is the average over many stores where the query is about one store, and the full count where the run was stopped early. "Alone" is one run with no limit and no other load. The four <code>events</code> queries were stopped by the workload's 20-second limit in 78 of 79 runs, so their real cost is higher than the total shows.
 Three causes explain all ten: <code>events</code> had no index but its primary key, two filters on <code>orders</code> and <code>payments</code> had none, and the store index did not hold the date.</p>
 <figure>{{slowest}}
-<figcaption>Figure 5. Average time of each query in the same workload, before and after the indexes. Each step to the right is ten times slower. <a class="e">[03] [06]</a></figcaption></figure>
+<figcaption>Figure 6. Average time of each query in the same workload, before and after the indexes. Each step to the right is ten times slower. <a class="e">[03] [06]</a></figcaption></figure>
 <p>The plan of query 2 shows the change best. Before, MySQL reads 6 million rows to return one. After, it finds the row through the unique index while planning:</p>
 <pre>before  -> Filter: (orders.order_number = 'S001-00500000')  (actual time=2315..3912 rows=1 loops=1)
             -> Table scan on orders  (actual time=2.07..3418 rows=6e+6 loops=1)
@@ -285,7 +308,7 @@ the first server is at    5ac63c5e-02ff-11f2-8625-3a153a48c44b:1-3826
 caught up with            5ac63c5e-02ff-11f2-8625-3a153a48c44b:1-3826 after 42 s
 write on the replica      ERROR 1290 (HY000) ... running with the --super-read-only option</pre>
 <figure>{{lag}}
-<figcaption>Figure 6. How far the replica was behind, by seconds since the first sample, while four customers ordered without a pause (2,645 orders in 40 s, in a throwaway copy of the schema) and one transaction changed 100,000 prices. Peak 12.2 s, median 2.4 s, and caught up 10.7 s after the last write. <a class="e">[20]</a></figcaption></figure>
+<figcaption>Figure 7. How far the replica was behind, by seconds since the first sample, while four customers ordered without a pause (2,645 orders in 40 s, in a throwaway copy of the schema) and one transaction changed 100,000 prices. Peak 12.2 s, median 2.4 s, and caught up 10.7 s after the last write. <a class="e">[20]</a></figcaption></figure>
 <p>The big transaction makes the peak: the replica receives it only after the commit and has to do the same work again, while the orders behind it wait.
 <b>This is why the shop still reads only from the first server.</b> With reads from the replica, a customer could place an order and not find it for up to 12 s.</p>
 <p class="limit"><b>Limits.</b> Nothing takes over by itself if the first server fails. Replication is asynchronous, so the last seconds could be missing. Both servers are on one PC and one disk.</p>
@@ -301,11 +324,11 @@ every 10 seconds. We caused each problem for real <a class="e">[19]</a>:</p>
 </table>
 <figure><div class="shot"><img src="../evidence/19-monitoring/board.png" style="object-view-box:inset(8% 0 82.3% 0)" alt="Kibana alerts list"></div>
 <div class="shot" style="border-top:0"><img src="../evidence/19-monitoring/board.png" style="object-view-box:inset(35.1% 0 53.4% 0)" alt="Kibana response time charts"></div>
-<figcaption>Figure 7. Parts of the Kibana board during the test: the alerts as they fired and cleared, and the response time crossing the red 1-second line. <a class="e">[19]</a></figcaption></figure>
+<figcaption>Figure 8. Parts of the Kibana board during the test: the alerts as they fired and cleared, and the response time crossing the red 1-second line. <a class="e">[19]</a></figcaption></figure>
 <p>Watching costs MySQL a median of 3.8 ms of work every 5 seconds. The alerts appear on the board only, because email needs a paid Kibana licence. If the program stops, the alerts clear, because there is no data.</p>
 
 <h2>10. Limits, how to repeat, and contribution</h2>
-<p><b>In general:</b> one PC, one disk, a simulated payment, and one measured run for most tests. Times change from run to run, so read them as sizes. Our tests added 122 orders to the full database, 118 of them in store 1 and 4 in store 3 <a class="e">[22]</a>. The totals above are the loaded ones; counts taken in later steps can include some test orders.</p>
+<p><b>In general:</b> one PC, one disk, a simulated payment, and one measured run for most tests. Times change from run to run, so read them as sizes. Our tests added 122 orders to the full database, 118 of them in store 1 and 4 in store 3 <a class="e">[22]</a>, and then three more while we checked the new pages <a class="e">[25] [26]</a>. The totals above are the loaded ones; counts taken in later steps can include some test orders.</p>
 <h3>Commands that repeat the results</h3>
 <table>
 <tr><th>Result</th><th>Command, from the repository root</th></tr>
@@ -328,7 +351,7 @@ every 10 seconds. We caused each problem for real <a class="e">[19]</a>:</p>
 <table>
 <tr><th>The brief asks for</th><th>Section</th><th>State</th></tr>
 <tr><td>Shopper and merchant flows; tenant isolation with a failed attempt</td><td>3</td><td>Shown</td></tr>
-<tr><td>Store pages and checkout under 1 s, search and dashboards under 2 s</td><td>3</td><td>Shown, for the API and in the browser</td></tr>
+<tr><td>Store pages and checkout under 1 s, search and dashboards under 2 s</td><td>3</td><td>Shown, for the API and in the browser; checkout and dashboard in the browser before the new look</td></tr>
 <tr><td>Ten slowest queries from <code>performance_schema</code>, <code>EXPLAIN ANALYZE</code>, root causes</td><td>4</td><td>Shown</td></tr>
 <tr><td>Indexes: time and rows before and after, write and storage cost</td><td>4</td><td>Shown</td></tr>
 <tr><td>Transactions and their rules; concurrent workers; deadlock reproduced and removed</td><td>5</td><td>Shown</td></tr>
