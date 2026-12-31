@@ -1,0 +1,8 @@
+http://localhost:5173, 9 loads each after one warm-up
+
+Screen | median ms | slowest ms | pictures KB | all KB | requests
+---|--:|--:|--:|--:|--:
+Desktop 1440x900 | 414 | 430 | 75 | 6260 | 84
+Desktop 1440x900, sharp screen (2x) | 463 | 497 | 231 | 6416 | 84
+Phone 390x844 | 397 | 458 | 139 | 6324 | 85
+Phone, processor slowed 4 times | 1753 | 1891 | 139 | 6324 | 85

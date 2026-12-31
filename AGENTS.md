@@ -38,7 +38,8 @@ same `shopdb_test`: run one at a time.
 7. **Load:** 16 GB of RAM and one database. Run one heavy job or timing at a time.
 8. **Secrets:** passwords live in `.env` only. Never commit or print them.
 9. **Course kit:** never edit `kit/`. Our changes go in `db/` and `tools/`.
-10. **Theme:** follow [docs/theme/SPEC.md](docs/theme/SPEC.md). The motifs are original, not heritage patterns.
+10. **Theme:** the shop wall, [docs/theme/SPEC.md](docs/theme/SPEC.md). Its pictures are computer-generated: never call them real photos.
+    The older embroidery motifs are original, not heritage patterns.
 11. **Git:** other sessions may share this checkout. Stage your own files by path; no stash, reset or branch switch.
 
 ## Done means

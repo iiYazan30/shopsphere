@@ -1,6 +1,6 @@
 # ShopSphere: plan and decisions
 
-The shared reference for Yazan, Claude and Codex. Last updated 29 December 2026, after step 22.
+The shared reference for Yazan, Claude and Codex. Last updated 31 December 2026, after step 24.
 
 - **When sources disagree, the repo wins:** git log and [evidence/](evidence/) first, then this file, then the
   original [plan document](https://claude.ai/artifact/S1nG5omtafxhS9cW1MAowL) (in Arabic).
@@ -57,7 +57,7 @@ Each step adds one thing, passes its check, and gets its own commit before the n
 | 1 | Git, Docker Compose with MySQL and Redis, WSL memory | Server answers; data survives a restart | Claude | Done, `eed66ae` (no evidence folder) |
 | 2 | Load the kit's `full` scale, dates shifted | 6M orders, 44M events, last date near today | Claude | Done, `9fd2429`, [evidence](evidence/02-load/README.md) |
 | 3 | "Before" baseline | Ten slowest queries, `EXPLAIN ANALYZE`, cause of each | Claude | Done, `d02b3fd`, [evidence](evidence/03-before/README.md) |
-| 4 | Visual theme | Yazan picks one of three directions | Claude | Done, `8d9cb68`, [spec](docs/theme/SPEC.md) |
+| 4 | Visual theme | Yazan picks one of three directions | Claude | Done, `8d9cb68`. Replaced by the shop wall in step 24 |
 | | **Phase 2: database** | | | |
 | 5 | Flyway, missing tables, limited accounts, ERD | Migrations run on an empty database; `app` cannot `DROP TABLE` | Claude | Done, `e7ddc5a`, [evidence](evidence/05-schema/README.md) |
 | 6 | Indexes, one at a time | Time, rows, size and insert cost of each | Claude | Done, `497a9fc`, [evidence](evidence/06-indexes/README.md) |
@@ -82,6 +82,7 @@ Each step adds one thing, passes its check, and gets its own commit before the n
 | | **Phase 6: delivery** | | | |
 | 22 | Speed and clean-up round on the full data | Both speed targets met in the browser's Network panel | Claude, Codex | Done, commit "Step 22", [evidence](evidence/22-speed/README.md) |
 | 23 | README, report, contribution table, video script | Runs on a clean machine from the README; everything in the video repeats live | Both | Report drafted and README written. README run from a fresh clone, [evidence](evidence/23-clean-start/README.md). Open: contribution table, video |
+| 24 | The shop wall as the front page, and its look on the whole site | All 12 shelves open the right category by mouse, touch and keyboard; home page under 1 s | Claude, Codex | Done, commit "Step 24", [evidence](evidence/24-shop-wall/README.md), [spec](docs/theme/SPEC.md). Next: product photos, then the pages behind the wall |
 
 Codex writes and Claude reviews, corrects and tests every Codex step.
 
@@ -129,6 +130,7 @@ Seven were kept in step 6. Step 13 replaced one of them, so these seven exist no
 | Date | Decision | Why | Rejected |
 |---|---|---|---|
 | 28 Dec | Palestinian embroidery theme, chosen by Yazan. **Its motifs are our own drawings: never call them heritage patterns** in the report or video | It gives each of the 200 stores its own pattern, which shows the multi-tenant idea | Cut paper, blueprint |
+| 31 Dec | A shop wall as the front page, with 12 shelves that open the categories, approved by Yazan. **Its pictures are computer-generated: never call them real photos** in the report or video | The embroidered pictures did not show what is sold | Keeping the embroidery; the drawn first version of the wall |
 | 29 Dec | Another merchant's data answers 404, not 403 | It does not reveal that the row exists | 403 |
 | 29 Dec | Pages continue from the last row | Page 21 costs the same as page 1 | `OFFSET` |
 | 29 Dec | The cart holds product ids and quantities only, from one store | Prices and stock always come fresh from MySQL | Storing prices |
@@ -180,6 +182,7 @@ Measured on Yazan's PC. "Store 1" is the biggest store, with 12% of all orders.
 | Slowest shopping request, all under the 1 s target | | 437 ms | [11](evidence/11-checkout/speed-check.txt) |
 | Slowest search on the full data | | 106 ms | [10](evidence/10-search/search-check.txt) |
 | In the browser: slowest store, product, cart or checkout page (target 1 s) | | 442 ms | [22](evidence/22-speed/README.md) |
+| In the browser: home page, the shop wall (target 1 s) | | 414 ms | [24](evidence/24-shop-wall/README.md) |
 | In the browser: slowest search (target 2 s) | | 340 ms | [22](evidence/22-speed/README.md) |
 | In the browser: slowest merchant or admin page (target 2 s) | | 684 ms | [22](evidence/22-speed/README.md) |
 | A merchant's edit appears in search | | 0.4 s | [10](evidence/10-search/search-check.txt) |

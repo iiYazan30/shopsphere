@@ -28,7 +28,9 @@ it('shows the site links and supplied cart count, and submits the search', () =>
   )
 
   expect(screen.getByRole('link', { name: 'ShopSphere' }).getAttribute('href')).toBe('/')
-  expect(screen.getByRole('link', { name: 'Products' }).getAttribute('href')).toBe('/products')
+  expect(screen.queryByRole('link', { name: 'Products' })).toBeNull()
+  expect(screen.getByRole('button', { name: 'All categories' }).getAttribute('aria-haspopup')).toBe('dialog')
+  expect(screen.queryByRole('button', { name: 'Search' })).toBeNull()
   expect(screen.getByRole('link', { name: 'Stores' }).getAttribute('href')).toBe('/stores')
   expect(screen.getByText('Cart (3)')).toBeTruthy()
   fireEvent.change(screen.getByRole('searchbox'), { target: { value: '  mug  ' } })

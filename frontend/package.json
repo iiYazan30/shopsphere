@@ -9,7 +9,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@fontsource/jersey-10": "^6.0.0",
+    "@fontsource/marcellus": "^6.0.0",
     "@fontsource/work-sans": "^6.0.1",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",

@@ -1,15 +1,16 @@
-import { useMemo, useState } from 'react'
-import { Outlet, useLocation } from 'react-router'
+import { useEffect, useState } from 'react'
+import { Link, Outlet, useLocation } from 'react-router'
 import { SiteHeader } from '../components/SiteHeader'
-import { StitchDefs, Stitched } from '../theme/Stitched.jsx'
-import { footerBand } from '../theme/stitch.js'
+import { StitchDefs } from '../theme/Stitched.jsx'
+import type { findOnWall } from '../wall/sections'
 import { useSession } from './session'
 import { availableItemCount, useCart } from './cart'
 import { usePageFocus } from './usePageTitle'
 
 export function AppLayout() {
   const { pathname } = useLocation()
-  const main = usePageFocus()
+  const { main, returning } = usePageFocus()
+  const [match, setMatch] = useState<ReturnType<typeof findOnWall>>(null)
   const [signingOut, setSigningOut] = useState(false)
   const [signOutError, setSignOutError] = useState('')
   const { user, status, signOut } = useSession()
@@ -18,7 +19,10 @@ export function AppLayout() {
   const cartCount = !user || user.role === 'customer'
     ? availableItemCount(cart)
     : undefined
-  const footerArt = useMemo(() => footerBand(), [])
+
+  useEffect(() => {
+    if (pathname !== '/') setMatch(null)
+  }, [pathname])
 
   async function logout() {
     setSigningOut(true)
@@ -37,13 +41,15 @@ export function AppLayout() {
       <StitchDefs />
       <a className="skip-link" href="#main">Skip to content</a>
       <SiteHeader user={user} loading={status === 'loading'} onSignOut={() => void logout()} signingOut={signingOut}
-        cartCount={cartCount} showPrimary={!merchantPage} />
+        match={pathname === '/' ? match : null} onMatch={setMatch} cartCount={cartCount} showPrimary={!merchantPage} />
       {signOutError && <p className="header-error" role="alert">{signOutError}</p>}
       <main id="main" tabIndex={-1} ref={main}>
-        <Outlet />
+        <Outlet context={{ match: match?.section.slug, returning }} />
       </main>
-      <footer>
-        <Stitched art={footerArt} cover className="footer-band" />
+      <footer className="site-footer">
+        <p>ShopSphere</p>
+        <Link to="/products">All products</Link>
+        <Link to="/stores">Stores</Link>
       </footer>
     </>
   )

@@ -1,7 +1,9 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
-import { MemoryRouter, useLocation } from 'react-router'
+import { StrictMode } from 'react'
+import { MemoryRouter, useLocation, useNavigate } from 'react-router'
 import { afterEach, expect, it, vi } from 'vitest'
+import { findOnWall, sectionPath } from '../wall/sections'
 import { AppRoutes } from './AppRoutes'
 import { apiFetch } from '../api/client'
 import { sampleProducts, sampleStore } from '../sample/sample-data'
@@ -16,6 +18,7 @@ afterEach(() => {
   cleanup()
   document.cookie = 'XSRF-TOKEN=; Max-Age=0; path=/'
   vi.unstubAllGlobals()
+  vi.restoreAllMocks()
 })
 
 function mockApi(answer?: (url: URL, init?: RequestInit) => Response | Promise<Response> | undefined) {
@@ -73,20 +76,159 @@ async function signIn() {
   fireEvent.click(screen.getByRole('button', { name: 'Sign in' }))
 }
 
-it('shows the real home catalog and total', async () => {
+it('shows twelve shelf links without loading the catalog', async () => {
   const fetchMock = mockApi()
   renderRoute('/')
 
-  expect(screen.getByRole('heading', { name: 'ShopSphere' })).toBeTruthy()
-  expect(await screen.findByText('57,012 products from independent stores')).toBeTruthy()
-  expect(screen.getByRole('link', { name: 'Browse products' }).getAttribute('href')).toBe('/products')
-  expect(screen.getByRole('link', { name: 'Home' }).getAttribute('href')).toBe('/products?category=Home')
-  expect(screen.getByRole('link', { name: mug.title }).getAttribute('href')).toBe('/products/1')
-  expect(fetchMock).toHaveBeenCalledWith('/api/products?sort=newest&limit=8', expect.anything())
-  expect(fetchMock).toHaveBeenCalledWith('/api/stores?limit=8', expect.anything())
+  const wall = screen.getByRole('region', { name: 'What are you looking for?' })
+  const names = ['Apparel', 'Footwear', 'Books', 'Jewelry', 'Electronics', 'Beauty',
+    'Grocery', 'Garden', 'Home', 'Sports', 'Toys', 'Baby']
+  const links = within(wall).getAllByRole('link')
+  expect(links.map(link => link.textContent)).toEqual(names)
+  expect(links.map(link => link.getAttribute('href'))).toEqual(names.map(name => '/products?category=' + name))
+  await screen.findByRole('link', { name: 'Sign in' })
+  expect(fetchMock.mock.calls.map(([path]) => path)).toEqual(['/api/auth/me'])
+  expect(screen.getByRole('link', { name: 'All products' }).getAttribute('href')).toBe('/products')
   expect(screen.getByRole('searchbox', { name: 'Search products' })).toBeTruthy()
   expect(screen.getByRole('link', { name: 'Cart (0)' }).getAttribute('href')).toBe('/cart')
   expect(document.querySelectorAll('svg > defs')).toHaveLength(1)
+})
+
+it('matches categories first, then item prefixes and individual words', () => {
+  expect(findOnWall(' a ')).toBeNull()
+  expect(findOnWall('missing')).toBeNull()
+  expect(findOnWall(' Ho ')).toMatchObject({ section: { slug: 'home' } })
+  expect(findOnWall('Ho')?.item).toBeUndefined()
+  expect(findOnWall('cream')).toMatchObject({ section: { slug: 'beauty' }, item: 'Hand cream' })
+  expect(findOnWall('smart w')?.item).toBe('Smart watch')
+  expect(findOnWall('za’atar')?.item).toBe('Zaatar')
+  expect(sectionPath('Home & garden')).toBe('/products?category=Home%20%26%20garden')
+})
+
+it('lights the matching shelf and submits a product search from the keyboard', async () => {
+  mockApi(url => url.pathname === '/api/search'
+    ? Response.json({ items: [], total: 0, categories: [], currencies: [], nextCursor: null }) : undefined)
+  renderRoute('/')
+  const input = screen.getByRole<HTMLInputElement>('searchbox')
+  const hint = within(screen.getByRole('search')).getByRole('status')
+  expect(input.getAttribute('aria-describedby')).toBe(hint.id)
+  fill('Search products', 'home')
+  expect(hint.textContent).toBe('Home. Press Enter to search all products.')
+  fireEvent.keyDown(input, { key: 'Escape' })
+  expect(input.value).toBe('')
+  expect(hint.textContent).toBe('')
+  expect(document.querySelector('.is-match')).toBeNull()
+  fill('Search products', 'vase')
+  expect(hint.textContent).toBe('Vase: in Home. Press Enter to search all products.')
+  expect([...document.querySelectorAll('.wall-spot.is-match')]).toEqual([screen.getByRole('link', { name: 'Home' })])
+  // jsdom does not perform the browser's implicit form submission on Enter.
+  fireEvent.keyDown(input, { key: 'Enter' })
+  act(() => input.form!.requestSubmit())
+  await waitFor(() => expect(screen.getByLabelText('Location').textContent).toBe('/search?q=vase'))
+  fill('Search products', 'mug')
+  expect(screen.getByRole('search').querySelector('.search-hint')?.textContent).toBe('')
+})
+
+it('loads counts on demand, retries, keeps the list and closes on navigation', async () => {
+  let calls = 0
+  mockApi(url => {
+    if (url.pathname === '/api/categories' && ++calls === 1) return problem(503, 'Busy')
+  })
+  renderRoute('/')
+  const trigger = screen.getByRole('button', { name: 'All categories' })
+  const dialog = document.querySelector<HTMLDialogElement>('.category-dialog')!
+  dialog.showModal = () => { dialog.open = true }
+  dialog.close = () => { dialog.open = false }
+  expect(calls).toBe(0)
+  fireEvent.click(trigger)
+  expect(await within(dialog).findByRole('alert')).toBeTruthy()
+  fireEvent.click(within(dialog).getByText('Try again'))
+  const home = await within(dialog).findByRole('link', { name: 'Home 57,000 products' })
+  expect(home.getAttribute('href')).toBe('/products?category=Home')
+  expect(within(dialog).getByRole('link', { name: 'Garden 12 products' })).toBeTruthy()
+  fireEvent.click(within(dialog).getByText('Close'))
+  expect(document.activeElement).toBe(trigger)
+  fireEvent.click(trigger)
+  fireEvent(dialog, new Event('cancel', { cancelable: true }))
+  expect(dialog.open).toBe(false)
+  expect(document.activeElement).toBe(trigger)
+  fireEvent.click(trigger)
+  fireEvent.click(dialog)
+  expect(dialog.open).toBe(false)
+  fireEvent.click(trigger)
+  expect(calls).toBe(2)
+  fireEvent.click(home)
+  expect(dialog.open).toBe(false)
+  await screen.findByRole('heading', { level: 1, name: 'Home' })
+})
+
+it('leaves Ctrl-click alone and restores the shelf on Back without animations', async () => {
+  function Back() {
+    const navigate = useNavigate()
+    return <button onClick={() => void navigate(-1)}>Back</button>
+  }
+  mockApi()
+  const scroll = vi.fn()
+  vi.stubGlobal('scrollTo', scroll)
+  vi.stubGlobal('scrollY', 318)
+  render(<StrictMode><MemoryRouter><AppRoutes /><Back /></MemoryRouter></StrictMode>)
+  const shelf = screen.getByRole('link', { name: 'Home' })
+  // Observe default prevention after React Router, then suppress jsdom's own navigation.
+  const observe = vi.fn((event: MouseEvent) => {
+    expect(event.defaultPrevented).toBe(false)
+    event.preventDefault()
+  })
+  document.addEventListener('click', observe, { once: true })
+  fireEvent.click(shelf, { ctrlKey: true })
+  expect(observe).toHaveBeenCalledOnce()
+  fireEvent.click(shelf)
+  await screen.findByRole('heading', { level: 1, name: 'Home' })
+  fireEvent.click(screen.getByRole('button', { name: 'Back' }))
+  const returned = await screen.findByRole('link', { name: 'Home' })
+  expect(document.activeElement).toBe(returned)
+  expect(scroll).toHaveBeenLastCalledWith(0, 318)
+})
+
+it('ignores the blank image and uses the selected photos for the shelf lights', async () => {
+  mockApi()
+  renderRoute('/')
+  const stage = document.querySelector<HTMLElement>('.wall-stage')!
+  const bay = stage.querySelector<HTMLElement>('.wall-bay')!
+  const whole = stage.querySelector<HTMLImageElement>('.wall-whole img')!
+  const first = bay.querySelector('img')!
+  const src = vi.spyOn(whole, 'currentSrc', 'get').mockReturnValue(whole.src)
+  fireEvent.load(whole)
+  expect(stage.style.getPropertyValue('--photo-wide')).toBe('')
+  src.mockReturnValue('http://localhost/wall.ABC.avif?cache=1')
+  fireEvent.load(whole)
+  expect(stage.style.getPropertyValue('--photo-wide')).toBe('url("http://localhost/wall.ABC.avif?cache=1")')
+  vi.spyOn(first, 'currentSrc', 'get').mockReturnValue('http://localhost/bay.webp#photo')
+  fireEvent.load(first)
+  expect(bay.style.getPropertyValue('--photo-bay')).toBe('url("http://localhost/bay.webp#photo")')
+  await screen.findByRole('link', { name: 'Sign in' })
+})
+
+it('unlocks after cancellation and navigates only once the next walk finishes', async () => {
+  mockApi()
+  renderRoute('/')
+  const stage = document.querySelector<HTMLElement>('.wall-stage')!
+  let finish!: () => void
+  const finished = new Promise<void>(resolve => { finish = resolve })
+  const animate = vi.fn()
+    .mockImplementationOnce(() => ({ finished: Promise.reject(new DOMException('Cancelled', 'AbortError')), cancel: vi.fn() }))
+    .mockReturnValueOnce({ finished, cancel: vi.fn() })
+  stage.animate = animate
+  const shelf = screen.getByRole('link', { name: 'Home' })
+  fireEvent.click(shelf)
+  fireEvent.click(screen.getByRole('link', { name: 'Garden' }))
+  expect(animate).toHaveBeenCalledOnce()
+  expect(stage.closest('.is-walking')).toBeTruthy()
+  await waitFor(() => expect(stage.closest('.is-walking')).toBeNull())
+  fireEvent.click(shelf, { detail: 0 })
+  expect(screen.getByLabelText('Location').textContent).toBe('/')
+  await act(async () => finish())
+  await screen.findByRole('heading', { level: 1, name: 'Home' })
+  expect(screen.getByLabelText('Location').textContent).toBe('/products?category=Home')
 })
 
 it('signs in and follows a safe next path', async () => {

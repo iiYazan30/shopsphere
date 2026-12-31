@@ -1,0 +1,16 @@
+PASS Site customer - signed in, added and removed product 2542, opened My orders
+PASS Site guest - Stores, store catalog, brand, cart sign-in redirect and Sign in
+PASS Site merchant1 - /merchant/1 overview, orders and products
+PASS Site admin - admin store list
+PASS Reduced motion - no running animations and Apparel opens
+PASS Dialog - 12 API counts, Escape restores focus and Books opens
+PASS Search - vase highlights only Home and Enter shows results
+PASS Layout 1440x900 - width, 12 labels, clipping, overlap, hit tests, 44px targets and header heights
+PASS Layout 1366x768 - width, 12 labels, clipping, overlap, hit tests, 44px targets and header heights
+PASS Layout 1024x768 - width, 12 labels, clipping, overlap, hit tests, 44px targets and header heights
+PASS Layout 390x844 - width, 12 labels, clipping, overlap, hit tests, 44px targets and header heights
+PASS Layout 360x740 - width, 12 labels, clipping, overlap, hit tests, 44px targets and header heights
+PASS Keyboard 1440x900 - 12 camera moves, headings, 24 matching products per shelf, Back and restored focus
+PASS Mouse 1440x900 - 12 camera moves, headings, 24 matching products per shelf, Back and restored focus
+PASS Touch 390x844 - 12 camera moves, headings, 24 matching products per shelf, Back and restored focus
+PASS Browser errors and failed requests - none
