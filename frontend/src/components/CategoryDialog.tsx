@@ -1,9 +1,10 @@
 import { useRef, useState, type MouseEvent } from 'react'
 import { createPortal } from 'react-dom'
-import { Link } from 'react-router'
+import { Link, NavLink } from 'react-router'
 import type { Category } from '../api/types'
 import { useLoad } from '../api/useLoad'
 import { typesOf } from '../photos/photos'
+import wall from '../wall/images/wall-1774.avif'
 import { sectionPath } from '../wall/sections'
 import { TypeThumb } from './ProductThumb'
 import { EmptyState, ErrorState, LoadingState } from './States'
@@ -53,6 +54,10 @@ export function CategoryDialog() {
             <h2 id="categories-title">All categories</h2>
             <button className="icon-button" type="button" aria-label="Close" onClick={dismiss}><span className="icon-close" aria-hidden="true" /></button>
           </div>
+          <NavLink className="category-dialog-wall" to="/" end>
+            <img src={wall} alt="" loading="lazy" />
+            <span>Shop wall <span>The front page, with every section on its shelf</span></span>
+          </NavLink>
           {categories.loading && <LoadingState label="Loading categories" />}
           {!!categories.error && <ErrorState detail="We could not load categories." onRetry={categories.reload} />}
           {categories.data && (categories.data.length ? (

@@ -41,6 +41,9 @@ it('shows the site links and supplied cart count, and submits the search', () =>
   )
 
   expect(screen.getByRole('link', { name: 'ShopSphere' }).getAttribute('href')).toBe('/')
+  const wall = screen.getByRole('link', { name: 'Shop wall' })
+  expect(wall.getAttribute('href')).toBe('/')
+  expect(wall.getAttribute('aria-current')).toBe('page')
   expect(screen.queryByRole('link', { name: 'Products' })).toBeNull()
   expect(screen.getByRole('button', { name: 'All categories' }).getAttribute('aria-haspopup')).toBe('dialog')
   expect(screen.getByRole('button', { name: 'Search the shop' })).toBeTruthy()

@@ -59,8 +59,12 @@ All in `frontend/src/`.
 
 ## Header
 
-Logo, search, "All categories", then Stores, the account links and the cart. Below 900px the links are the first row and
-scroll away; logo, "All categories" and search stay on screen. Merchants see no product search. Enter submits the search.
+Logo, search, "Shop wall", "All categories", then Stores, the account links and the cart. Below 1000px the links are the
+first row and scroll away; logo, "Shop wall", "All categories" and search stay on screen. Merchants see no product search. Enter submits the search.
+
+**The way back to the wall** is on every page, merchant and admin pages too: "Shop wall" with a house icon, the logo, and the
+first choice in the "All categories" panel, with a picture of the wall. It is never called only "Home", because Home is also a
+category. On the wall itself the link is marked as the current page. Below 1200px both buttons put the icon above the word.
 
 ## Controls
 

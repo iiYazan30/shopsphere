@@ -22,6 +22,9 @@ could hardly be seen, [brass panel lines](background/panel-lines.jpg) competed w
 
 - `check.mjs` in Edge, on the full data: 13 lines pass ([check.txt](check.txt)). Suggestions, dropdowns, filters, quantity and
   add-to-cart by mouse, keyboard and simulated touch; contrast; a short window; reduced motion; 10 pages at 5 widths.
+- **The way back to the wall**, added afterwards because Yazan could not find it: `--only 'Way back'` ([wall.txt](wall.txt)). From 11
+  pages of a customer, a merchant and an admin, one press opens the wall by mouse, keyboard and simulated touch, and the
+  signed-in header fits at 10 widths from 360 to 1920 px. Pictures: [computer](wall-desktop.jpg), [phone](wall-phone.jpg).
 - **A whole purchase** in the browser, from a suggestion to the order ([purchase.txt](purchase.txt)): order 7409106. An earlier
   run made 7409105. Both ran on a second backend with its own Redis database, so the demo customer's cart was not touched.
 - `npm test`: 98 pass, eight runs in a row. Two tests had failed now and then, because they acted before React's effects had

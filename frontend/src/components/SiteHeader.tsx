@@ -19,7 +19,10 @@ export function SiteHeader({ cartCount, user, loading, onSignOut, signingOut, ma
       {user?.role !== 'merchant' && (
         <SearchBox match={match} onMatch={onMatch} />
       )}
-      {showPrimary && <CategoryDialog />}
+      <div className="site-places">
+        <NavLink className="button button-outline open-wall" to="/" end>Shop wall</NavLink>
+        {showPrimary && <CategoryDialog />}
+      </div>
       <nav className="site-links" aria-label="Site">
         {showPrimary && <NavLink to="/stores">Stores</NavLink>}
         {user ? (
