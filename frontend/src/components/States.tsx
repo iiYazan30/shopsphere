@@ -32,7 +32,7 @@ type EmptyStateProps = { message: string; actionLabel: string; onAction: () => v
 
 export function EmptyState({ message, actionLabel, onAction }: EmptyStateProps) {
   return (
-    <div className="content-state">
+    <div className="content-state empty-shelf">
       <p role="status">{message}</p>
       <button className="button" type="button" onClick={onAction}>{actionLabel}</button>
     </div>
@@ -56,9 +56,13 @@ export function ErrorState({ title, detail, onRetry }: ErrorStateProps) {
 export function NotFound() {
   usePageTitle('Page not found')
   return (
-    <div className="content-state">
+    <div className="content-state empty-shelf">
       <h1>Page not found</h1>
-      <Link className="button" to="/products">Browse products</Link>
+      <p>This shelf is empty. The address may be old or mistyped.</p>
+      <div className="content-actions">
+        <Link className="button" to="/products">Browse products</Link>
+        <Link className="button button-outline" to="/">Go to the shop wall</Link>
+      </div>
     </div>
   )
 }

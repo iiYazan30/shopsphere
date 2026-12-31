@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { ApiError, apiFetch, type ApiPath } from '../../api/client'
 import { useKeyset } from '../../api/useKeyset'
@@ -64,7 +64,7 @@ function SearchResults({ query }: { query: string }) {
   const [minDraft, setMinDraft] = useState(min)
   const [maxDraft, setMaxDraft] = useState(max)
   const wide = useWideScreen()
-  const [panelOpen, setPanelOpen] = useState(false)
+  const panel = useRef<HTMLDetailsElement>(null)
 
   useEffect(() => {
     setMinDraft(min)
@@ -83,7 +83,33 @@ function SearchResults({ query }: { query: string }) {
   const categories = category && !facets.some(item => item.name === category)
     ? [...facets, { name: category, products: 0 }]
     : facets
-  const hasFilters = filters.some(name => params.has(name))
+  const status = useRef<HTMLParagraphElement>(null)
+  const applied = useRef<HTMLUListElement>(null)
+  const focusIndex = useRef<number | null>(null)
+  const empty = !results.loading && !results.error && !results.items.length && !results.hasMore
+  const count = total === undefined ? '' : total === 1 ? '1 result' : `${total.toLocaleString('en')} results`
+  const price = min && max ? `${min} to ${max}` : min ? `From ${min}` : max ? `Up to ${max}` : ''
+  const chips = [
+    { key: 'category', label: category, remove: { category: '' } },
+    { key: 'stock', label: inStock === 'true' ? 'In stock only' : '', remove: { inStock: '' } },
+    { key: 'currency', label: currency, remove: { currency: '', minPrice: '', maxPrice: '', sort: '' } },
+    { key: 'store', label: storeId && (results.items[0]?.storeName ?? 'One store'), remove: { storeId: '' } },
+    { key: 'price', label: price && `${price} ${currency}`, remove: { minPrice: '', maxPrice: '' } },
+  ].filter(chip => chip.label)
+
+  useEffect(() => {
+    if (focusIndex.current === null) return
+    const buttons = applied.current?.querySelectorAll<HTMLButtonElement>('.chip')
+    const next = buttons?.[focusIndex.current] ?? buttons?.[buttons.length - 1]
+    const target = next ?? status.current
+    target?.focus()
+    focusIndex.current = null
+  }, [params])
+
+  function clearFilters() {
+    setParams({ q: query })
+    status.current?.focus()
+  }
 
   function change(values: Partial<Record<typeof filters[number], string>>) {
     const next = new URLSearchParams(params)
@@ -99,12 +125,13 @@ function SearchResults({ query }: { query: string }) {
     if (currency) setParams(change({ minPrice: minDraft, maxPrice: maxDraft }))
   }
 
-  const filterCount = filters.filter(name => name !== 'sort' && params.get(name)).length
+  const filterCount = chips.length
+  const priceHint = currency ? '' : ' (choose a currency)'
 
   return (
     <div className="search-layout">
-      <details className="search-panel" open={wide || panelOpen} onToggle={event => { if (!wide) setPanelOpen(event.currentTarget.open) }}>
-        <summary>Filters{filterCount > 0 && ` (${filterCount})`}</summary>
+      <details className="search-panel" ref={panel} open={wide}>
+        <summary><span>Filters{filterCount > 0 && ` (${filterCount})`}</span></summary>
         <div className="search-filters">
           <nav className="search-categories" aria-label="Product categories">
             <h2>Category</h2>
@@ -138,28 +165,45 @@ function SearchResults({ query }: { query: string }) {
               value={maxDraft} onChange={event => setMaxDraft(event.target.value)} /></label>
             <button className="button button-outline" type="submit" disabled={!currency}>Apply prices</button>
           </form>
-          <button className="button button-outline" type="button" aria-disabled={!hasFilters}
-            onClick={() => { if (hasFilters) setParams({ q: query }) }}>Clear filters</button>
+          <button className="button show-results" type="button" onClick={() => {
+            if (panel.current) panel.current.open = false
+            status.current?.focus()
+          }}>
+            {results.loading || !count ? 'Show results' : `Show ${count}`}
+          </button>
         </div>
       </details>
       <div className="catalog-results">
         <div className="search-bar">
-          <p role="status">
+          <p role="status" ref={status} tabIndex={-1}>
             {results.loading ? !!results.items.length && !results.hasMore && 'Updating results'
-              : total !== undefined && (total === 1 ? '1 result' : `${total.toLocaleString('en')} results`)}
+              : count}
           </p>
-          <label>
+          {!empty && <label>
             Sort by
             <select className="field" value={sort} aria-describedby={!currency ? 'search-price-hint' : undefined}
               onChange={event => setParams(change({ sort: event.target.value === 'relevance' ? '' : event.target.value }))}>
               <option value="relevance">Relevance</option>
-              {currency && <>
-                <option value="price_asc">Price, low to high</option>
-                <option value="price_desc">Price, high to low</option>
-              </>}
+              <option value="price_asc" disabled={!currency}>Price, low to high{priceHint}</option>
+              <option value="price_desc" disabled={!currency}>Price, high to low{priceHint}</option>
             </select>
-          </label>
+          </label>}
         </div>
+        {filterCount > 0 && (
+          <ul className="applied-filters" aria-label="Applied filters" ref={applied}>
+            {chips.map(({ key, label, remove }, index) => (
+              <li key={key}>
+                <button className="chip" type="button" aria-label={`Remove filter: ${label}`} onClick={() => {
+                  focusIndex.current = index
+                  setParams(change(remove))
+                }}>
+                  {label}<span className="chip-x" aria-hidden="true" />
+                </button>
+              </li>
+            ))}
+            <li><button className="button button-quiet" type="button" onClick={clearFilters}>Clear all</button></li>
+          </ul>
+        )}
         {results.items.length > 0 && (
           <div className="product-grid">
             {results.items.map(product => <ProductCard key={product.id} product={product} />)}
@@ -169,14 +213,16 @@ function SearchResults({ query }: { query: string }) {
           <LoadingShelves label={results.hasMore ? 'Loading more products' : 'Loading search results'} count={results.hasMore ? 4 : 24} />}
         {!!results.error && <ErrorState detail={results.error instanceof ApiError && results.error.status === 503
           ? results.error.message : 'We could not load search results.'} onRetry={results.loadMore} />}
-        {!results.loading && !results.error && !results.items.length && !results.hasMore && (
-          <div className="content-state">
-            <p>No products match your search.</p>
-            <Link className="button" to="/products">Browse products</Link>
+        {empty && (
+          <div className="content-state empty-shelf">
+            <h2>No products match your search</h2>
+            <p>Check the spelling, or try a more general word.</p>
+            {filterCount > 0 && <button className="button" type="button" onClick={clearFilters}>Clear filters</button>}
+            <Link className={filterCount ? 'button button-outline' : 'button'} to="/products">Browse products</Link>
           </div>
         )}
         {results.hasMore && !results.error &&
-          <button className="button" type="button" aria-disabled={results.loading} onClick={results.loadMore}>Show more</button>}
+          <button className="button button-outline show-more" type="button" aria-disabled={results.loading} onClick={results.loadMore}>Show more</button>}
       </div>
     </div>
   )

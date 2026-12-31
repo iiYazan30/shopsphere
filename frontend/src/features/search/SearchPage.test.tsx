@@ -48,7 +48,7 @@ it('reads search parameters, shows the query in the header, and submits a new se
     inStock: 'true', sort: 'price_desc', limit: '24',
   })
   expect(document.title).toContain('Results for "clay mug"')
-  const input = screen.getByRole('searchbox') as HTMLInputElement
+  const input = screen.getByRole('combobox', { name: 'Search products' }) as HTMLInputElement
   expect(input.value).toBe('clay mug')
   fireEvent.change(input, { target: { value: '  plate  ' } })
   fireEvent.submit(screen.getByRole('search'))
@@ -62,7 +62,10 @@ it('applies filters in the URL, keeps focus, and clears currency-dependent filte
   const maximum = screen.getByLabelText('Max price') as HTMLInputElement
   const currency = screen.getByLabelText('Currency')
   expect(minimum.disabled && maximum.disabled).toBe(true)
-  expect(screen.queryByRole('option', { name: 'Price, low to high' })).toBeNull()
+  for (const order of ['low to high', 'high to low']) {
+    expect(screen.getByRole<HTMLOptionElement>('option', { name: `Price, ${order} (choose a currency)` }).disabled).toBe(true)
+  }
+  expect(screen.queryByRole('list', { name: 'Applied filters' })).toBeNull()
   fireEvent.click(await screen.findByRole('link', { name: 'Garden (1)' }))
   currency.focus()
   fireEvent.change(currency, { target: { value: 'USD' } })
@@ -77,14 +80,42 @@ it('applies filters in the URL, keeps focus, and clears currency-dependent filte
   await waitFor(() => expect(Object.fromEntries(calls.at(-1)!)).toMatchObject({
     category: 'Garden', currency: 'USD', minPrice: '7', maxPrice: '19', inStock: 'true', sort: 'price_asc',
   }))
-  fireEvent.change(currency, { target: { value: '' } })
+  expect(screen.getByText('Filters (4)')).toBeTruthy()
+  expect(screen.getByRole('button', { name: 'Remove filter: 7 to 19 USD' })).toBeTruthy()
+  fireEvent.click(screen.getByRole('button', { name: 'Remove filter: USD' }))
+  expect(document.activeElement?.textContent).toBe('In stock only')
   expect(minimum.disabled && maximum.disabled).toBe(true)
   await waitFor(() => expect(Object.fromEntries(calls.at(-1)!)).toEqual({
     q: 'mug', limit: '24', category: 'Garden', inStock: 'true',
   }))
-  fireEvent.click(screen.getByRole('button', { name: 'Clear filters' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Clear all' }))
   await waitFor(() => expect(Object.fromEntries(calls.at(-1)!)).toEqual({ q: 'mug', limit: '24' }))
   expect(window.scrollTo).not.toHaveBeenCalled()
+})
+
+it('removes the range as one filter and focuses the next chip or the results', async () => {
+  open('/search?q=mug&category=Home&currency=ILS&minPrice=10&maxPrice=80&sort=price_desc')
+  await screen.findByText('1 result')
+  const remove = (label: string) => screen.getByRole('button', { name: `Remove filter: ${label}` })
+  fireEvent.click(remove('Home'))
+  expect(document.activeElement).toBe(remove('ILS'))
+  fireEvent.click(remove('10 to 80 ILS'))
+  expect(screen.getByLabelText('Current URL').textContent).toBe('/search?q=mug&currency=ILS&sort=price_desc')
+  fireEvent.click(remove('ILS'))
+  expect(screen.getByLabelText('Current URL').textContent).toBe('/search?q=mug')
+  expect(document.activeElement).toBe(await screen.findByText('1 result'))
+})
+
+it('closes the phone panel and focuses the results count', async () => {
+  vi.stubGlobal('matchMedia', () => ({ matches: false, addEventListener: vi.fn(), removeEventListener: vi.fn() }))
+  open('/search?q=mug&currency=ILS&minPrice=0')
+  await screen.findByText('1 result')
+  const summary = screen.getByText('Filters (2)')
+  fireEvent.click(summary)
+  expect(screen.getByRole('button', { name: 'Remove filter: From 0 ILS' })).toBeTruthy()
+  fireEvent.click(screen.getByRole('button', { name: 'Show 1 result' }))
+  await waitFor(() => expect(summary.closest('details')?.open).toBe(false))
+  expect(document.activeElement).toBe(screen.getByText('1 result'))
 })
 
 it('appends products using the cursor and keeps the total', async () => {
@@ -102,10 +133,13 @@ it('appends products using the cursor and keeps the total', async () => {
 
 it('shows an empty result with filters and a link back to products', async () => {
   open('/search?q=missing&category=Home', () => Response.json({ ...page, items: [], total: 0 }))
-  await screen.findByText('No products match your search.')
+  await screen.findByRole('heading', { name: 'No products match your search' })
   expect(screen.getByText('0 results')).toBeTruthy()
   expect(screen.getByRole('link', { name: 'Browse products' }).getAttribute('href')).toBe('/products')
-  expect(screen.getByRole('button', { name: 'Clear filters' }).getAttribute('aria-disabled')).toBe('false')
+  expect(screen.queryByLabelText('Sort by')).toBeNull()
+  fireEvent.click(screen.getByRole('button', { name: 'Clear filters' }))
+  expect(screen.getByLabelText('Current URL').textContent).toBe('/search?q=missing')
+  expect(screen.queryByRole('button', { name: 'Clear filters' })).toBeNull()
 })
 
 it('shows the search hint and category links when there is no query', async () => {

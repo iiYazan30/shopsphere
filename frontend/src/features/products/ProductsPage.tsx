@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { useKeyset, readProductPage } from '../../api/useKeyset'
 import { useLoad } from '../../api/useLoad'
@@ -46,8 +47,16 @@ export function ProductsPage() {
 }
 
 function CategoryLinks({ category, to }: { category: string; to: (name: string) => string }) {
+  const nav = useRef<HTMLElement>(null)
+  // On a phone the open category can be off the side of the row.
+  useEffect(() => {
+    const row = nav.current!, link = row.querySelector('[aria-current]')
+    if (!link) return
+    const { left, width } = link.getBoundingClientRect(), box = row.getBoundingClientRect()
+    row.scrollLeft += left - box.left - (box.width - width) / 2
+  }, [category])
   return (
-    <nav className="category-links" aria-label="Product categories">
+    <nav className="category-links" aria-label="Product categories" ref={nav}>
       {['', ...categoryNames].map(name => (
         <Link key={name} to={to(name)} aria-current={category === name ? 'true' : undefined}>{name || 'All'}</Link>
       ))}
@@ -108,7 +117,7 @@ function ProductList({ endpoint, category, sort, showStore, onShowAll }: {
         <EmptyState message="There are no products to show." actionLabel={category ? 'Show all products' : 'Check again'}
           onAction={() => category ? (onShowAll ? onShowAll() : setParams({})) : void loadMore()} />
       )}
-      {hasMore && !error && <button className="button" type="button" aria-disabled={loading} onClick={loadMore}>Show more</button>}
+      {hasMore && !error && <button className="button button-outline show-more" type="button" aria-disabled={loading} aria-busy={loading} onClick={loadMore}>Show more</button>}
     </div>
   )
 }

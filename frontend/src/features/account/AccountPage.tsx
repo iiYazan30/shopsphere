@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
-import { Link, Navigate, useSearchParams } from 'react-router'
+import { Link, Navigate, useLocation, useSearchParams } from 'react-router'
 import { ApiError } from '../../api/client'
 import type { User } from '../../api/types'
 import { useSession } from '../../app/session'
 import { usePageTitle } from '../../app/usePageTitle'
+import { ProductPhoto } from '../../components/ProductPhoto'
 import { LoadError, LoadingState } from '../../components/States'
+import { firstPhoto } from '../../photos/photos'
 import { countries } from './countries'
 
 function destination(user: User, next: string | null) {
@@ -19,6 +21,7 @@ type Mode = 'signin' | 'register'
 export function AccountPage({ mode }: { mode: Mode }) {
   const { status, user, error, reload } = useSession()
   const [params] = useSearchParams()
+  const wanted = (useLocation().state as { product?: string } | null)?.product
   const title = mode === 'signin' ? 'Sign in' : 'Register'
   usePageTitle(title)
 
@@ -26,10 +29,16 @@ export function AccountPage({ mode }: { mode: Mode }) {
   if (user) return <Navigate to={destination(user, mode === 'signin' || user.role === 'customer' ? next : null)} replace />
   return (
     <div className="page-content account-page">
+      <div className="account-shelf" aria-hidden="true">
+        {['Vase', 'Boots', 'Plush Bear', 'Mug'].map(type => <ProductPhoto key={type} photo={firstPhoto(type)} />)}
+      </div>
+      <div className="panel">
       <h1>{title}</h1>
+      {wanted && <p>Sign in first, then add {wanted} to your cart.</p>}
       {status === 'loading' ? <LoadingState label="Checking your session" />
         : error ? <LoadError error={error} detail="We could not check your session." onRetry={reload} />
           : <AccountForm key={mode} mode={mode} next={next} />}
+      </div>
     </div>
   )
 }
@@ -136,11 +145,11 @@ function AccountForm({ mode, next }: { mode: Mode; next: string | null }) {
             </div>
           </>
         )}
-        <button className="button" type="submit" disabled={sending}>
+        <button className="button button-primary" type="submit" disabled={sending} aria-busy={sending}>
           {sending ? (signingIn ? 'Signing in…' : 'Creating account…') : signingIn ? 'Sign in' : 'Create account'}
         </button>
       </form>
-      {signingIn && <Link to={next === null ? '/register' : `/register?next=${encodeURIComponent(next)}`}>Register</Link>}
+      {signingIn && <p className="account-more">New to ShopSphere? <Link to={next === null ? '/register' : `/register?next=${encodeURIComponent(next)}`}>Register</Link></p>}
     </>
   )
 }

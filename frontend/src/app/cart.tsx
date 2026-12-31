@@ -1,12 +1,16 @@
 import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { useLocation } from 'react-router'
 import { ApiError, apiFetch, type ApiPath } from '../api/client'
 import type { Cart, Product } from '../api/types'
+import { CartNotice } from '../components/CartNotice'
 import { ConfirmDialog } from '../components/ConfirmDialog'
 import { useSession } from './session'
 
 type AddResult = { quantity: number; atLimit: boolean } | undefined
 type CartContextValue = {
   cart: Cart | undefined
+  notice: { product: Product; quantity: number } | undefined
+  dismissNotice: () => void
   error: unknown
   pending: boolean
   reload: () => Promise<Cart>
@@ -42,7 +46,16 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const [result, setResult] = useState<{ queue: typeof queue; cart?: Cart; error?: unknown }>()
   const [work, setWork] = useState<{ queue: typeof queue; count: number }>()
   const [prompt, setPrompt] = useState<{ storeName: string }>()
+  const [notice, setNotice] = useState<CartContextValue['notice']>()
+  const { pathname, search } = useLocation()
+  const page = useRef(0)
   const confirmation = useRef<((replace: boolean) => void) | null>(null)
+
+  useEffect(() => {
+    // Ignore completions from adds started on a previous page.
+    page.current += 1
+    setNotice(undefined)
+  }, [pathname, search, customerId])
 
   function closeDialog(replace: boolean) {
     const resolve = confirmation.current
@@ -109,6 +122,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   }, [queue])
 
   function add(product: Product, amount: number, onPrompt: () => void) {
+    const origin = page.current
     return enqueue(async signal => {
       if (!queue.cart) await read('/cart', { signal })
       const current = queue.cart?.items.find(item => item.productId === product.id)
@@ -133,13 +147,17 @@ export function CartProvider({ children }: { children: ReactNode }) {
         if (!await confirmReplacement(latest.store.name, onPrompt)) return
         cart = await put(signal, product.id, Math.min(amount, limit), true)
       }
-      return { quantity: cart.items.find(item => item.productId === product.id)?.quantity ?? 0, atLimit: false }
+      const added = cart.items.find(item => item.productId === product.id)
+      if (added && origin === page.current) setNotice({ product, quantity: added.quantity })
+      return { quantity: added?.quantity ?? 0, atLimit: false }
     })
   }
 
   return (
     <CartContext.Provider value={{
       cart: result?.queue === queue ? result.cart : undefined,
+      notice,
+      dismissNotice: () => setNotice(undefined),
       error: result?.queue === queue ? result.error : undefined,
       pending: work?.queue === queue && work.count > 0,
       reload,
@@ -148,6 +166,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       add,
     }}>
       {children}
+      {notice && pathname !== '/cart' && pathname !== '/checkout' && <CartNotice />}
       <ConfirmDialog message={prompt && `Your cart has items from ${prompt.storeName}. Start a new cart with this product?`}
         confirmLabel="Start a new cart" cancelLabel="Keep my cart" onAnswer={closeDialog} />
     </CartContext.Provider>

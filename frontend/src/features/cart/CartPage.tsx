@@ -5,6 +5,7 @@ import { useCart } from '../../app/cart'
 import { usePageTitle } from '../../app/usePageTitle'
 import { OrderTotals } from '../../components/OrderTotals'
 import { ProductThumb } from '../../components/ProductThumb'
+import { QuantityStepper } from '../../components/QuantityStepper'
 import { ErrorState, LoadingState } from '../../components/States'
 import { money } from '../../money'
 
@@ -14,26 +15,32 @@ export function CartPage() {
   const navigate = useNavigate()
   const unavailable = cart?.items.some(item => !item.available)
   const store = cart?.store
+  const storePath = store && `/stores/${encodeURIComponent(store.slug)}`
 
   return <div className="page-content order-page">
     <h1 className="order-heading band-dark">Cart</h1>
     {!!error && <ErrorState detail="We could not load your cart." onRetry={() => void reload().catch(() => {})} />}
     {!cart && !error && <LoadingState label="Loading your cart" />}
-    {cart && (cart.items.length ? <>
-      {store && <Link className="order-link" to={`/stores/${encodeURIComponent(store.slug)}`}>{store.name}</Link>}
-      <ul className="order-lines" aria-label="Cart items">
-        {cart.items.map(item => <CartRow key={item.productId} item={item} currency={store?.currency} />)}
-      </ul>
-      <section className="order-summary" aria-label="Cart summary">
+    {cart && (cart.items.length ? <div className="cart-layout">
+      <div className="cart-main">
+        {store && storePath && <p className="cart-store">Sold by <Link className="order-link" to={storePath}>{store.name}</Link></p>}
+        <ul className="order-lines" aria-label="Cart items">
+          {cart.items.map(item => <CartRow key={item.productId} item={item} currency={store?.currency} />)}
+        </ul>
+      </div>
+      <section className="order-summary panel" aria-label="Cart summary">
+        <h2>Summary</h2>
         {store && <OrderTotals {...cart} currency={store.currency} />}
         {unavailable && <p id="cart-unavailable">Update or remove unavailable items before checkout.</p>}
-        <button className="button" type="button" disabled={pending || !!unavailable || !!error || !store}
+        <button className="button button-primary button-wide" type="button" disabled={pending || !!unavailable || !!error || !store}
           aria-describedby={unavailable ? 'cart-unavailable' : undefined}
           onClick={() => void navigate('/checkout')}>Go to checkout</button>
+        {storePath && <Link className="button button-quiet button-wide" to={storePath}>Keep shopping in this store</Link>}
       </section>
-    </> : <div className="content-state">
-      <p role="status">Your cart is empty.</p>
-      <Link className="button" to="/products">Browse products</Link>
+    </div> : <div className="content-state empty-shelf">
+      <h2 role="status">Your cart is empty.</h2>
+      <p>Open a shelf and add something you like.</p>
+      <Link className="button button-primary" to="/products">Browse products</Link>
     </div>)}
   </div>
 }
@@ -102,27 +109,23 @@ function CartRow({ item, currency }: { item: CartItem; currency?: string }) {
       </div>
     </div>
     <div className="cart-line-actions">
-      <div className="quantity-stepper">
-        <button className="button button-outline" type="button" aria-label={`Decrease quantity for ${title}`}
-          disabled={!canAdjust || isRemoving || current <= 1}
-          onClick={() => void change((request.current?.value ?? quantity) - 1)}>−</button>
-        <input className="field quantity-field" type="number" aria-label={`Quantity for ${title}`}
-          aria-describedby={!available ? reasonId : undefined}
-          min={1} max={Math.max(1, max)} value={draft ?? current} disabled={!canAdjust || isRemoving}
-          onChange={event => setDraft(event.target.value)}
-          onBlur={event => { if (draft !== undefined) void change(event.currentTarget.valueAsNumber) }}
-          onKeyDown={event => {
+      <QuantityStepper title={title} current={current} max={max}
+        onStep={delta => void change((request.current?.value ?? quantity) + delta)}
+        input={{
+          'aria-describedby': !available ? reasonId : undefined,
+          value: draft ?? current,
+          disabled: !canAdjust || isRemoving,
+          onChange: event => setDraft(event.target.value),
+          onBlur: event => { if (draft !== undefined) void change(event.currentTarget.valueAsNumber) },
+          onKeyDown: event => {
             if (event.key === 'Enter' && draft !== undefined) {
               event.preventDefault()
               void change(event.currentTarget.valueAsNumber)
             }
-          }} />
-        <button className="button button-outline" type="button" aria-label={`Increase quantity for ${title}`}
-          disabled={!canAdjust || isRemoving || current >= max}
-          onClick={() => void change((request.current?.value ?? quantity) + 1)}>+</button>
-      </div>
-      {currency && item.lineTotal !== null && <p className={available ? 'number' : 'number muted'}>{money(item.lineTotal, currency)}</p>}
-      <button className="button button-outline" type="button" aria-label={`Remove ${title}`}
+          },
+        }} />
+      {currency && item.lineTotal !== null && <p className={available ? 'line-total number' : 'line-total number muted'}>{money(item.lineTotal, currency)}</p>}
+      <button className="button button-quiet" type="button" aria-label={`Remove ${title}`}
         disabled={isRemoving} onClick={() => void removeItem()}>Remove</button>
     </div>
     {error && <p className="problem" role="alert">{error}</p>}

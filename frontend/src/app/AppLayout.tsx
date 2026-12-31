@@ -45,12 +45,14 @@ export function AppLayout() {
         <Outlet context={{ match: match?.section.slug, returning }} />
       </main>
       <footer className="site-footer">
-        <p>ShopSphere</p>
+        <p className="footer-brand">ShopSphere</p>
         <p className="photo-credit">Product photos: <a href="https://amazon-berkeley-objects.s3.amazonaws.com/index.html">Amazon Berkeley Objects</a> dataset,
           © Amazon.com, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Cropped, resized and in places
-          retouched. Some product pictures are computer-generated.</p>
-        <Link to="/products">All products</Link>
-        <Link to="/stores">Stores</Link>
+          retouched. Some product pictures are computer-generated. A picture shows the type of product, so some repeat.</p>
+        <nav aria-label="Footer">
+          <Link to="/products">All products</Link>
+          <Link to="/stores">Stores</Link>
+        </nav>
       </footer>
     </>
   )

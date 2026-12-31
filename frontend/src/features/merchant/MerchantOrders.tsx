@@ -85,13 +85,13 @@ function OrderEditor({ path }: { path: ApiPath }) {
     {loading && <LoadingState label="Loading order" />}
     {!!error && <LoadError error={error} detail="We could not load this order." onRetry={reload} />}
     {data && <div className="management-actions">
-      {nextStatuses[data.order.status]?.map(status => <button className="button" key={status} type="button" disabled={pending}
+      {nextStatuses[data.order.status]?.map(status => <button className={status === 'cancelled' || status === 'refunded' ? 'button button-outline' : 'button'} key={status} type="button" disabled={pending}
         onClick={() => {
           if (status === 'cancelled' || status === 'refunded') setConfirm(status)
           else void changeStatus(status)
         }}>{actions[status]}</button>)}
     </div>}
-    <ConfirmDialog message={confirm === 'cancelled'
+    <ConfirmDialog danger message={confirm === 'cancelled'
       ? 'The products go back in stock. Any captured payment is refunded.'
       : confirm === 'refunded' ? 'The payment is refunded.' : undefined}
       confirmLabel={confirm ? actions[confirm]! : ''} cancelLabel="Keep order"

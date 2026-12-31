@@ -46,7 +46,7 @@ export function StoresPage() {
         <EmptyState message="There are no stores to show." actionLabel="Check again" onAction={stores.loadMore} />
       )}
       {stores.hasMore && !stores.error && (
-        <button className="button" type="button" aria-disabled={stores.loading} onClick={stores.loadMore}>Show more</button>
+        <button className="button button-outline show-more" type="button" aria-disabled={stores.loading} aria-busy={stores.loading} onClick={stores.loadMore}>Show more</button>
       )}
     </div>
   )

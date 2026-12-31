@@ -141,7 +141,7 @@ async function filters(page) {
   const home = { ...mug, category: 'Home' }
   await run(home, () => page.locator('.search-categories a').filter({ hasText: /^Home/ }).click())
   const currency = { ...home, currency: 'ILS' }
-  await run(currency, () => page.getByLabel('Currency').selectOption('ILS'))
+  await run(currency, () => page.getByRole('combobox', { name: 'Currency' }).selectOption('ILS'))
   await page.getByLabel('Min price').fill('15')
   await page.getByLabel('Max price').fill('40')
   const range = { ...currency, minPrice: '15', maxPrice: '40' }
@@ -150,9 +150,9 @@ async function filters(page) {
   await run(stock, () => page.locator('.search-stock').click())
   const sort = value => page.getByLabel('Sort by').selectOption(value)
   await run({ ...stock, sort: 'price_asc' }, () => sort('price_asc'))
-  await run(mug, () => button(page, 'Clear filters').click())
+  await run(mug, () => button(page, 'Clear all').click())
   assert.equal(new URL(page.url()).search, '?q=mug')
-  assert.equal(await page.getByLabel('Currency').inputValue(), '')
+  assert.equal(await page.getByRole('combobox', { name: 'Currency' }).inputValue(), '')
   assert.equal(await page.getByLabel('In stock only').isChecked(), false)
   const more = () => button(page, 'Show more').click()
   await check('/search', mug, more, true)
@@ -249,7 +249,7 @@ async function measure() {
   for (const el of controls) {
     if (!el.checkVisibility({ checkVisibilityCSS: true })) continue
     // A small checkbox is pressed through its label.
-    const height = (el.type === 'checkbox' ? el.closest('label') : el).getBoundingClientRect().height
+    const height = (['checkbox', 'radio'].includes(el.type) ? el.closest('label') : el).getBoundingClientRect().height
     if (height < 44) problems.add((el.className || el.type || el.innerText) + ' height ' + height)
   }
 
@@ -348,7 +348,7 @@ async function purchase(page) {
   const file = await photo(card.locator('img'), 'card')
   await card.locator('.shelf').click({ force: true }) // the picture, not only the name, opens the product
   await page.waitForURL(path)
-  const add = page.locator('.add-product-detail button')
+  const add = page.locator('.add-product-detail .add-button')
   await add.click()
   await page.waitForURL(url => url.pathname === '/signin' && url.searchParams.get('next') === path)
   await page.getByLabel('Email').fill('customer@demo.test')
@@ -415,7 +415,7 @@ async function states(page) {
   const empty = { items: [], nextCursor: null }
   const cases = [
     [category, '/products', links, empty, 'There are no products to show.', 'Show all products'],
-    [search, '/search', links, { ...empty, total: 0, categories: [], currencies: [] }, 'No products match your search.', 'Browse products'],
+    [search, '/search', links, { ...empty, total: 0, categories: [], currencies: [] }, 'No products match your search', 'Browse products'],
     ['/stores', '/stores', '.store-link', [], 'There are no stores to show.', 'Check again'],
     [product, product, '#product-title', null, 'Page not found', 'Browse products'],
   ]

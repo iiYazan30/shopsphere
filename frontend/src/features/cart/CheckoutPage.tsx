@@ -5,6 +5,7 @@ import type { PlacedOrder } from '../../api/types'
 import { availableItemCount, useCart } from '../../app/cart'
 import { usePageTitle } from '../../app/usePageTitle'
 import { OrderTotals } from '../../components/OrderTotals'
+import { ProductThumb } from '../../components/ProductThumb'
 import { ErrorState, LoadingState } from '../../components/States'
 import { money } from '../../money'
 import { countries } from '../account/countries'
@@ -83,13 +84,28 @@ export function CheckoutPage() {
     {error && <p className="problem" role="alert">{error}</p>}
     {!!cartError && <ErrorState detail="We could not load your cart." onRetry={() => void reload().catch(() => {})} />}
     {!cart && !cartError && <LoadingState label="Loading your cart" />}
-    {cart && store && cart.items.length > 0 && <>
-      <section className="order-summary" aria-labelledby="checkout-summary">
+    {cart && store && cart.items.length > 0 && <div className="checkout-layout">
+      <section className="order-summary panel" aria-labelledby="checkout-summary">
         <h2 id="checkout-summary">Order summary</h2>
         <p>{store.name} · {itemCount} {itemCount === 1 ? 'item' : 'items'}</p>
+        <ul className="summary-items">
+          {cart.items.filter(item => item.available).map(item => {
+            const title = item.title ?? `Product ${item.productId}`
+            return <li key={item.productId}>
+              <ProductThumb id={item.productId} title={title} />
+              <div>
+                <p>{title}</p>
+                <p className="muted number">{item.quantity} × {item.unitPrice !== null && money(item.unitPrice, store.currency)}</p>
+              </div>
+              <p className="number">{item.lineTotal !== null && money(item.lineTotal, store.currency)}</p>
+            </li>
+          })}
+        </ul>
         <OrderTotals {...cart} currency={store.currency} />
+        <Link className="order-link" to="/cart">Change items</Link>
       </section>
-      <form className="account-form" onSubmit={event => void placeOrder(event)}>
+      <form className="account-form panel" onSubmit={event => void placeOrder(event)}>
+        <h2>Delivery</h2>
         <div className="account-field">
           <label htmlFor="city">City</label>
           <input id="city" name="city" className="field" autoComplete="address-level2" required maxLength={80}
@@ -109,11 +125,12 @@ export function CheckoutPage() {
           <label><input type="radio" name="paymentMethod" value="cod" /> Cash on delivery</label>
         </fieldset>
         {unavailable && <p>Update or remove unavailable items before placing your order.</p>}
-        <button className="button" type="submit" disabled={sending || pending || !!cartError || !!unavailable}>
-          Place order · {money(cart.total, store.currency)}
+        <button className="button button-primary button-wide" type="submit" aria-busy={sending}
+          disabled={sending || pending || !!cartError || !!unavailable}>
+          {sending ? 'Placing your order…' : <>Place order · {money(cart.total, store.currency)}</>}
         </button>
       </form>
-    </>}
-    {(unavailable || conflict) && <Link className="order-link" to="/cart">Back to cart</Link>}
+    </div>}
+    {conflict && (!store || !cart?.items.length) && <Link className="order-link" to="/cart">Back to cart</Link>}
   </div>
 }

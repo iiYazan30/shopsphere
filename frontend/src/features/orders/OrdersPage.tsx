@@ -25,6 +25,15 @@ export function statusWords(status: string) {
   return words.charAt(0).toUpperCase() + words.slice(1)
 }
 
+const tones: Record<string, string> = {
+  pending: 'wait', delivered: 'good', active: 'good', cancelled: 'stop', refunded: 'stop', suspended: 'stop', hidden: 'wait',
+}
+
+/** The word says the state; the dot's colour only helps to find it. */
+export function StatusBadge({ status }: { status: string }) {
+  return <span className="status" data-tone={tones[status]}>{statusWords(status)}</span>
+}
+
 function paymentStatus(provider: string, status: string) {
   if (provider === 'cod' && status === 'authorized') return 'Pay on delivery'
   if (status === 'captured') return 'Paid'
@@ -40,7 +49,7 @@ const columns: TableColumn<OrderRow>[] = [
   { id: 'number', heading: 'Order number', cell: row => <Link className="order-link" to={`/orders/${row.id}`}>{row.orderNumber}</Link> },
   { id: 'date', heading: 'Date', cell: row => <OrderDate value={row.createdAt} /> },
   { id: 'store', heading: 'Store', cell: row => row.storeName },
-  { id: 'status', heading: 'Status', cell: row => statusWords(row.status) },
+  { id: 'status', heading: 'Status', cell: row => <StatusBadge status={row.status} /> },
   { id: 'items', heading: 'Products', numeric: true, cell: row => row.itemCount },
   { id: 'total', heading: 'Total', numeric: true, cell: row => money(row.total, row.currency) },
 ]
@@ -57,11 +66,11 @@ export function OrdersPage() {
     {items.length > 0 && <DataTable caption="Orders" columns={columns} rows={items} rowKey={row => row.id} />}
     {!items.length && loading && <LoadingState label="Loading orders" />}
     {!!error && <LoadError error={error} detail="We could not load your orders." onRetry={() => void loadMore()} />}
-    {!loading && !error && !items.length && <div className="content-state">
+    {!loading && !error && !items.length && <div className="content-state empty-shelf">
       <p role="status">You have no orders yet.</p>
       <Link className="button" to="/products">Browse products</Link>
     </div>}
-    {hasMore && !error && <button className="button button-outline" type="button" disabled={loading}
+    {hasMore && !error && <button className="button button-outline show-more" type="button" disabled={loading}
       onClick={() => void loadMore()}>Show more</button>}
   </div>
 }
@@ -91,9 +100,10 @@ export function OrderDetails({ data, placed, store, facts, productPath = id => `
   const country = countries.find(([code]) => code === order.shippingCountry)?.[1] ?? order.shippingCountry
   return <>
     <h1 className="order-heading band-dark">{order.orderNumber}</h1>
-    {placed && <p role="status">Thank you. Your order is placed.</p>}
+    {placed && <p className="order-placed" role="status"><span className="icon-check" aria-hidden="true" />Thank you. Your order is placed.</p>}
+    <div className="cart-layout"><div className="order-main">
     <dl className="order-facts">
-      <dt>Status</dt><dd>{statusWords(order.status)}</dd>
+      <dt>Status</dt><dd><StatusBadge status={order.status} /></dd>
       <dt>Date</dt><dd><OrderDate value={order.createdAt} /></dd>
       <dt>Store</dt><dd>{store}</dd>
       {facts}
@@ -111,6 +121,7 @@ export function OrderDetails({ data, placed, store, facts, productPath = id => `
         <p className="number">{money(item.lineTotal, order.currency)}</p>
       </li>)}
     </ul>
+    </div><div className="order-side panel">
     <section className="order-summary" aria-label="Order totals">
       <OrderTotals {...order} />
     </section>
@@ -123,5 +134,6 @@ export function OrderDetails({ data, placed, store, facts, productPath = id => `
         </li>)}
       </ul> : <p>Payment details are unavailable.</p>}
     </section>
+    </div></div>
   </>
 }

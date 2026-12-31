@@ -3,7 +3,9 @@ import { createPortal } from 'react-dom'
 import { Link } from 'react-router'
 import type { Category } from '../api/types'
 import { useLoad } from '../api/useLoad'
+import { typesOf } from '../photos/photos'
 import { sectionPath } from '../wall/sections'
+import { TypeThumb } from './ProductThumb'
 import { EmptyState, ErrorState, LoadingState } from './States'
 
 export function CategoryDialog() {
@@ -38,7 +40,7 @@ export function CategoryDialog() {
 
   return (
     <>
-      <button ref={trigger} className="button open-categories" type="button" aria-haspopup="dialog" onClick={open}>
+      <button ref={trigger} className="button button-outline open-categories" type="button" aria-haspopup="dialog" onClick={open}>
         All categories
       </button>
       {createPortal(
@@ -49,7 +51,7 @@ export function CategoryDialog() {
           }}>
           <div className="category-dialog-head">
             <h2 id="categories-title">All categories</h2>
-            <button className="button" type="button" onClick={dismiss}>Close</button>
+            <button className="icon-button" type="button" aria-label="Close" onClick={dismiss}><span className="icon-close" aria-hidden="true" /></button>
           </div>
           {categories.loading && <LoadingState label="Loading categories" />}
           {!!categories.error && <ErrorState detail="We could not load categories." onRetry={categories.reload} />}
@@ -57,7 +59,10 @@ export function CategoryDialog() {
             <ul>
               {categories.data.map(({ name, products }) => (
                 <li key={name}>
-                  <Link to={sectionPath(name)}>{name} <span>{products.toLocaleString('en')} {products === 1 ? 'product' : 'products'}</span></Link>
+                  <Link to={sectionPath(name)}>
+                    {typesOf[name] ? <TypeThumb type={typesOf[name][0]} /> : <span />}
+                    <span>{name} <span className="number">{products.toLocaleString('en')} {products === 1 ? 'product' : 'products'}</span></span>
+                  </Link>
                 </li>
               ))}
             </ul>

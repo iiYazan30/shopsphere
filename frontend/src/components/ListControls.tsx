@@ -43,7 +43,7 @@ export function ListStatus({ page, label, empty }: {
     {!page.items.length && page.loading && <LoadingState label={`Loading ${label}`} />}
     {!!page.error && <LoadError error={page.error} detail={`We could not load ${label}.`} onRetry={() => void page.loadMore()} />}
     {!page.items.length && !page.loading && !page.error && <p role="status">{empty}</p>}
-    {page.hasMore && !page.error && <button className="button button-outline" type="button" disabled={page.loading}
+    {page.hasMore && !page.error && <button className="button button-outline show-more" type="button" disabled={page.loading}
       onClick={() => void page.loadMore()}>Show more</button>}
   </>
 }

@@ -42,21 +42,28 @@ function ProductDetails({ product }: { product: ProductDetail }) {
   const others = related.data?.items.filter(item => item.id !== id).slice(0, 6)
   const navigate = useNavigate()
 
+  const type = typeOf(title)
   return (
     <>
+      <nav className="breadcrumb" aria-label="Breadcrumb">
+        <Link to="/products">All products</Link>
+        <Link to={sectionPath(category)}>{category}</Link>
+        <span>{type ?? 'Product'}</span>
+      </nav>
       <section className="product-detail" aria-labelledby="product-title">
         <div className="product-stage">
-          <ProductPhoto photo={photo} alt={typeOf(title)} large />
+          <ProductPhoto photo={photo} alt={type} large />
           {photo && <p className="photo-note">{photo.generated
             ? 'Computer-generated picture of this type of product, not the exact item.'
             : 'The photo shows this type of product, not the exact item.'}</p>}
         </div>
-        <div className="product-detail-copy">
-          <p><Link className="product-category" to={sectionPath(category)}>{category}</Link></p>
+        <div className="product-detail-copy panel">
           <h1 id="product-title">{title}</h1>
           <p className="price number">{money(price, currency)}</p>
           <p className={stockQty > 5 ? 'product-stock' : 'product-stock is-low'}>{stockText(stockQty)}</p>
           <AddToCart product={product} withQuantity />
+          {type && <Link className={stockQty ? 'button button-quiet see-type' : 'button see-type'}
+            to={`/search?${new URLSearchParams({ q: type, category })}`}>See all in {type}</Link>}
           <dl className="product-facts">
             <dt>Sold by</dt><dd><Link to={storePath}>{storeName}</Link></dd>
             <dt>Product code</dt><dd>{sku}</dd>

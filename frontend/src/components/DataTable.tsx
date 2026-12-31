@@ -17,22 +17,23 @@ type DataTableProps<Row> = {
 export function DataTable<Row>({ caption, columns, rows, rowKey }: DataTableProps<Row>) {
   const captionId = useId()
 
+  // The roles stay written out because phones show the rows as cards, and `display` would drop the table's meaning.
   return (
     <div className="table-scroll" role="region" aria-labelledby={captionId} tabIndex={0}>
-      <table>
+      <table role="table">
         <caption id={captionId}>{caption}</caption>
-        <thead>
-          <tr>
+        <thead role="rowgroup">
+          <tr role="row">
             {columns.map(column => (
-              <th key={column.id} scope="col" className={column.numeric ? 'end' : undefined}>{column.heading}</th>
+              <th key={column.id} role="columnheader" scope="col" className={column.numeric ? 'end' : undefined}>{column.heading}</th>
             ))}
           </tr>
         </thead>
-        <tbody>
+        <tbody role="rowgroup">
           {rows.map(row => (
-            <tr key={rowKey(row)}>
+            <tr key={rowKey(row)} role="row">
               {columns.map(column => (
-                <td key={column.id} className={column.numeric ? 'end number' : undefined}>{column.cell(row)}</td>
+                <td key={column.id} role="cell" data-label={column.heading} className={column.numeric ? 'end number' : undefined}>{column.cell(row)}</td>
               ))}
             </tr>
           ))}

@@ -5,7 +5,7 @@ import { usePageTitle } from '../../app/usePageTitle'
 import { ConfirmDialog } from '../../components/ConfirmDialog'
 import { DataTable, type TableColumn } from '../../components/DataTable'
 import { FilterSelect, ListStatus, queryPath, useListFilters } from '../../components/ListControls'
-import { statusWords } from '../orders/OrdersPage'
+import { StatusBadge, statusWords } from '../orders/OrdersPage'
 
 type StoreRow = {
   id: number
@@ -65,7 +65,7 @@ export function AdminPage() {
     { id: 'business', heading: 'Business', cell: row => row.business },
     { id: 'plan', heading: 'Plan', cell: row => statusWords(row.plan) },
     { id: 'currency', heading: 'Currency', cell: row => row.currency },
-    { id: 'status', heading: 'Status', cell: row => statusWords(row.status) },
+    { id: 'status', heading: 'Status', cell: row => <StatusBadge status={row.status} /> },
     { id: 'action', heading: 'Action', cell: row => <button className="button button-outline" type="button"
       aria-disabled={pending !== undefined || page.loading} onClick={event => {
         if (pending !== undefined || page.loading) return
@@ -92,7 +92,7 @@ export function AdminPage() {
     {page.items.length > 0 && <DataTable caption="Stores" columns={columns} rows={page.items} rowKey={row => row.id} />}
     <ListStatus page={page} label="stores" empty="No stores found." />
     <ConfirmDialog message={confirm && `Shoppers will not see ${confirm.name} or its products until you activate it again.`}
-      confirmLabel="Suspend" cancelLabel="Keep store active" onAnswer={yes => {
+      danger confirmLabel="Suspend" cancelLabel="Keep store active" onAnswer={yes => {
         setConfirm(undefined)
         if (yes && confirm) void changeStatus(confirm)
       }} />

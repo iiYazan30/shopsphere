@@ -9,6 +9,7 @@ import { FilterSelect, ListStatus, queryPath, useListFilters } from '../../compo
 import { ProductThumb } from '../../components/ProductThumb'
 import { LoadError, LoadingState } from '../../components/States'
 import { money } from '../../money'
+import { StatusBadge } from '../orders/OrdersPage'
 import { useMerchantStore } from './MerchantFrame'
 import { categories, readMerchantProducts, type MerchantProduct } from './merchantApi'
 import { useFormErrors } from './useFormErrors'
@@ -31,7 +32,7 @@ export function MerchantProducts() {
     { id: 'category', heading: 'Category', cell: row => row.category },
     { id: 'price', heading: 'Price', numeric: true, cell: row => money(row.price, store.currency) },
     { id: 'stock', heading: 'Stock', numeric: true, cell: row => row.stockQty },
-    { id: 'status', heading: 'Status', cell: row => row.active ? 'Active' : 'Hidden' },
+    { id: 'status', heading: 'Status', cell: row => <StatusBadge status={row.active ? 'active' : 'hidden'} /> },
   ]
 
   return <>
@@ -41,7 +42,7 @@ export function MerchantProducts() {
         onChange={value => setFilter('category', value)} />
       <FilterSelect label="Status" value={status} options={[[ 'active', 'Active' ], [ 'hidden', 'Hidden' ]]}
         onChange={value => setFilter('status', value)} />
-      <label><input type="checkbox" checked={lowStock}
+      <label className="check-label"><input type="checkbox" checked={lowStock}
         onChange={event => setFilter('lowStock', event.target.checked ? 'true' : '')} /> Low stock only</label>
       <Link className="button" to={`${base}/products/new`}>Add product</Link>
     </div>
@@ -125,10 +126,10 @@ function ProductEditor({ path, create }: { path: ApiPath; create: boolean }) {
     {!(error instanceof ApiError && error.status === 404) && <h1 className="order-heading band-dark">{heading}</h1>}
     {loading && <LoadingState label="Loading product" />}
     {!!error && <LoadError error={error} detail="We could not load this product." onRetry={reload} />}
-    {(data || create) && <>
+    {(data || create) && <div className="editor-column">
       {data && <p className="muted">{data.sku}</p>}
       {fields.alert}
-      <form className="account-form" ref={fields.form} onSubmit={save} onChange={() => setSaved(false)}>
+      <form className="account-form editor" ref={fields.form} onSubmit={save} onChange={() => setSaved(false)}>
         {create && <div className="account-field">
           <label htmlFor={fields.field('sku').id}>SKU</label>
           <input className="field" {...fields.field('sku')} required maxLength={40} />
@@ -158,13 +159,13 @@ function ProductEditor({ path, create }: { path: ApiPath; create: boolean }) {
           <input className="field" {...fields.field('stockQty')} type="number" min={0} max={1_000_000} step={1} required />
           {fields.message('stockQty')}
         </div> : <div>
-          <label><input type="checkbox" {...fields.field('active')} defaultChecked={data?.active} /> Visible to shoppers</label>
+          <label className="check-label"><input type="checkbox" {...fields.field('active')} defaultChecked={data?.active} /> Visible to shoppers</label>
           {fields.message('active')}
         </div>}
         <button className="button" type="submit" disabled={pending}>{create ? 'Add product' : 'Save'}</button>
         {saved && <p role="status">Saved.</p>}
       </form>
-    </>}
+    </div>}
     {data && <section aria-labelledby="stock-heading" className="stock-section">
       <h2 id="stock-heading">Stock</h2>
       <p role="status">In stock: {data.stockQty}</p>

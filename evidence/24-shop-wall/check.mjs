@@ -159,7 +159,7 @@ async function search(page) {
   await home(page)
   const input = page.locator('input[name=q]')
   await input.pressSequentially('vase')
-  await visible(page, '.search-hint:not(:empty)')
+  await visible(page, '.suggest [role=option]')
   await visible(page, spot('Home') + '.is-match')
   assert.deepEqual(await page.locator('.wall-spot.is-match').evaluateAll(all => all.map(a => a.dataset.slug)), ['home'])
   await input.press('Enter')
@@ -218,7 +218,7 @@ async function customer(page) {
   const api = '/api/cart/items/' + product.id
   const mutation = method => page.waitForResponse(r => r.request().method() === method && new URL(r.url()).pathname === api)
   try {
-    const [put] = await Promise.all([mutation('PUT'), page.locator('.add-product-detail button').click()])
+    const [put] = await Promise.all([mutation('PUT'), page.locator('.add-product-detail .add-button').click()])
     assert.ok(put.ok(), 'add HTTP ' + put.status())
     const count = before.items.reduce((n, row) => n + (row.available ? row.quantity : 0), 1)
     await nav(page).getByText(`Cart (${count})`, { exact: true }).click()
