@@ -245,8 +245,6 @@ deliverable. Source: [Codex best practices](https://learn.chatgpt.com/docs/learn
 - **Test data in `shopdb_full`:** 122 test orders counted after step 22 ([how](evidence/22-speed/README.md)), and three more: 7409104
   from step 25, 7409105 and 7409106 from step 26.
   Every run of a checkout check adds more, so count again before quoting row totals in the video.
-- **Old look in the report and video:** both were written before steps 24 to 26. `video/SCRIPT.md` still describes the
-  embroidery patterns. Check their text and pictures before submitting.
 - **Clean start:** the README was followed from a fresh clone with 1% of the data, up to an order in the browser
   ([evidence](evidence/23-clean-start/README.md)). It has not been tried on another computer.
 - **Partitions** exist until June 2027. Add the next month before then ([how](db/README.md)).
