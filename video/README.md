@@ -67,6 +67,9 @@ Scenes 1 to 5 are the brief's Part 1 (4:35, "about 5 min"). Scenes 6 to 15 are i
 | 8 | All four plans | |
 | 5 to 7, 9 to 15 | Nothing new: the design did not change them | Rehearse them all |
 
+After the header changed to "All products" and "All stores", the clicks of scene 2 up to the filters, My orders, and the merchant's
+sign-in and product page were tried again on the running site, without an order.
+
 ## Three rules for the recording
 
 1. **Cuts are only for waiting.** The brief does not mention cuts, so mark each one on screen, for example

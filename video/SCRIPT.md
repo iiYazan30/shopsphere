@@ -50,11 +50,12 @@ Source: [verify.txt](../evidence/02-load/verify.txt).
 
 ## Scene 2. A shopper buys (Speaker 2, 1:40)
 
-**On screen:** the shopper's Chrome, signed in as `customer@demo.test`, cart empty, on the shop wall. The Network panel is open at the
+**On screen:** the shopper's Chrome, signed in as `customer@demo.test`, cart empty, on the shop wall. The header
+shows **My orders** and **Cart (0)**; no account name is shown. The Network panel is open at the
 bottom, with the filter **Fetch/XHR**.
 
 1. Click the lamp on the **Home** shelf. The camera moves in, and the category page opens.
-2. Click **Shop wall** in the header.
+2. Click **Shop wall** in the header, beside **All products** and **All stores**.
 3. Type `mu` in the search box. The Home shelf lights up. Click the suggestion **Mug**, "in Home".
 4. On the left: tick **In stock only**, then **Currency** → `ILS`. Then **Sort by** → **Price, low to high**.
 5. Press **+** on the second product. The notice "Added to your cart" opens. Press **Checkout** in it.
@@ -91,7 +92,7 @@ Search is unavailable: check that `elasticsearch` is healthy.
 
 **On screen:** the merchant's Chrome, signed out, at <http://localhost:5173/signin>. The Network panel is open.
 
-1. Sign in as `merchant1@demo.test`. The overview opens. Point at the total, the chart and the `dashboard` line in Network.
+1. Sign in as `merchant1@demo.test`. The overview opens, and the header shows **My stores** and no search box. Point at the total, the chart and the `dashboard` line in Network.
 2. Open <http://localhost:5173/merchant/1/products/1>. Change **Title** to `Quillwort Seeds Pack`, press **Save**.
 3. Scroll to **Stock**. It says "In stock: 0". Quantity `5`, press **Add**.
 4. In the shopper's Chrome, search for `quillwort` and press Enter.
@@ -119,7 +120,7 @@ Source: [after.txt](../evidence/22-speed/after.txt), [search-check.txt](../evide
 
 ## Scene 4. One store cannot reach another (Speaker 2, 0:40)
 
-**On screen:** the terminal, then the merchant's browser console (still merchant 1).
+**On screen:** the terminal, then the merchant's browser console (still merchant 1: the header shows **My stores**).
 
 ```sh
 bash backend/isolation-demo.sh

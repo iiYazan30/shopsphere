@@ -4,13 +4,15 @@ Git Bash, repository folder.
 
 **The day before**
 - [ ] Close other programs. No sleep: plug the PC in, sleep "Never".
-- [ ] `cd backend && mvn -q -DskipTests package` and `cd frontend && npm install && npm run build`
+- [ ] `cd backend && mvn -q -DskipTests package` and `cd frontend && npm install && npm run build`.
+      Build again after any change to the pages: a copy from before the evening of 31 December shows the old header.
 - [ ] One full rehearsal. Try the saving in scene 3, and time scenes 2 and 10.
 - [ ] **Do not record across 21:00.** A backup starts then, every day, and on Friday the big one. Rehearse and record well before or after it.
 - [ ] **Free space on C:** `df -h /c` **before the rehearsal and again before the recording**. Have about 20 GB: a full backup is
       refused below about 12.5 GB, and each restore (scene 12) can take about 5 GB that do not come back.
 - [ ] **Record in Chrome**, with two profiles: customer signed in, cart empty; merchant 1 signed out. Window at least 1440 wide, zoom 100%,
       Network panel at the bottom on **Fetch/XHR**, `allow pasting` done.
+- [ ] The header shows no account name. Customer: **My orders** and the cart. Merchant: **My stores**. Signed out: **Sign in**.
 - [ ] Terminal at least 190 columns wide. Notifications off. `.env` closed.
 
 **Block A: scenes 1 to 10** (backend on; Kibana and `mysql2` off)
