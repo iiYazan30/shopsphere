@@ -6,102 +6,114 @@ servers. Text in ⟨brackets⟩ is a number to read from your screen.
 | # | Scene | Speaker | Time | Ends at | Block |
 |--:|---|:-:|--:|--:|:-:|
 | 1 | The project and its size | 1 | 0:45 | 0:45 | A |
-| 2 | A shopper buys | 2 | 1:15 | 2:00 | A |
-| 3 | A merchant manages a store | 2 | 1:05 | 3:05 | A |
-| 4 | One store cannot reach another | 2 | 0:40 | 3:45 | A |
-| 5 | Every request timed | 2 | 0:20 | 4:05 | A |
-| 6 | Schema and ERD | 1 | 0:40 | 4:45 | A |
-| 7 | T01: the slowest queries | 1 | 1:10 | 5:55 | A |
-| 8 | T02: indexes and their cost | 1 | 1:05 | 7:00 | A |
-| 9 | T06: partitions | 1 | 1:00 | 8:00 | A |
-| 10 | T04, T05: transactions and deadlocks | 2 | 1:20 | 9:20 | A |
-| 11 | T07: the backup schedule | 3 | 0:50 | 10:10 | B |
-| 12 | T07: a mistake, and the way back | 3 | 1:30 | 11:40 | B |
-| 13 | T08: the replica | 3 | 0:50 | 12:30 | B |
-| 14 | T09: Kibana and an alert | 3 | 1:10 | 13:40 | C |
-| 15 | Limits and end | 3 | 0:15 | 13:55 | C |
+| 2 | A shopper buys | 2 | 1:40 | 2:25 | A |
+| 3 | A merchant manages a store | 2 | 1:10 | 3:35 | A |
+| 4 | One store cannot reach another | 2 | 0:40 | 4:15 | A |
+| 5 | Every request timed | 1 | 0:20 | 4:35 | A |
+| 6 | Schema and ERD | 1 | 0:40 | 5:15 | A |
+| 7 | T01: the slowest queries | 1 | 1:10 | 6:25 | A |
+| 8 | T02: indexes and their cost | 1 | 1:05 | 7:30 | A |
+| 9 | T06: partitions | 1 | 1:00 | 8:30 | A |
+| 10 | T04, T05: transactions and deadlocks | 2 | 1:20 | 9:50 | A |
+| 11 | T07: the backup schedule | 3 | 0:50 | 10:40 | B |
+| 12 | T07: a mistake, and the way back | 3 | 1:30 | 12:10 | B |
+| 13 | T08: the replica | 3 | 0:50 | 13:00 | B |
+| 14 | T09: Kibana and an alert | 3 | 1:10 | 14:10 | C |
+| 15 | Limits and end | 3 | 0:15 | 14:25 | C |
 
 ---
 
 ## Scene 1. The project and its size (Speaker 1, 0:45)
 
-**On screen:** the home page <http://localhost:5173> for 15 seconds, then the terminal.
+**On screen:** the shop wall, <http://localhost:5173>, for 25 seconds. Move the mouse slowly over a few shelves: each one lights up.
+Start the command in the terminal **before** you speak, then switch to its result.
 
 ```sh
 docker compose exec -T mysql sh -c 'MYSQL_PWD=$MYSQL_ROOT_PASSWORD exec mysql -uroot -t shopdb_full' < video/counts.sql
 ```
 
 **Say:**
-> Hello, we are group eight, and this is ShopSphere: one website with two hundred independent stores. They all share one
-> MySQL database. The patterns on the pages are our own drawings, inspired by the stitch technique of Palestinian embroidery.
+> Hello, we are group eight, and this is ShopSphere: one website with two hundred independent stores, in one MySQL database.
+> The front page is a shop wall. Each of the twelve shelves is a category. This wall is a computer-generated picture.
 >
-> Let us count the rows live. We have ⟨six million⟩ orders and ⟨forty-four million⟩ events, about seventy-two million rows
+> Now we count the rows live. We have ⟨six million⟩ orders and ⟨forty-four million⟩ events, about seventy-two million rows
 > in all tables. Everything you will see runs on this full data, on one computer.
 
 **Expect:** 200 stores, 60,001 products, 43,999,992 events, and a little over 6,000,000 orders, because our tests added some.
-Source: [verify.txt](../evidence/02-load/verify.txt), [test orders](../evidence/22-speed/README.md).
-**If it fails:** "service is not running": `docker compose up -d --wait`. If counting takes over 10 seconds, cut the wait.
+Source: [verify.txt](../evidence/02-load/verify.txt).
+**If it fails:** "service is not running": `docker compose up -d --wait`.
+**Cut:** the wait for the count, if you see it. It took 33 s the first time, then 18 s, then 6 s.
 
-**ملاحظة:** عدّ 44 مليون سطر ممكن ياخد وقت. جرّبوه قبل، وإذا طوّل قصّوا الانتظار واكتبوا على الشاشة قديش كان.
+**ملاحظة:** شغّلوا أمر العدّ مرة قبل التسجيل، لأن أول مرة أبطأ بكثير. الحيط صورة مولّدة بالكمبيوتر، احكوها زي ما هي مكتوبة.
 
 ---
 
-## Scene 2. A shopper buys (Speaker 2, 1:15)
+## Scene 2. A shopper buys (Speaker 2, 1:40)
 
-**On screen:** the shopper's browser, already signed in as `customer@demo.test`, with the Network panel open.
+**On screen:** the shopper's Chrome, signed in as `customer@demo.test`, cart empty, on the shop wall. The Network panel is open at the
+bottom, with the filter **Fetch/XHR**.
 
-1. Open <http://localhost:5173/stores/rodriguez-figueroa-and-sanchez-market-1>. Point at the times in the Network panel.
-2. Type `lether bag` (with the mistake) in the search box, press **Search**.
-3. Press **Add to cart** on a product, then **Cart**, then **Go to checkout**.
-4. City `Nablus`, country Palestine, card. Press **Place order**. Point at the `checkout` line in the Network panel.
-5. Press **My orders**.
+1. Click the lamp on the **Home** shelf. The camera moves in, and the category page opens.
+2. Click **Shop wall** in the header.
+3. Type `mu` in the search box. The Home shelf lights up. Click the suggestion **Mug**, "in Home".
+4. On the left: tick **In stock only**, then **Currency** → `ILS`. Then **Sort by** → **Price, low to high**.
+5. Press **+** on the second product. The notice "Added to your cart" opens. Press **Checkout** in it.
+6. City `Nablus`, Country **Palestine**, keep the card. Press **Place order**. Point at the `checkout` line in the Network panel.
+7. Press **My orders**.
 
 **Say:**
-> I am a shopper. This is the biggest store, with twelve percent of all orders. Look at the Network panel: every request takes
-> milliseconds, and our target for a page is one second.
+> I am a shopper. I click the lamp, and the Home shelf opens, with its products from the database. The Network panel shows the
+> time of every request. Our target is one second for a page, and two for search.
 >
-> Now I search, with a spelling mistake: "lether bag". Elasticsearch still finds leather bags. It only finds the products.
-> The price and the stock come from MySQL, so they are never old.
+> "Shop wall" always brings me back. Now I type two letters. The right shelf lights up, and the shop suggests "Mug".
+> Elasticsearch finds the products, but the price and the stock come from MySQL, so they are never old.
 >
-> I add one to the cart. The cart is in Redis. Then checkout: city, country, and a simulated card. Place order.
-> The checkout request took ⟨seventy-five⟩ milliseconds.
+> I want mugs that are in stock, in shekels, cheapest first. Every filter is shown here, and one click removes it.
 >
-> And here is my order history. This customer has almost four thousand orders, and my new order is the first one.
+> I add one to the cart, and go to checkout. City, country, and a simulated card. Place order. The checkout request took
+> ⟨seventy-five⟩ milliseconds.
+>
+> And these are my orders. This customer has almost four thousand, and the new one is on top.
 
-**Expect:** "Thank you. Your order is placed.", then the new order on top of the list. In the browser the slowest store page took
-442 ms, search 340 ms, placing an order 176 ms; the checkout request alone 74.7 ms.
-Source: [22-speed](../evidence/22-speed/README.md), [after.txt](../evidence/22-speed/after.txt), [search](../evidence/10-search/search-check.txt).
-**If it fails:** the cart holds another store: empty it. Search says it is unavailable: check that `elasticsearch` is healthy.
+**Expect:** heading `Results for "Mug"`, three chips (Home, In stock only, ILS), "Thank you. Your order is placed.", then the new
+order on top. Slowest in the browser, built site: wall 305 ms, category 571 ms, search 505 ms, My orders 649 ms. The checkout request
+alone: 74.7 ms.
+Source: [wall](../evidence/24-shop-wall/speed-build.txt), [pages](../evidence/26-polish/speed.txt),
+[checkout request](../evidence/22-speed/after.txt), [3,892 orders](../evidence/11-checkout/speed-check.txt).
+**If it fails:** the shop says the cart holds another store: empty it. "Price, low to high" is grey: choose the currency first.
+Search is unavailable: check that `elasticsearch` is healthy.
 
-**ملاحظة:** كل تسجيل بيضيف طلب حقيقي على القاعدة، وهاد عادي. تأكدوا السلة فاضية قبل ما تبلشوا.
+**ملاحظة:** كل تسجيل بيضيف طلب حقيقي على القاعدة، وهاد عادي. أول طلب بعد تشغيل الـ backend بيكون أبطأ، فاعملوا طلب واحد قبل التسجيل.
 
 ---
 
-## Scene 3. A merchant manages a store (Speaker 2, 1:05)
+## Scene 3. A merchant manages a store (Speaker 2, 1:10)
 
-**On screen:** the merchant's browser, signed out, at <http://localhost:5173/signin>.
+**On screen:** the merchant's Chrome, signed out, at <http://localhost:5173/signin>. The Network panel is open.
 
 1. Sign in as `merchant1@demo.test`. The overview opens. Point at the total, the chart and the `dashboard` line in Network.
 2. Open <http://localhost:5173/merchant/1/products/1>. Change **Title** to `Quillwort Seeds Pack`, press **Save**.
-3. Under Stock, quantity `5`, press **Add**.
-4. In the shopper's browser, search for `quillwort`.
+3. Scroll to **Stock**. It says "In stock: 0". Quantity `5`, press **Add**.
+4. In the shopper's Chrome, search for `quillwort` and press Enter.
 
 **Say:**
-> Now I am a merchant. I sign in, and I see the sales of my own store for the last thirty days: the total, the days, the
-> best sellers, and what is running low. This store has seven hundred thousand orders, and the dashboard answered in
-> ⟨four hundred⟩ milliseconds. The target is two seconds.
+> Now I am a merchant. I sign in, and I see only my own store: the sales of the last thirty days, the best sellers, and what is
+> running low. This store has seven hundred thousand orders, and the dashboard request took ⟨four hundred⟩ milliseconds. The
+> target is two seconds.
 >
-> I open a product, change its name to "Quillwort Seeds Pack", and save. I also add five pieces to the stock.
+> This product is sold out. I change its name to "Quillwort Seeds Pack", and save. Then I add five pieces to the stock.
 >
-> Back to the shopper. I search for "quillwort", and it is already there. A trigger writes every product change into a queue,
-> in the same transaction. A worker sends it to Elasticsearch, so no change is forgotten.
+> Back to the shopper. I search for "quillwort", and it is already there, in stock. A trigger writes every product change into a
+> queue, in the same transaction. A worker sends it to Elasticsearch, so no change is forgotten.
 
-**Expect:** "Saved.", stock up by 5, one search result. The dashboard request took up to 400.2 ms and the whole page at most
-684 ms; an edit reached search after 371 ms. The 30-day numbers get smaller every day, because the data ends on 27 December.
-Source: [after.txt](../evidence/22-speed/after.txt), [22-speed](../evidence/22-speed/README.md), [search-check.txt](../evidence/10-search/search-check.txt).
-**If it fails:** not found yet: wait two seconds and search again. After the scene, **put the old title and stock back**.
+**Expect:** "Saved.", "In stock: 5", and the product in the search result. The dashboard request took up to 400.2 ms; an edit reached
+search after 371 ms. The 30-day numbers get smaller every day, because the data ends on 27 December.
+Source: [after.txt](../evidence/22-speed/after.txt), [search-check.txt](../evidence/10-search/search-check.txt),
+[719,310 orders](../evidence/02-load/verify.txt).
+**If it fails:** not found yet: wait two seconds and search again. After the scene, **put the old title back and take away 5**.
+**Not tried yet:** saving the name and the stock, and the search after it, because they change data. Try them in the rehearsal.
 
-**ملاحظة:** اكتبوا الاسم القديم والكمية على ورقة قبل التعديل، ورجّعوهم بعد المشهد. كلمة السر بتطلع نقاط، بس ما تفتحوا ملف `.env` وقت التسجيل.
+**ملاحظة:** الاسم الأصلي `Travel Steel Seeds Pack` والمخزون 0. رجّعوهم بعد المشهد. كلمة السر بتطلع نقاط، بس ما تفتحوا ملف `.env` وقت التسجيل.
 
 ---
 
@@ -127,8 +139,8 @@ fetch('/api/merchant/stores/2/products/2544/stock', {method: 'PATCH', headers: {
 > never from the address, and we do not even say that the product exists.
 
 **Expect:** every line starts with `ok`, the last line is `== all as expected`; the console prints `404`.
-Source: [isolation-demo.txt](../evidence/08-auth/isolation-demo.txt). The write is covered by the test `EveryEndpointIsolationTest`;
-this console line itself has not been run yet.
+Source: [isolation-demo.txt](../evidence/08-auth/isolation-demo.txt). The write is covered by the test `EveryEndpointIsolationTest`, and
+the console line answered 404 in Chrome on 31 December.
 **If it fails:** `WRONG` on every line: the backend is off. 401 or 403 in the
 console: sign in as merchant 1 again.
 
@@ -136,7 +148,7 @@ console: sign in as merchant 1 again.
 
 ---
 
-## Scene 5. Every request timed (Speaker 2, 0:20)
+## Scene 5. Every request timed (Speaker 1, 0:20)
 
 ```sh
 bash backend/speed-check.sh
@@ -222,18 +234,19 @@ docker compose exec -T mysql sh -c 'MYSQL_PWD=$MYSQL_ROOT_PASSWORD exec mysql -u
 
 **Say:**
 > Now the same query with and without its index, live. I hide the index from this query only. Finding one order by its number:
-> MySQL scans six million rows and needs ⟨one point two⟩ seconds. With the index it reads one row, in less than a millisecond.
+> MySQL scans six million rows and needs ⟨five⟩ seconds. With the index it reads one row, in less than a millisecond.
 >
-> The refunds report: again six million rows without the index, and about ⟨fifty-four thousand⟩ with it.
+> The refunds report: again six million rows without the index, and only the ⟨twenty-seven thousand⟩ refunds with it.
 >
 > We tried ten indexes and kept seven. The same workload went from five to five hundred seventy-six statements a second.
 > But indexes are not free. They added six point eight gigabytes, and inserts into events became hundreds of times slower.
 > The next step, partitioning, won back a part of that.
 
-**Expect:** `Table scan on orders ... rows=6e+6`, then `Rows fetched before execution`. Saved: 1,221 ms to 0.4 ms for the order;
-1,252 ms to 63 ms and 53,804 rows examined for refunds. Inserts into `events` fell from 156,237 to 261 rows a second.
+**Expect:** `Table scan on orders ... rows=6e+6`, then `Rows fetched before execution`. Tried on 31 December:
+5.2 s to under 1 ms for the order; 4.5 to 6.6 s down to 84 to 119 ms for refunds. The saved run was faster without the index, because
+the table was in memory: 1,221 ms, and 1,252 to 63 ms with 53,804 rows examined (payments and their orders). Inserts into `events` fell from 156,237 to 261 rows a second.
 Source: [06-indexes](../evidence/06-indexes/README.md), [plans.txt](../evidence/06-indexes/plans.txt).
-**If it fails:** the SQL file is new: try it in the rehearsal. If the refunds plan differs, show only the first pair.
+**If it fails:** if the refunds plan differs, show only the first pair. **Cut:** the wait; all four plans take about 13 seconds.
 
 **ملاحظة:** `IGNORE INDEX` بيخبي الـ index عن هالاستعلام بس، وما بيغيّر إشي بالقاعدة. هاد جوابكم إذا سأل الدكتور.
 
@@ -429,7 +442,7 @@ Source: [alerts.txt](../evidence/19-monitoring/alerts.txt), [19-monitoring](../e
 
 ## Scene 15. Limits and end (Speaker 3, 0:15)
 
-**On screen:** the home page.
+**On screen:** the shop wall.
 
 **Say:**
 > Our limits: one computer, one disk, and a simulated payment. The code, the evidence and the commands are in our repository.

@@ -30,6 +30,16 @@ first, then read the other two.
 5. **What happens when Elasticsearch is down?** Search answers 503, but the catalogue and merchant edits work. Changes wait in
    `search_changes` and are sent when it is back. ([10-search](../evidence/10-search/README.md))
 
+6. **Are these real product photos?** Of 346 pictures, 263 are real photos from a public dataset, Amazon Berkeley Objects, with the licence
+   CC BY 4.0 and a credit in the footer. The other 83 are computer-generated, for types the dataset does not have, such as an abaya or
+   za'atar. The shop wall is computer-generated too. ([pictures](../frontend/src/photos/README.md))
+7. **Is this the exact product I will receive?** No. The course data has only names, so a picture shows the type of product. The
+   product page says so under the picture, and says when it is computer-generated.
+8. **Where are the pictures stored?** Not in MySQL. They are files of the website, and the type and the id of the product choose one, so a
+   product always has the same picture. Products of one type share a few pictures. The schema did not change for them.
+9. **Why are there no ratings?** The course data has none, and we did not want to invent them.
+10. **What if I make a spelling mistake?** Search still finds it: "lether bag" gives leather bags. Try it on the site.
+
 ## Speaker 3: operations
 
 1. **What are RPO and RTO here?** RPO is how much data we can lose: the binary log copy was at most 271 ms behind in our test. RTO is

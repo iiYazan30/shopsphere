@@ -5,21 +5,25 @@ Git Bash, repository folder.
 **The day before**
 - [ ] Close other programs. No sleep: plug the PC in, sleep "Never".
 - [ ] `cd backend && mvn -q -DskipTests package` and `cd frontend && npm install && npm run build`
-- [ ] One full rehearsal. Try `counts.sql`, `before-after.sql` and the console line of scene 4: they are new. Time scene 10.
+- [ ] One full rehearsal. Try the saving in scene 3, and time scenes 2 and 10.
+- [ ] **Do not record across 21:00.** A backup starts then, every day, and on Friday the big one. Rehearse and record well before or after it.
 - [ ] **Free space on C:** `df -h /c` **before the rehearsal and again before the recording**. Have about 20 GB: a full backup is
       refused below about 12.5 GB, and each restore (scene 12) can take about 5 GB that do not come back.
-- [ ] Two browser profiles: customer signed in, cart empty; merchant 1 signed out. Network panel open, `allow pasting` done.
+- [ ] **Record in Chrome**, with two profiles: customer signed in, cart empty; merchant 1 signed out. Window at least 1440 wide, zoom 100%,
+      Network panel at the bottom on **Fetch/XHR**, `allow pasting` done.
 - [ ] Terminal at least 190 columns wide. Notifications off. `.env` closed.
 
 **Block A: scenes 1 to 10** (backend on; Kibana and `mysql2` off)
 - [ ] `docker compose up -d --wait`, then **`docker compose stop backup-scheduler`**, so no backup starts while you record or measure.
 - [ ] `docker compose --profile monitoring stop kibana collector` and `docker compose --profile second stop mysql2`
 - [ ] Terminal 2: `cd backend && mvn spring-boot:run -Dspring-boot.run.profiles=demo`
-- [ ] Terminal 3: `cd frontend && npx vite preview --port 5173`
+- [ ] Terminal 3, the pages from the **built copy**: stop `npm run dev` first (Ctrl+C), then
+      `cd frontend && npx vite preview --port 5173 --strictPort`. "Port 5173 is already in use" means the old one still runs.
 - [ ] For scene 7, about a minute: `DATED=1 DURATION=60 bash db/baseline/measure.sh data/video/workload`.
       Do not restart MySQL before scene 7 is recorded.
-- [ ] Open a few pages once, so the first request is not on camera.
-- [ ] After scene 3: product 1 gets its title (`Travel Steel Seeds Pack`) back, and **Take away** 5. Before every new take of scene 2: empty cart.
+- [ ] Warm up, off camera: the row count of scene 1 once (33 s the first time, 6 s later), a few pages, and one order.
+- [ ] After scene 3: product 1 gets its title (`Travel Steel Seeds Pack`) back, and **Take away** 5, so its stock is 0 again.
+- [ ] Before every new take of scene 2: empty cart. `speed-check.sh` in scene 5 also empties the demo customer's cart.
 
 **Block B: scenes 11 to 13** (backend and Kibana off)
 - [ ] Ctrl+C in terminal 2.
