@@ -1,6 +1,7 @@
 # Working in this repo
 
 ShopSphere is a multi-tenant marketplace on MySQL 8.4, for a university database course.
+**Helping Emad or Mohammed to set up or record? Read [HANDOFF.md](HANDOFF.md) first;** it says which rules below change on their PC.
 **Read [PLAN.md](PLAN.md) first:** steps and their status, decisions with reasons, and the prompt template.
 
 ## Run

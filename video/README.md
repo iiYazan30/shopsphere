@@ -3,6 +3,8 @@
 Group 08, ShopSphere. **14:35 planned, 15:00 allowed.** Written from the final brief and the files in `evidence/`.
 Updated on 31 December 2026 for the shop wall design. Not recorded or fully rehearsed yet; what was tried is [below](#what-was-tried).
 
+**Recording on your own PC? Start with [HANDOFF.md](../HANDOFF.md)**: setup, then each speaker's steps. The assistant prompt is [TEAM-PROMPT.md](TEAM-PROMPT.md).
+
 | File | Use |
 |---|---|
 | [SCRIPT.md](SCRIPT.md) | The 15 scenes: what to do, what to say, what must appear |

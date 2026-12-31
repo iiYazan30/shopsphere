@@ -331,7 +331,9 @@ Source: [17-schedule](../evidence/17-schedule/README.md), [real-schedule.txt](..
 **Not in the video:** `bash backup/schedule-demo.sh --no-full` shows a missed and a failed run live, but takes about 8 minutes.
 Keep it for the live check.
 
-**ملاحظة:** سطور `MISSED` و`FAILED` بالسجل من تجربتنا يوم 29/12، احكوها بصراحة. وإذا الجدولة كانت موقوفة الساعة 9 المسا، رح يطلع سطر `MISSED` جديد وهاد طبيعي.
+**On another PC** the history has no `MISSED` or `FAILED` lines from a test: leave that sentence out, or run `bash backup/schedule-demo.sh --no-full` first.
+
+**ملاحظة:** سطور `MISSED` و`FAILED` بالسجل من تجربتنا يوم 29/12 على كمبيوتر يزن، احكوها بصراحة. وإذا الجدولة كانت موقوفة الساعة 9 المسا، رح يطلع سطر `MISSED` جديد وهاد طبيعي.
 
 ---
 

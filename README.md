@@ -4,12 +4,17 @@ A multi-tenant marketplace on MySQL 8.4, built for Advanced Database Systems (10
 200 stores share one database with 6 million orders and 44 million clickstream events. Shoppers browse, search and
 order; merchants manage only their own stores; an admin can suspend a store.
 
+**The project is finished.** What is left is the video. **Emad and Mohammed: start with [HANDOFF.md](HANDOFF.md).** It has the setup with a check after each stage,
+and what each of the three speakers opens, types and sees. The prompt for your AI assistant is in [video/TEAM-PROMPT.md](video/TEAM-PROMPT.md).
+
 **Stack:** MySQL 8.4, Redis 8, Elasticsearch 9.5 and Kibana in Docker; Spring Boot 4.2 on Java 21; React 19 with Vite.
 
 ## What you need
 
-- Docker Desktop, Git, JDK 21 or newer, Maven 3.9 and Node.js 24.
-- 16 GB of RAM. About 45 GB of free disk for the full data; the small data needs far less.
+- Docker Desktop, Git, JDK 21 or newer, Maven 3.9 and Node.js 24. [How to install them on Windows](HANDOFF.md#stage-0-programs).
+- 16 GB of RAM, and an SSD. For the full data 60 GB of free disk, or 90 GB with backups, restore and replica. These two are sums of measured parts, with some
+  room; an empty PC was not tried. The small data needs about 15 GB, most of it Docker images (an estimate).
+- Tried on Windows 11 only. On macOS and Linux nothing was tried; [expected differences](HANDOFF.md#what-the-pc-needs).
 - A Bash terminal, opened in the repository folder. On Windows use Git Bash. Some commands below start with
   `MSYS_NO_PATHCONV=1`: it stops Git Bash from rewriting paths such as `/data/full`, and changes nothing on other systems.
   Never `export` it: the isolation and speed scripts fail when it stays on.
@@ -59,7 +64,8 @@ MSYS_NO_PATHCONV=1 docker compose exec mysql bash /db/verify.sh     # optional: 
 rm -r data/full                                                     # optional: the CSV files are no longer needed
 ```
 
-On our PC the full data took 9 minutes to generate and 22 to load, and partitioning `events` took another 34. The
+On our PC the full data took 9 minutes to generate, 22 to load, and about 72 for `db/migrate.sh` (the sum of its steps; partitioning `events` alone
+took 34). Do not let the PC sleep. After a stop half way: `load.sh --replace`, which drops the whole database, then `db/migrate.sh` again. The
 measurements in `evidence/` are all from the full data. More about loading: [db/README.md](db/README.md).
 
 **5. Backend and pages.** Each in its own terminal:
@@ -81,6 +87,9 @@ Open <http://localhost:5173>. The backend fills the search index by itself after
 | `admin@demo.test` | Every store, and suspending one |
 
 All four use the `DEMO_PASSWORD` from `.env`.
+
+**Stop and start again.** Ctrl+C in both terminals, then `docker compose --profile second --profile monitoring stop`. The data stays. Next time:
+`docker compose up -d --wait` and step 5. Never `docker compose down -v`: it deletes the database.
 
 **Optional parts:** [Kibana health board and alerts](monitoring/README.md), [backup and restore](backup/README.md),
 [live replica](replication/README.md).
@@ -109,13 +118,14 @@ Run one at a time: the first two create and drop the same database, `shopdb_test
 | [`backup/`](backup/README.md) | Backup, restore and point-in-time recovery |
 | [`monitoring/`](monitoring/README.md) | Metrics collector, Kibana board, alerts |
 | [`replication/`](replication/README.md) | The second server as a replica, and its lag |
+| [`video/`](video/README.md) | The video script, its checklist, and the SQL files for DBeaver |
 | [`report/`](report/README.md) | The final report and what builds it |
 | [`search/`](search/setup.sh) | Creates the search account in Elasticsearch |
 | [`kit/`](kit/SOURCE.md) | Unmodified course kit: schema, data generator, workload |
 | [`tools/`](tools/Dockerfile) | Container for the kit's Python programs, and the Docker Desktop fix below |
 
 **Full DDL:** [`db/migration/`](db/migration), in order from V1 (the course's tables) to the newest.
-**Plan and decisions, with reasons:** [PLAN.md](PLAN.md).
+**Plan and decisions, with reasons:** [PLAN.md](PLAN.md). **Main results in one table, each with its evidence:** [PLAN.md](PLAN.md#results).
 
 ## Pictures
 
@@ -138,6 +148,12 @@ licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 - **Ports:** MySQL 3307, Redis 6380, Elasticsearch 9200, Kibana 5601, second MySQL 3308, API 8081, pages 5173. All but
   the last two can be changed in `.env`. If you change `MYSQL_PORT`, add `DB_PORT` with the same number for the backend.
+- **"set it in .env":** step 1 was skipped, or the terminal is not in the repository folder.
+- **"Access denied" from MySQL:** `.env` was made again after the first start. The databases keep their first passwords, so bring the old file back.
+- **Paths such as `C:/Program Files/Git/...` in an error:** `MSYS_NO_PATHCONV=1` is missing before that command.
+- **Search is unavailable:** wait a minute after the first start; then check that `elasticsearch` is healthy and run `bash search/setup.sh`.
+- **Out of memory (a container exits with 137):** check `.wslconfig`, and never run Kibana and the second MySQL server together.
+- More, with fixes: [HANDOFF.md](HANDOFF.md#9-when-something-fails).
 - **"dockerInference: The file cannot be accessed by the system":** press Quit in Docker Desktop, never "Reset to factory
   defaults", which erases every database and backup. Then run this in PowerShell. It moves leftover socket files aside
   and starts Docker:

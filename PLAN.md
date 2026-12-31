@@ -81,7 +81,7 @@ Each step adds one thing, passes its check, and gets its own commit before the n
 | 21 | Sharding on smaller data, two servers (bonus, optional) | One store's query goes to one server, a platform report to both | Claude | Not started. First to drop if time is short, then 20 |
 | | **Phase 6: delivery** | | | |
 | 22 | Speed and clean-up round on the full data | Both speed targets met in the browser's Network panel | Claude, Codex | Done, commit "Step 22", [evidence](evidence/22-speed/README.md) |
-| 23 | README, report, contribution table, video script | Runs on a clean machine from the README; everything in the video repeats live | Both | Report drafted and README written. README run from a fresh clone, [evidence](evidence/23-clean-start/README.md). Open: contribution table, video |
+| 23 | README, report, contribution table, video script | Runs on a clean machine from the README; everything in the video repeats live | Both | Report drafted and README written. README run from a fresh clone, [evidence](evidence/23-clean-start/README.md). [HANDOFF.md](HANDOFF.md) and [a prompt](video/TEAM-PROMPT.md) let each teammate run it and record. Open: contribution table, video |
 | 24 | The shop wall as the front page, and its look on the whole site | All 12 shelves open the right category by mouse, touch and keyboard; home page under 1 s | Claude, Codex | Done, commit "Step 24", [evidence](evidence/24-shop-wall/README.md), [spec](docs/theme/SPEC.md) |
 | 25 | Category, search, product and store pages as shelves of product photos | All 69 types show a fitting picture; a whole order in the browser; pages under 1 s, search under 2 s | Claude, Codex | Done, commit "Step 25", [evidence](evidence/25-product-shelves/README.md) |
 | 26 | Polish: suggestions, dropdowns, buttons, cards, ground, and the remaining pages | Every control by mouse, keyboard and touch; a whole order; pages under 1 s, search under 2 s | Claude, Codex | Done, commit "Step 26", [evidence](evidence/26-polish/README.md), [rules](docs/theme/SPEC.md#controls) |
@@ -246,7 +246,10 @@ deliverable. Source: [Codex best practices](https://learn.chatgpt.com/docs/learn
   from step 25, 7409105 and 7409106 from step 26.
   Every run of a checkout check adds more, so count again before quoting row totals in the video.
 - **Clean start:** the README was followed from a fresh clone with 1% of the data, up to an order in the browser
-  ([evidence](evidence/23-clean-start/README.md)). It has not been tried on another computer.
+  ([evidence](evidence/23-clean-start/README.md)). Again on 31 December for the
+  teammates' [HANDOFF.md](HANDOFF.md), with every scene's scripts ([evidence](evidence/23-clean-start/handoff.md)). It has not been tried on another computer.
+- **Oversell test and search:** its backend writes its product 1, "The last mugs", into the shop's search index, because search sync stays on. MySQL is not touched. Not fixed in the
+  script; the repair is in [HANDOFF.md](HANDOFF.md#scene-10-transactions-and-deadlocks-120--words). `SEARCH_SYNC_ENABLED=false` in `backend/oversell-demo.sh` would prevent it.
 - **Partitions** exist until June 2027. Add the next month before then ([how](db/README.md)).
 - **Git remote:** `main` is on the private repository [iiYazan30/shopsphere](https://github.com/iiYazan30/shopsphere). Scan
   new commits for secrets before each push. Commits carry the author's email address, so keep it private.
