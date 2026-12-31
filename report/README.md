@@ -14,7 +14,7 @@ passes 10 pages. It checks that the number exists in the source; whether the sen
 
 ## Still to fill (yellow in the PDF)
 
-- The contribution table; the sentence on how the group used AI.
+- The sentence on how each member reviewed the AI's work and can explain it.
 
 ## Where the evidence is missing or disagrees
 

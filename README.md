@@ -5,7 +5,7 @@ A multi-tenant marketplace on MySQL 8.4, built for Advanced Database Systems (10
 order; merchants manage only their own stores; an admin can suspend a store.
 
 **The project is finished.** What is left is the video. **Emad and Mohammed: start with [HANDOFF.md](HANDOFF.md).** It has the setup with a check after each stage,
-and what each of the three speakers opens, types and sees. The prompt for your AI assistant is in [video/TEAM-PROMPT.md](video/TEAM-PROMPT.md).
+and what each of the three speakers opens, types and sees: Mohammed is speaker 1, Yazan 2, Emad 3. The prompt for your AI assistant is in [video/TEAM-PROMPT.md](video/TEAM-PROMPT.md).
 
 **Stack:** MySQL 8.4, Redis 8, Elasticsearch 9.5 and Kibana in Docker; Spring Boot 4.2 on Java 21; React 19 with Vite.
 

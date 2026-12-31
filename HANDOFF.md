@@ -1,11 +1,12 @@
 # Handoff: run ShopSphere and record your part of the video
 
 For the AI assistant of a teammate (Emad Atout or Mohammed Abdulrahman), and readable by the teammate too. The code is finished. What is
-left is a video of at most 15 minutes with three speakers. Who is speaker 1, 2 or 3 is not decided, so all three parts are here.
+left is a video of at most 15 minutes with three speakers. All three parts are here:
+**speaker 1 is Mohammed Abdulrahman (12325046), speaker 2 is Yazan Mallah (12323508), speaker 3 is Emad Atout (12323509).**
 
 1. [Rules](#1-rules-for-the-assistant) · 2. [The project](#2-the-project-in-five-minutes) · 3. [Setup](#3-setup) ·
-4. [Before recording](#4-before-any-recording) · 5. [Speaker 1](#5-speaker-1-database-design-and-speed) ·
-6. [Speaker 2](#6-speaker-2-application-and-transactions) · 7. [Speaker 3](#7-speaker-3-operations) ·
+4. [Before recording](#4-before-any-recording) · 5. [Speaker 1, Mohammed](#5-speaker-1-database-design-and-speed) ·
+6. [Speaker 2, Yazan](#6-speaker-2-application-and-transactions) · 7. [Speaker 3, Emad](#7-speaker-3-operations) ·
 8. [Different numbers](#8-what-will-differ-on-your-pc) · 9. [Problems](#9-when-something-fails)
 
 ---
@@ -321,7 +322,7 @@ In DBeaver, always: cursor in **one** statement, **Ctrl+Enter**. Never run the w
 
 ## 5. Speaker 1: database design and speed
 
-**Scenes 1, 6, 7, 8, 9. Together 4:40.** You show how big the data is, how it is organised, and how we made it fast.
+**Mohammed Abdulrahman (12325046). Scenes 1, 6, 7, 8, 9. Together 4:40.** You show how big the data is, how it is organised, and how we made it fast.
 
 ### Understand these first
 
@@ -398,7 +399,7 @@ Make the column wide before recording. `EXPLAIN` does not run the query, so the 
 
 ## 6. Speaker 2: application and transactions
 
-**Scenes 2, 3, 4, 5, 10. Together 5:10.** You show the shop being used, that stores are separated, and that orders stay correct when many people buy at once.
+**Yazan Mallah (12323508). Scenes 2, 3, 4, 5, 10. Together 5:10.** You show the shop being used, that stores are separated, and that orders stay correct when many people buy at once.
 
 ### Understand these first
 
@@ -490,7 +491,7 @@ scene 2: sign in as `merchant1@demo.test`, open <http://localhost:5173/merchant/
 
 ## 7. Speaker 3: operations
 
-**Scenes 11, 12, 13, 14, 15. Together 4:45.** You show backups, a disaster and its repair, the second server, and the health board.
+**Emad Atout (12323509). Scenes 11, 12, 13, 14, 15. Together 4:45.** You show backups, a disaster and its repair, the second server, and the health board.
 
 ### Understand these first
 

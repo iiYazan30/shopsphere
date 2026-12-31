@@ -4,23 +4,25 @@ SQL runs in **DBeaver**, from one file for each speaker ([setup, in Arabic](dbea
 Scripts run in **Git Bash, in the repository folder**. Start with [CHECKLIST.md](CHECKLIST.md): each block needs different
 servers. Text in ⟨brackets⟩ is a number to read from your screen.
 
+**Speaker 1:** Mohammed Abdulrahman (12325046) · **Speaker 2:** Yazan Mallah (12323508) · **Speaker 3:** Emad Atout (12323509)
+
 | # | Scene | Speaker | Time | Ends at | Block | Windows |
 |--:|---|:-:|--:|--:|:-:|---|
-| 1 | The project and its size | 1 | 0:45 | 0:45 | A | Chrome, DBeaver |
-| 2 | A shopper buys | 2 | 1:35 | 2:20 | A | Chrome |
-| 3 | A merchant manages a store | 2 | 1:05 | 3:25 | A | Chrome |
-| 4 | One store cannot reach another | 2 | 0:40 | 4:05 | A | Git Bash, Chrome |
-| 5 | The same order inside the database | 2 | 0:30 | 4:35 | A | DBeaver |
-| 6 | Schema and ERD | 1 | 0:40 | 5:15 | A | Report, DBeaver |
-| 7 | T01: the slowest queries | 1 | 1:10 | 6:25 | A | Evidence file, DBeaver |
-| 8 | T02: indexes and their cost | 1 | 1:05 | 7:30 | A | DBeaver, evidence file |
-| 9 | T06: partitions | 1 | 1:00 | 8:30 | A | DBeaver |
-| 10 | T04, T05: transactions and deadlocks | 2 | 1:20 | 9:50 | A | Code, Git Bash, DBeaver |
-| 11 | T07: the backup schedule | 3 | 0:50 | 10:40 | B | Git Bash |
-| 12 | T07: a mistake, and the way back | 3 | 1:35 | 12:15 | B | Git Bash, DBeaver |
-| 13 | T08: the replica | 3 | 0:55 | 13:10 | B | DBeaver, Git Bash, chart |
-| 14 | T09: Kibana and an alert | 3 | 1:10 | 14:20 | C | Chrome, Git Bash |
-| 15 | Limits and end | 3 | 0:15 | 14:35 | C | Chrome |
+| 1 | The project and its size | 1 Mohammed | 0:45 | 0:45 | A | Chrome, DBeaver |
+| 2 | A shopper buys | 2 Yazan | 1:35 | 2:20 | A | Chrome |
+| 3 | A merchant manages a store | 2 Yazan | 1:05 | 3:25 | A | Chrome |
+| 4 | One store cannot reach another | 2 Yazan | 0:40 | 4:05 | A | Git Bash, Chrome |
+| 5 | The same order inside the database | 2 Yazan | 0:30 | 4:35 | A | DBeaver |
+| 6 | Schema and ERD | 1 Mohammed | 0:40 | 5:15 | A | Report, DBeaver |
+| 7 | T01: the slowest queries | 1 Mohammed | 1:10 | 6:25 | A | Evidence file, DBeaver |
+| 8 | T02: indexes and their cost | 1 Mohammed | 1:05 | 7:30 | A | DBeaver, evidence file |
+| 9 | T06: partitions | 1 Mohammed | 1:00 | 8:30 | A | DBeaver |
+| 10 | T04, T05: transactions and deadlocks | 2 Yazan | 1:20 | 9:50 | A | Code, Git Bash, DBeaver |
+| 11 | T07: the backup schedule | 3 Emad | 0:50 | 10:40 | B | Git Bash |
+| 12 | T07: a mistake, and the way back | 3 Emad | 1:35 | 12:15 | B | Git Bash, DBeaver |
+| 13 | T08: the replica | 3 Emad | 0:55 | 13:10 | B | DBeaver, Git Bash, chart |
+| 14 | T09: Kibana and an alert | 3 Emad | 1:10 | 14:20 | C | Chrome, Git Bash |
+| 15 | Limits and end | 3 Emad | 0:15 | 14:35 | C | Chrome |
 
 ---
 

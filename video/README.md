@@ -14,13 +14,13 @@ Updated on 31 December 2026 for the shop wall design. Not recorded or fully rehe
 
 ## Who speaks when
 
-The speakers are numbered because the parts are not assigned yet. The brief says every member presents the parts they led.
+The brief says every member presents the parts they led.
 
 | Speaker | Subject | Scenes | Time |
 |---|---|---|--:|
-| 1 | Database design and speed | 1, 6, 7, 8, 9 | 4:40 |
-| 2 | Application and transactions | 2, 3, 4, 5, 10 | 5:10 |
-| 3 | Operations | 11, 12, 13, 14, 15 | 4:45 |
+| 1, Mohammed Abdulrahman (12325046) | Database design and speed | 1, 6, 7, 8, 9 | 4:40 |
+| 2, Yazan Mallah (12323508) | Application and transactions | 2, 3, 4, 5, 10 | 5:10 |
+| 3, Emad Atout (12323509) | Operations | 11, 12, 13, 14, 15 | 4:45 |
 
 Scenes 1 to 5 are the brief's Part 1 (4:35, "about 5 min"). Scenes 6 to 15 are its Part 2 (10:00, "about 10 min").
 
