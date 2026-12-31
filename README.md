@@ -125,6 +125,7 @@ Run one at a time: the first two create and drop the same database, `shopdb_test
 | [`tools/`](tools/Dockerfile) | Container for the kit's Python programs, and the Docker Desktop fix below |
 
 **Full DDL:** [`db/migration/`](db/migration), in order from V1 (the course's tables) to the newest.
+**Schema for hand-in:** [`schema/`](schema) has the final DDL in one file, and the ERD as PNG and PDF.
 **Plan and decisions, with reasons:** [PLAN.md](PLAN.md). **Main results in one table, each with its evidence:** [PLAN.md](PLAN.md#results).
 
 ## Pictures
